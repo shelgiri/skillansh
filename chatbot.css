@@ -29,74 +29,100 @@
   z-index: 99999 !important;
 }
 
-/* Floating Launcher Button - Hardware-accelerated, zero-jitter on scroll */
+/* Floating Launcher Button - Hardware-accelerated, zero-jitter mascot bubble */
 #sa-chatbot-launcher {
   position: fixed !important;
-  bottom: 24px !important;
-  right: 24px !important;
+  bottom: 20px !important;
+  right: 22px !important;
   z-index: 99999 !important;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 10px 18px 10px 12px;
-  background: linear-gradient(135deg, var(--sa-navy) 0%, var(--sa-teal) 100%);
-  color: var(--sa-white);
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-radius: 999px;
-  box-shadow: 0 10px 25px rgba(20, 43, 74, 0.35);
+  gap: 0;
+  padding: 0;
+  min-height: 0;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
   cursor: pointer;
   font-family: var(--sa-font);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.2px;
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
   -webkit-transform: translate3d(0, 0, 0) !important;
   transform: translate3d(0, 0, 0) !important;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
-  transition: box-shadow 0.2s ease, opacity 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 
-#sa-chatbot-launcher:hover {
-  box-shadow: 0 14px 30px rgba(15, 118, 110, 0.45);
+#sa-chatbot-launcher:focus-visible {
+  outline: 3px solid var(--sa-gold);
+  outline-offset: 4px;
+  border-radius: 20px;
 }
 
-#sa-chatbot-launcher:active {
-  box-shadow: 0 8px 18px rgba(15, 118, 110, 0.35);
-}
-
-.sa-launcher-avatar {
+.sa-mascot-stage {
   position: relative;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--sa-white);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-  flex-shrink: 0;
+  width: 74px;
+  height: 74px;
   display: flex;
   align-items: center;
   justify-content: center;
+  filter: drop-shadow(0 10px 20px rgba(20, 43, 74, 0.32));
+  animation: sa-mascot-float 3.4s ease-in-out infinite;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
 }
 
-.sa-avatar-img {
+#sa-chatbot-launcher:hover .sa-mascot-stage {
+  transform: translateY(-4px) scale(1.06);
+  filter: drop-shadow(0 14px 26px rgba(15, 118, 110, 0.42));
+}
+
+#sa-chatbot-launcher:active .sa-mascot-stage {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.sa-mascot-svg {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
   display: block;
 }
 
-.sa-launcher-avatar .sa-online-dot {
+.sa-mascot-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sa-eye-blink 5.5s ease-in-out infinite;
+}
+
+.sa-mascot-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sa-spark-pulse 2.8s ease-in-out infinite;
+}
+
+.sa-mascot-arm {
+  transform-box: fill-box;
+  transform-origin: 85% 90%;
+}
+
+#sa-chatbot-launcher:hover .sa-mascot-arm,
+#sa-chatbot-launcher.sa-intro-wave .sa-mascot-arm {
+  animation: sa-mascot-wave 0.9s ease-in-out 2;
+}
+
+.sa-mascot-stage .sa-online-dot {
   position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 10px;
-  height: 10px;
+  top: 6px;
+  right: 6px;
+  width: 12px;
+  height: 12px;
   background: #10B981;
   border: 2px solid var(--sa-white);
   border-radius: 50%;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
   animation: sa-dot-pulse 2s infinite;
+  z-index: 2;
 }
 
 @keyframes sa-dot-pulse {
@@ -105,29 +131,49 @@
   100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
 }
 
-.sa-launcher-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
-  text-align: left;
+@keyframes sa-mascot-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
 }
 
-.sa-launcher-title {
-  font-size: 13px;
-  font-weight: 800;
+@keyframes sa-eye-blink {
+  0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+  46%, 94% { transform: scaleY(0.1); }
+}
+
+@keyframes sa-mascot-wave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-16deg); }
+  50% { transform: rotate(10deg); }
+  75% { transform: rotate(-14deg); }
+}
+
+@keyframes sa-spark-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.12); opacity: 0.85; }
+}
+
+.sa-mascot-pill {
+  background: var(--sa-navy);
   color: var(--sa-white);
-}
-
-.sa-launcher-sub {
+  border: 1.5px solid var(--sa-gold);
   font-size: 11px;
-  color: var(--sa-gold-light);
-  font-weight: 600;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  line-height: 1.3;
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin-top: -10px;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 4px 10px rgba(13, 28, 48, 0.28);
+  white-space: nowrap;
 }
 
 .sa-unread-badge {
   position: absolute;
-  top: -6px;
-  right: -6px;
+  top: -2px;
+  left: -2px;
   background: #EF4444;
   color: #FFFFFF;
   font-size: 11px;
@@ -140,6 +186,7 @@
   justify-content: center;
   border: 2px solid var(--sa-white);
   animation: sa-pulse 2s infinite;
+  z-index: 3;
 }
 
 @keyframes sa-pulse {
@@ -148,16 +195,106 @@
   100% { transform: scale(1); }
 }
 
+/* Desktop Greeting Nudge */
+.sa-greeting-nudge {
+  position: fixed;
+  bottom: 42px;
+  right: 108px;
+  z-index: 99998;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px 8px 13px;
+  background: var(--sa-white);
+  color: var(--sa-navy);
+  border: 1.5px solid rgba(15, 118, 110, 0.28);
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(245, 158, 11, 0.22);
+  font-family: var(--sa-font);
+  font-size: 12.5px;
+  line-height: 1.35;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(10px);
+  transition: opacity 0.26s ease, transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sa-greeting-nudge::after {
+  content: '';
+  position: absolute;
+  right: -7px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  background: var(--sa-white);
+  border-top: 1.5px solid rgba(15, 118, 110, 0.28);
+  border-right: 1.5px solid rgba(15, 118, 110, 0.28);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.sa-greeting-nudge.sa-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.sa-nudge-body {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+  min-width: 0;
+  display: inline;
+  color: var(--sa-navy);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.sa-nudge-body strong {
+  color: var(--sa-teal);
+  font-weight: 800;
+}
+
+.sa-nudge-close {
+  background: var(--sa-gray-100);
+  color: var(--sa-gray-600);
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.sa-nudge-close:hover {
+  background: var(--sa-gray-200);
+  color: var(--sa-navy);
+}
+
 /* Chat Dialog Window */
 #sa-chatbot-dialog {
   position: fixed;
-  bottom: 84px;
+  bottom: 112px;
   right: 24px;
-  z-index: 1000;
+  z-index: 100000;
   width: 380px;
   max-width: calc(100vw - 32px);
   height: 540px;
-  max-height: calc(100vh - 120px);
+  max-height: calc(100vh - 134px);
   background: var(--sa-white);
   border-radius: var(--sa-radius);
   box-shadow: var(--sa-shadow-lg);
@@ -199,13 +336,20 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: var(--sa-white);
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   flex-shrink: 0;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.sa-header-avatar .sa-mascot-avatar-svg,
+.sa-msg-avatar .sa-mascot-avatar-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .sa-header-avatar .sa-online-dot {
@@ -329,18 +473,18 @@
 }
 
 .sa-msg-avatar {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background: var(--sa-white);
-  border: 1px solid var(--sa-gray-200);
+  background: transparent;
+  border: none;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   margin-top: 2px;
   overflow: hidden;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 5px rgba(20, 43, 74, 0.16);
 }
 
 .sa-msg-bubble {
@@ -538,31 +682,61 @@
    #sticky-mobile-bar is fixed at bottom: 0 on screens <= 768px (height ~56px)
    =================================================================== */
 @media (max-width: 768px) {
+  #sa-greeting-nudge {
+    display: none !important;
+  }
+
   #sa-chatbot-launcher {
-    bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important; /* Clearly above the 56px sticky bar */
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important; /* Clearly above the 56px sticky bar */
     right: 14px !important;
-    padding: 8px 14px 8px 10px;
-    font-size: 13px;
+    padding: 0;
     -webkit-transform: translate3d(0, 0, 0) !important;
     transform: translate3d(0, 0, 0) !important;
   }
 
-  .sa-launcher-sub {
-    display: none; /* Keep launcher compact on small mobile screens */
+  .sa-mascot-stage {
+    width: 62px;
+    height: 62px;
+  }
+
+  .sa-mascot-stage .sa-online-dot {
+    top: 4px;
+    right: 4px;
+    width: 10px;
+    height: 10px;
+  }
+
+  .sa-mascot-pill {
+    font-size: 10px;
+    padding: 1.5px 8px;
+    margin-top: -8px;
   }
 
   #sa-chatbot-dialog {
-    bottom: calc(130px + env(safe-area-inset-bottom, 0px)) !important;
+    bottom: calc(144px + env(safe-area-inset-bottom, 0px)) !important;
     right: 12px !important;
     width: calc(100vw - 24px);
     height: 480px;
-    max-height: calc(100vh - 160px);
+    max-height: calc(100vh - 170px);
     z-index: 100000 !important;
   }
 
   #sa-chatbot-dialog.sa-active {
     -webkit-transform: translate3d(0, 0, 0) !important;
     transform: translate3d(0, 0, 0) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sa-mascot-stage,
+  .sa-mascot-eyes,
+  .sa-mascot-arm,
+  .sa-mascot-spark,
+  .sa-mascot-stage .sa-online-dot,
+  .sa-header-avatar .sa-online-dot,
+  .sa-unread-badge {
+    animation: none !important;
+    transition: none !important;
   }
 }
 

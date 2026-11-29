@@ -13,7 +13,98 @@
   const WA_NUMBER = config.WHATSAPP_NUMBER || '919922045007';
   const YT_CHANNEL = config.YOUTUBE_CHANNEL_URL || 'https://www.youtube.com/@SkillAnsh';
   const FREE_SESSION_URL = config.FREE_SESSION_REGISTRATION_URL || 'https://forms.gle/TqDgYuWZYLHGGpYTA';
-  const AVATAR_IMG_SRC = 'assets/skillmitra-avatar.png';
+  const NUDGE_DISMISS_KEY = 'sa_mitra_nudge_dismissed';
+
+  function getSkillmitraSvg(variant) {
+    if (variant === 'avatar') {
+      return `
+        <svg viewBox="0 0 64 64" class="sa-mascot-svg sa-mascot-avatar-svg" aria-hidden="true" focusable="false">
+          <circle cx="32" cy="32" r="30" fill="#142B4A" stroke="#14B8A6" stroke-width="2"/>
+          <circle cx="32" cy="32" r="25" fill="#0F766E" opacity="0.35"/>
+          <path d="M32 7 L34.2 12.2 L39.5 14.5 L34.2 16.8 L32 22 L29.8 16.8 L24.5 14.5 L29.8 12.2 Z" fill="#F59E0B"/>
+          <rect x="13" y="21" width="38" height="27" rx="13" fill="#FFFFFF"/>
+          <rect x="10" y="29" width="4" height="11" rx="2" fill="#14B8A6"/>
+          <rect x="50" y="29" width="4" height="11" rx="2" fill="#14B8A6"/>
+          <rect x="17.5" y="26" width="29" height="14" rx="7" fill="#0F172A"/>
+          <circle cx="25.5" cy="33" r="3.4" fill="#2DD4BF"/>
+          <circle cx="38.5" cy="33" r="3.4" fill="#2DD4BF"/>
+          <circle cx="26.6" cy="31.8" r="1.2" fill="#FFFFFF"/>
+          <circle cx="39.6" cy="31.8" r="1.2" fill="#FFFFFF"/>
+          <path d="M26 42.8 Q32 46.8 38 42.8" fill="none" stroke="#142B4A" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    return `
+      <svg viewBox="0 0 116 116" class="sa-mascot-svg sa-mascot-launcher-svg" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="sm-bubble-grad" x1="15%" y1="10%" x2="88%" y2="92%">
+            <stop offset="0%" stop-color="#142B4A"/>
+            <stop offset="58%" stop-color="#0F766E"/>
+            <stop offset="100%" stop-color="#14B8A6"/>
+          </linearGradient>
+          <linearGradient id="sm-head-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="100%" stop-color="#E2E8F0"/>
+          </linearGradient>
+          <linearGradient id="sm-gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FDE68A"/>
+            <stop offset="100%" stop-color="#F59E0B"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Original Skillansh Speech-Bubble Backdrop -->
+        <path d="M58 8 C84.5 8 106 29.5 106 56 C106 69.2 100.6 81.2 91.9 89.9 C95 96.5 98.8 101.8 104 105 C95.6 105 87.2 102.2 80.7 98.2 C73.9 101.9 66.2 104 58 104 C31.5 104 10 82.5 10 56 C10 29.5 31.5 8 58 8 Z"
+              fill="url(#sm-bubble-grad)" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M26 30 A40 40 0 0 1 78 18" fill="none" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="3" stroke-linecap="round"/>
+
+        <!-- Gold AI-Spark Crest -->
+        <g class="sa-mascot-spark">
+          <line x1="58" y1="26" x2="58" y2="34" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M58 12 L60.9 19.1 L68 22 L60.9 24.9 L58 32 L55.1 24.9 L48 22 L55.1 19.1 Z"
+                fill="url(#sm-gold-grad)" stroke="#142B4A" stroke-width="1"/>
+        </g>
+
+        <!-- Waving Left Arm (anchored cleanly at left shoulder) -->
+        <g class="sa-mascot-arm">
+          <path d="M36 81 C26 78 21 70 23 61 C24.2 56.5 29.8 57.2 30.8 62 C31.5 67.2 34.5 72.2 40 75"
+                fill="url(#sm-head-grad)" stroke="#142B4A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="26.5" cy="59.5" r="4.6" fill="#FDE68A" stroke="#142B4A" stroke-width="1.3"/>
+        </g>
+
+        <!-- Compact Smart-Bot Torso -->
+        <path d="M39 76 C39 71 45 68 58 68 C71 68 77 71 77 76 L79 88 C79 92 74 95 58 95 C42 95 37 92 37 88 Z"
+              fill="url(#sm-head-grad)" stroke="#142B4A" stroke-width="1.5"/>
+        <path d="M49 74 L58 80 L67 74" fill="none" stroke="#142B4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="58,79 62,84 58,89 54,84" fill="url(#sm-gold-grad)"/>
+
+        <!-- Ear Pods -->
+        <rect x="26" y="45" width="7" height="16" rx="3.5" fill="#142B4A" stroke="#14B8A6" stroke-width="1.4"/>
+        <circle cx="29.5" cy="53" r="1.7" fill="#2DD4BF"/>
+        <rect x="83" y="45" width="7" height="16" rx="3.5" fill="#142B4A" stroke="#14B8A6" stroke-width="1.4"/>
+        <circle cx="86.5" cy="53" r="1.7" fill="#2DD4BF"/>
+
+        <!-- Rounded Smart-Bot Head -->
+        <rect x="31" y="34" width="54" height="39" rx="18" fill="url(#sm-head-grad)" stroke="#142B4A" stroke-width="1.5"/>
+
+        <!-- Sleek Navy Visor -->
+        <rect x="37" y="42" width="42" height="20" rx="10" fill="#0F172A" stroke="#14B8A6" stroke-width="1.5"/>
+
+        <!-- Animated Glowing Eyes -->
+        <g class="sa-mascot-eyes">
+          <circle cx="48.5" cy="52" r="4.8" fill="#2DD4BF"/>
+          <circle cx="67.5" cy="52" r="4.8" fill="#2DD4BF"/>
+          <circle cx="50" cy="50.2" r="1.7" fill="#FFFFFF"/>
+          <circle cx="69" cy="50.2" r="1.7" fill="#FFFFFF"/>
+        </g>
+
+        <!-- Rosy Cheeks & Warm Smile -->
+        <circle cx="40.5" cy="64.5" r="2.6" fill="#F59E0B" opacity="0.45"/>
+        <circle cx="75.5" cy="64.5" r="2.6" fill="#F59E0B" opacity="0.45"/>
+        <path d="M51 64.5 Q58 70 65 64.5" fill="none" stroke="#142B4A" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+    `;
+  }
 
   let currentLang = 'en';
   let isOpen = false;
@@ -337,15 +428,19 @@ Subscribe to <strong>@SkillAnsh</strong> on YouTube for free practical Excel tip
     const container = document.createElement('div');
     container.id = 'sa-chatbot-wrapper';
     container.innerHTML = `
-      <button id="sa-chatbot-launcher" aria-label="Open Skillmitra Chat" aria-haspopup="dialog" aria-expanded="false">
-        <div class="sa-launcher-avatar">
-          <img src="${AVATAR_IMG_SRC}" alt="Skillmitra" class="sa-avatar-img" onerror="this.onerror=null; this.src='skillmitra-avatar.png';">
+      <div id="sa-greeting-nudge" class="sa-greeting-nudge" role="status" aria-live="polite" aria-hidden="true">
+        <button type="button" class="sa-nudge-body" id="sa-nudge-open">
+          नमस्कार! Ask <strong>SkillMitra</strong> in EN / मराठी / हिंदी
+        </button>
+        <button type="button" class="sa-nudge-close" id="sa-nudge-close" aria-label="Dismiss greeting">✕</button>
+      </div>
+
+      <button id="sa-chatbot-launcher" aria-label="Open SkillMitra AI Assistant" aria-haspopup="dialog" aria-expanded="false">
+        <div class="sa-mascot-stage">
+          ${getSkillmitraSvg('launcher')}
           <span class="sa-online-dot"></span>
         </div>
-        <div class="sa-launcher-text">
-          <span class="sa-launcher-title">Skillmitra 👋</span>
-          <span class="sa-launcher-sub">24/7 AI Guide</span>
-        </div>
+        <span class="sa-mascot-pill">SkillMitra</span>
         <div class="sa-unread-badge" id="sa-unread-badge" style="display: none;">1</div>
       </button>
 
@@ -353,7 +448,7 @@ Subscribe to <strong>@SkillAnsh</strong> on YouTube for free practical Excel tip
         <div class="sa-chat-header">
           <div class="sa-header-info">
             <div class="sa-header-avatar">
-              <img src="${AVATAR_IMG_SRC}" alt="Skillmitra" class="sa-avatar-img" onerror="this.onerror=null; this.src='skillmitra-avatar.png';">
+              ${getSkillmitraSvg('avatar')}
               <span class="sa-online-dot"></span>
             </div>
             <div>
@@ -439,7 +534,7 @@ Subscribe to <strong>@SkillAnsh</strong> on YouTube for free practical Excel tip
     row.className = `sa-message-row sa-${sender}`;
 
     let avatarHtml = sender === 'bot'
-      ? `<div class="sa-msg-avatar"><img src="${AVATAR_IMG_SRC}" alt="Skillmitra" class="sa-avatar-img" onerror="this.onerror=null; this.src='skillmitra-avatar.png';"></div>`
+      ? `<div class="sa-msg-avatar">${getSkillmitraSvg('avatar')}</div>`
       : '';
     let ctaHtml = '';
     let chipsHtml = '';
@@ -502,7 +597,7 @@ Subscribe to <strong>@SkillAnsh</strong> on YouTube for free practical Excel tip
     indicator.className = 'sa-message-row sa-bot';
     indicator.id = 'sa-typing-indicator';
     indicator.innerHTML = `
-      <div class="sa-msg-avatar"><img src="${AVATAR_IMG_SRC}" alt="Skillmitra" class="sa-avatar-img" onerror="this.onerror=null; this.src='skillmitra-avatar.png';"></div>
+      <div class="sa-msg-avatar">${getSkillmitraSvg('avatar')}</div>
       <div class="sa-msg-content">
         <div class="sa-msg-bubble sa-typing-bubble">
           <span class="sa-typing-dot"></span>
@@ -548,6 +643,45 @@ Subscribe to <strong>@SkillAnsh</strong> on YouTube for free practical Excel tip
     }, 380);
   }
 
+  function isNudgeDismissed() {
+    try {
+      return window.sessionStorage.getItem(NUDGE_DISMISS_KEY) === '1';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function dismissGreetingNudge(persist = true) {
+    const nudge = document.getElementById('sa-greeting-nudge');
+    if (nudge) {
+      nudge.classList.remove('sa-visible');
+      nudge.setAttribute('aria-hidden', 'true');
+    }
+    if (persist) {
+      try {
+        window.sessionStorage.setItem(NUDGE_DISMISS_KEY, '1');
+      } catch (_) {}
+    }
+  }
+
+  function scheduleGreetingNudge() {
+    if (window.innerWidth <= 768 || isNudgeDismissed()) return;
+    const launcher = document.getElementById('sa-chatbot-launcher');
+    const nudge = document.getElementById('sa-greeting-nudge');
+    if (!launcher) return;
+
+    setTimeout(() => {
+      if (isOpen) return;
+      launcher.classList.add('sa-intro-wave');
+      setTimeout(() => launcher.classList.remove('sa-intro-wave'), 2600);
+      if (nudge && !isNudgeDismissed()) {
+        nudge.classList.add('sa-visible');
+        nudge.setAttribute('aria-hidden', 'false');
+        setTimeout(() => dismissGreetingNudge(false), 8000);
+      }
+    }, 2200);
+  }
+
   function toggleChat(forceState) {
     const dialog = document.getElementById('sa-chatbot-dialog');
     const launcher = document.getElementById('sa-chatbot-launcher');
@@ -558,6 +692,7 @@ Subscribe to <strong>@SkillAnsh</strong> on YouTube for free practical Excel tip
 
     if (dialog && launcher) {
       if (isOpen) {
+        dismissGreetingNudge(true);
         dialog.classList.add('sa-active');
         dialog.setAttribute('aria-hidden', 'false');
         launcher.setAttribute('aria-expanded', 'true');
@@ -605,6 +740,8 @@ Subscribe to <strong>@SkillAnsh</strong> on YouTube for free practical Excel tip
   function attachEventListeners() {
     const launcher = document.getElementById('sa-chatbot-launcher');
     const closeBtn = document.getElementById('sa-close-btn');
+    const nudgeOpen = document.getElementById('sa-nudge-open');
+    const nudgeClose = document.getElementById('sa-nudge-close');
     const form = document.getElementById('sa-chat-form');
     const input = document.getElementById('sa-chat-input');
     const langChips = document.querySelectorAll('.sa-lang-chip');
@@ -613,9 +750,25 @@ Subscribe to <strong>@SkillAnsh</strong> on YouTube for free practical Excel tip
       launcher.addEventListener('click', () => toggleChat());
     }
 
+    if (nudgeOpen) {
+      nudgeOpen.addEventListener('click', () => {
+        dismissGreetingNudge(true);
+        toggleChat(true);
+      });
+    }
+
+    if (nudgeClose) {
+      nudgeClose.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dismissGreetingNudge(true);
+      });
+    }
+
     if (closeBtn) {
       closeBtn.addEventListener('click', () => toggleChat(false));
     }
+
+    scheduleGreetingNudge();
 
     if (form) {
       form.addEventListener('submit', (e) => {
