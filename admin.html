@@ -168,6 +168,21 @@
     .form-att-select.att-attended { background: #DCFCE7; color: #065F46; border-color: #86EFAC; }
     .form-att-select.att-no-show { background: #FEE2E2; color: #991B1B; border-color: #FCA5A5; }
     .form-att-select.att-registered { background: #F1F5F9; color: #475569; border-color: #CBD5E1; }
+    .form-att-select.att-duplicate { background: #F3E8FF; color: #6B21A8; border-color: #D8B4FE; }
+    .btn-danger { background: #DC2626; color: #fff; }
+    .btn-danger:hover { background: #B91C1C; }
+    .badge-dup-warn {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FCD34D;
+      font-size: 0.66rem;
+      padding: 0.1rem 0.42rem;
+      border-radius: 999px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .form-row-duplicate { opacity: 0.62; background: #F8FAFC; }
+    .form-row-duplicate .learner-name-text { text-decoration: line-through; color: #64748B; }
     .live-visitor-window {
       background: linear-gradient(135deg, #0F172A 0%, #1E3A5F 100%);
       color: #F8FAFC;
@@ -501,7 +516,9 @@
               <button type="button" class="filter-pill" onclick="filterFormResponses('Advanced', this)">Advanced</button>
             </div>
             <select id="form-attendance-filter" onchange="renderFormResponsesTable()" style="padding:0.38rem 0.65rem; border:1.5px solid #CBD5E1; border-radius:8px; font-size:0.78rem; font-weight:700; color:#1E3A5F; background:#F8FAFC;">
-              <option value="ALL">All Attendance</option>
+              <option value="ALL">All Responses</option>
+              <option value="HIDE_DUPLICATES">Hide Duplicates</option>
+              <option value="DUPLICATE">Duplicates Only</option>
               <option value="ATTENDED">Attended</option>
               <option value="NO_SHOW">No-Show</option>
               <option value="UNMARKED">Unmarked / Registered</option>
@@ -730,10 +747,7 @@
       visitorStatsSupported = Boolean(data.visitorStats && typeof data.visitorStats === 'object');
       cachedVisitorStats = data.visitorStats || null;
 
-      const kpiForm = document.getElementById('kpi-form-regs');
-      if (kpiForm) kpiForm.textContent = formResponsesSupported ? cachedFormResponses.length : '—';
-      const tabCount = document.getElementById('tab-form-count');
-      if (tabCount) tabCount.textContent = cachedFormResponses.length;
+      syncFormResponseCountBadges();
 
       updateAdminKpis(data.payments || [], cachedLms, cachedNotifs);
       renderLearnerTable('ALL');
@@ -953,8 +967,66 @@
       const s = String(val || '').trim().toUpperCase().replace(/[\s-]+/g, '_');
       if (s === 'ATTENDED') return 'ATTENDED';
       if (s === 'NO_SHOW' || s === 'ABSENT') return 'NO_SHOW';
+      if (s === 'DUPLICATE' || s === 'DUP') return 'DUPLICATE';
       if (s === 'REGISTERED') return 'REGISTERED';
       return '';
+    }
+
+    function syncFormResponseCountBadges() {
+      const activeCount = cachedFormResponses.filter(r => normalizeAdminAttendance(r.attendanceStatus) !== 'DUPLICATE').length;
+      const kpiForm = document.getElementById('kpi-form-regs');
+      if (kpiForm) kpiForm.textContent = formResponsesSupported ? activeCount : '—';
+      const tabCount = document.getElementById('tab-form-count');
+      if (tabCount) tabCount.textContent = cachedFormResponses.length;
+    }
+
+    function computeDuplicateMatchMap(records) {
+      const byPhone = {};
+      const byEmail = {};
+      (records || []).forEach(r => {
+        const rowNum = Number(r.rowNumber);
+        if (!rowNum) return;
+        if (normalizeAdminAttendance(r.attendanceStatus) === 'DUPLICATE') return;
+        const digits = String(r.phone || '').replace(/\D/g, '');
+        const phone10 = digits.length >= 10 ? digits.slice(-10) : '';
+        const email = String(r.email || '').trim().toLowerCase();
+        if (phone10) {
+          if (!byPhone[phone10]) byPhone[phone10] = [];
+          byPhone[phone10].push(rowNum);
+        }
+        if (email) {
+          if (!byEmail[email]) byEmail[email] = [];
+          byEmail[email].push(rowNum);
+        }
+      });
+
+      const peersByRow = {};
+      const linkGroup = (arr) => {
+        if (!arr || arr.length < 2) return;
+        arr.forEach(rn => {
+          if (!peersByRow[rn]) peersByRow[rn] = new Set();
+          arr.forEach(other => {
+            if (other !== rn) peersByRow[rn].add(other);
+          });
+        });
+      };
+      Object.keys(byPhone).forEach(k => linkGroup(byPhone[k]));
+      Object.keys(byEmail).forEach(k => linkGroup(byEmail[k]));
+
+      const result = {};
+      Object.keys(peersByRow).forEach(k => {
+        const rn = Number(k);
+        const peers = Array.from(peersByRow[k]).sort((a, b) => a - b);
+        if (peers.length > 0) {
+          const minPeer = Math.min(rn, peers[0]);
+          result[rn] = {
+            matchedRows: peers,
+            earliestRow: minPeer,
+            isRepeat: rn > minPeer
+          };
+        }
+      });
+      return result;
     }
 
     function showFormEditFeedback(type, msg) {
@@ -993,9 +1065,11 @@
           if (exp !== activeFormExpFilter.toLowerCase()) return false;
         }
         const att = normalizeAdminAttendance(rec.attendanceStatus);
+        if (attFilter === 'HIDE_DUPLICATES' && att === 'DUPLICATE') return false;
+        if (attFilter === 'DUPLICATE' && att !== 'DUPLICATE') return false;
         if (attFilter === 'ATTENDED' && att !== 'ATTENDED') return false;
         if (attFilter === 'NO_SHOW' && att !== 'NO_SHOW') return false;
-        if (attFilter === 'UNMARKED' && (att === 'ATTENDED' || att === 'NO_SHOW')) return false;
+        if (attFilter === 'UNMARKED' && (att === 'ATTENDED' || att === 'NO_SHOW' || att === 'DUPLICATE')) return false;
         if (q) {
           const hay = [
             rec.fullName, rec.email, rec.phone, rec.profession,
@@ -1023,7 +1097,7 @@
       renderFormResponsesTable();
     }
 
-    async function postFormAttendeeUpdate(payload) {
+    async function postFormAttendeeAction(actionName, payload) {
       const pin = getAdminPasscode();
       if (!pin) {
         lockAdminSession();
@@ -1033,7 +1107,7 @@
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(Object.assign({
-          action: 'admin_update_form_attendee',
+          action: actionName,
           passcode: pin
         }, payload))
       });
@@ -1060,7 +1134,7 @@
       }
 
       try {
-        const json = await postFormAttendeeUpdate({
+        const json = await postFormAttendeeAction('admin_update_form_attendee', {
           rowNumber: targetRow,
           expectedTimestamp: rec.timestamp || '',
           fullName: nextName
@@ -1098,7 +1172,7 @@
       if (selectEl) selectEl.disabled = true;
 
       try {
-        const json = await postFormAttendeeUpdate({
+        const json = await postFormAttendeeAction('admin_update_form_attendee', {
           rowNumber: targetRow,
           expectedTimestamp: rec.timestamp || '',
           attendanceStatus: cleanNext
@@ -1106,6 +1180,7 @@
 
         if (json && json.status === 'success') {
           rec.attendanceStatus = normalizeAdminAttendance(json.attendanceStatus != null ? json.attendanceStatus : cleanNext);
+          syncFormResponseCountBadges();
           showFormEditFeedback('success', json.message || ('Updated attendance for Row ' + targetRow + '.'));
           renderFormResponsesTable();
         } else {
@@ -1121,6 +1196,44 @@
         showFormEditFeedback('error', 'Network error saving attendance: ' + err);
       } finally {
         if (selectEl) selectEl.disabled = false;
+      }
+    }
+
+    async function deleteFormAttendeeRow(rowNumber) {
+      const targetRow = Number(rowNumber);
+      const rec = cachedFormResponses.find(r => Number(r.rowNumber) === targetRow);
+      if (!rec) return;
+
+      const displayName = rec.fullName || [rec.firstName, rec.surname].filter(Boolean).join(' ') || 'Learner';
+      const contactInfo = [rec.phone, rec.email].filter(Boolean).join(' / ') || 'no contact';
+      const ok = window.confirm(
+        `Permanently delete Row #${targetRow} from Google Sheet "${cachedFormSheetName || 'Form Responses'}"?\n\n` +
+        `Attendee: ${displayName}\nContact: ${contactInfo}\nSubmitted: ${rec.timestamp || '—'}\n\n` +
+        `Tip: If you want to keep history instead of deleting, click Cancel and choose "🔁 Duplicate" in the Attendance dropdown.`
+      );
+      if (!ok) return;
+
+      try {
+        const json = await postFormAttendeeAction('admin_delete_form_attendee', {
+          rowNumber: targetRow,
+          expectedTimestamp: rec.timestamp || ''
+        });
+
+        if (json && json.status === 'success') {
+          cachedFormResponses = Array.isArray(json.records)
+            ? json.records
+            : cachedFormResponses.filter(r => Number(r.rowNumber) !== targetRow);
+          editingFormRowNumber = null;
+          syncFormResponseCountBadges();
+          showFormEditFeedback('success', json.message || (`Deleted Row ${targetRow} from Google Sheet.`));
+          renderFormResponsesTable();
+        } else if (json && json.code === 'SHEET_READ_ONLY') {
+          showFormEditFeedback('warning', json.message);
+        } else {
+          showFormEditFeedback('error', (json && json.message) || 'Failed to delete attendee row.');
+        }
+      } catch (err) {
+        showFormEditFeedback('error', 'Network error deleting row: ' + err);
       }
     }
 
@@ -1141,17 +1254,28 @@
         badge.textContent = cachedFormSheetName ? `Sheet: "${cachedFormSheetName}" (${cachedFormResponses.length} total)` : 'No linked Form Responses sheet found yet';
       }
 
+      const dupMap = computeDuplicateMatchMap(cachedFormResponses);
+
       if (summaryEl) {
         let attendedCnt = 0;
         let noShowCnt = 0;
-        let unmarkedCnt = 0;
+        let dupCnt = 0;
+        let uniqueCnt = 0;
+        let repeatCnt = 0;
         cachedFormResponses.forEach(r => {
           const st = normalizeAdminAttendance(r.attendanceStatus);
-          if (st === 'ATTENDED') attendedCnt += 1;
-          else if (st === 'NO_SHOW') noShowCnt += 1;
-          else unmarkedCnt += 1;
+          if (st === 'DUPLICATE') {
+            dupCnt += 1;
+          } else {
+            uniqueCnt += 1;
+            if (st === 'ATTENDED') attendedCnt += 1;
+            else if (st === 'NO_SHOW') noShowCnt += 1;
+            const info = dupMap[Number(r.rowNumber)];
+            if (info && info.isRepeat) repeatCnt += 1;
+          }
         });
-        summaryEl.textContent = `Attended: ${attendedCnt} · No-Show: ${noShowCnt} · Unmarked: ${unmarkedCnt}`;
+        const repeatNote = repeatCnt > 0 ? ` · ⚠ ${repeatCnt} repeat(s) detected` : '';
+        summaryEl.textContent = `Unique: ${uniqueCnt} · Attended: ${attendedCnt} · No-Show: ${noShowCnt} · Duplicates: ${dupCnt}${repeatNote}`;
       }
 
       const list = getFilteredFormResponses();
@@ -1185,9 +1309,14 @@
         const attStatus = normalizeAdminAttendance(rec.attendanceStatus);
         const attSelectCls = attStatus === 'ATTENDED'
           ? 'att-attended'
-          : (attStatus === 'NO_SHOW' ? 'att-no-show' : 'att-registered');
+          : (attStatus === 'NO_SHOW' ? 'att-no-show' : (attStatus === 'DUPLICATE' ? 'att-duplicate' : 'att-registered'));
 
         const canEditRow = Boolean(rec.rowNumber);
+        const dupInfo = canEditRow && attStatus !== 'DUPLICATE' ? dupMap[rowNum] : null;
+        const dupBadgeHtml = dupInfo
+          ? `<span class="badge-dup-warn" title="Duplicate contact matched with Row(s) #${escapeHtml(dupInfo.matchedRows.join(', #'))}">${dupInfo.isRepeat ? `⚠ Repeat (#${escapeHtml(dupInfo.earliestRow)})` : `⚠ ${dupInfo.matchedRows.length + 1}x (#${escapeHtml(dupInfo.matchedRows.join(', #'))})`}</span>`
+          : '';
+
         const isEditingThis = canEditRow && editingFormRowNumber === rowNum;
         const nameCellHtml = isEditingThis
           ? `<div class="form-edit-row">
@@ -1195,8 +1324,9 @@
               <button type="button" id="edit-name-save-${rowNum}" class="btn-sm btn-unlock" onclick="saveFormAttendeeName(${rowNum})">✓ Save</button>
               <button type="button" class="btn-edit-inline" onclick="cancelEditFormName()">✕</button>
             </div>`
-          : `<div style="display:flex; align-items:center; gap:0.45rem;">
-              <strong>${escapeHtml(displayName)}</strong>
+          : `<div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+              <strong class="learner-name-text">${escapeHtml(displayName)}</strong>
+              ${dupBadgeHtml}
               ${canEditRow ? `<button type="button" class="btn-edit-inline" onclick="startEditFormName(${rowNum})" title="Edit attendee name">✏️ Edit</button>` : ''}
             </div>`;
 
@@ -1205,10 +1335,16 @@
               <option value=""${(attStatus === '' || attStatus === 'REGISTERED') ? ' selected' : ''}>🕒 Registered</option>
               <option value="ATTENDED"${attStatus === 'ATTENDED' ? ' selected' : ''}>✅ Attended</option>
               <option value="NO_SHOW"${attStatus === 'NO_SHOW' ? ' selected' : ''}>❌ No-Show</option>
+              <option value="DUPLICATE"${attStatus === 'DUPLICATE' ? ' selected' : ''}>🔁 Duplicate</option>
             </select>`
           : '—';
 
+        const deleteBtn = canEditRow
+          ? `<button type="button" class="btn-sm btn-danger" onclick="deleteFormAttendeeRow(${rowNum})" title="Delete this row from Google Sheet">🗑 Delete</button>`
+          : '';
+
         const tr = document.createElement('tr');
+        if (attStatus === 'DUPLICATE') tr.className = 'form-row-duplicate';
         tr.innerHTML = `
           <td><strong>${escapeHtml(rowNum)}</strong></td>
           <td>${escapeHtml(rec.timestamp || '—')}</td>
@@ -1218,7 +1354,7 @@
           <td><span class="badge ${expBadgeCls}">${escapeHtml(expText)}</span></td>
           <td style="white-space:normal; min-width:220px; max-width:340px;">${escapeHtml(rec.expectation || '—')}</td>
           <td>${attCellHtml}</td>
-          <td style="display:flex; gap:0.35rem; flex-wrap:wrap;">${waBtn}${emailBtn || (!waBtn ? '—' : '')}</td>
+          <td style="display:flex; gap:0.35rem; flex-wrap:wrap;">${waBtn}${emailBtn}${deleteBtn || (!waBtn && !emailBtn ? '—' : '')}</td>
         `;
         body.appendChild(tr);
       });
