@@ -135,6 +135,39 @@
     .btn-remind { background: #D97706; color: #fff; }
     .btn-unlock { background: #0F766E; color: #fff; }
     .btn-navy { background: #1E3A5F; color: #fff; }
+    .btn-edit-inline {
+      background: #F1F5F9;
+      color: #1E3A5F;
+      border: 1px solid #CBD5E1;
+      padding: 0.16rem 0.45rem;
+      border-radius: 5px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-edit-inline:hover { background: #E2E8F0; }
+    .form-edit-row { display: flex; gap: 0.35rem; align-items: center; flex-wrap: nowrap; }
+    .form-edit-input {
+      padding: 0.28rem 0.5rem;
+      border: 1.5px solid #0F766E;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      min-width: 155px;
+      font-weight: 600;
+    }
+    .form-att-select {
+      padding: 0.28rem 0.45rem;
+      border-radius: 7px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1.5px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #334155;
+      cursor: pointer;
+    }
+    .form-att-select.att-attended { background: #DCFCE7; color: #065F46; border-color: #86EFAC; }
+    .form-att-select.att-no-show { background: #FEE2E2; color: #991B1B; border-color: #FCA5A5; }
+    .form-att-select.att-registered { background: #F1F5F9; color: #475569; border-color: #CBD5E1; }
     .live-visitor-window {
       background: linear-gradient(135deg, #0F172A 0%, #1E3A5F 100%);
       color: #F8FAFC;
@@ -457,12 +490,23 @@
           </div>
         </div>
 
+        <div id="form-edit-feedback" style="display:none; margin-bottom:0.85rem; padding:0.65rem 0.9rem; border-radius:8px; font-size:0.82rem; font-weight:700;"></div>
+
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
-          <div class="filter-pills" style="margin-bottom:0;">
-            <button type="button" class="filter-pill active" onclick="filterFormResponses('ALL', this)">All</button>
-            <button type="button" class="filter-pill" onclick="filterFormResponses('Beginner', this)">Beginner</button>
-            <button type="button" class="filter-pill" onclick="filterFormResponses('Intermediate', this)">Intermediate</button>
-            <button type="button" class="filter-pill" onclick="filterFormResponses('Advanced', this)">Advanced</button>
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:0.65rem;">
+            <div class="filter-pills" style="margin-bottom:0;">
+              <button type="button" class="filter-pill active" onclick="filterFormResponses('ALL', this)">All</button>
+              <button type="button" class="filter-pill" onclick="filterFormResponses('Beginner', this)">Beginner</button>
+              <button type="button" class="filter-pill" onclick="filterFormResponses('Intermediate', this)">Intermediate</button>
+              <button type="button" class="filter-pill" onclick="filterFormResponses('Advanced', this)">Advanced</button>
+            </div>
+            <select id="form-attendance-filter" onchange="renderFormResponsesTable()" style="padding:0.38rem 0.65rem; border:1.5px solid #CBD5E1; border-radius:8px; font-size:0.78rem; font-weight:700; color:#1E3A5F; background:#F8FAFC;">
+              <option value="ALL">All Attendance</option>
+              <option value="ATTENDED">Attended</option>
+              <option value="NO_SHOW">No-Show</option>
+              <option value="UNMARKED">Unmarked / Registered</option>
+            </select>
+            <span id="form-attendance-summary" style="font-size:0.76rem; color:#475569; font-weight:700;"></span>
           </div>
           <input type="text" id="form-search-input" oninput="renderFormResponsesTable()" placeholder="Search name, email, phone, profession..." style="padding:0.42rem 0.75rem; border:1.5px solid #CBD5E1; border-radius:8px; font-size:0.82rem; min-width:250px;">
         </div>
@@ -477,11 +521,12 @@
               <th>Current Profession</th>
               <th>Experience</th>
               <th>Session Expectation</th>
+              <th>Attendance</th>
               <th>Actions</th>
             </tr>
           </thead>
           <tbody id="form-responses-table-body">
-            <tr><td colspan="8" style="text-align:center; color:#64748B; padding:1.5rem;">Authenticate to load Google Form responses.</td></tr>
+            <tr><td colspan="9" style="text-align:center; color:#64748B; padding:1.5rem;">Authenticate to load Google Form responses.</td></tr>
           </tbody>
         </table>
       </div>
@@ -563,6 +608,7 @@
     let cachedFormSheetName = '';
     let formResponsesSupported = false;
     let activeFormExpFilter = 'ALL';
+    let editingFormRowNumber = null;
     let cachedVisitorStats = null;
     let visitorStatsSupported = false;
     let liveVisitorTimer = null;
@@ -903,18 +949,57 @@
       renderFormResponsesTable();
     }
 
+    function normalizeAdminAttendance(val) {
+      const s = String(val || '').trim().toUpperCase().replace(/[\s-]+/g, '_');
+      if (s === 'ATTENDED') return 'ATTENDED';
+      if (s === 'NO_SHOW' || s === 'ABSENT') return 'NO_SHOW';
+      if (s === 'REGISTERED') return 'REGISTERED';
+      return '';
+    }
+
+    function showFormEditFeedback(type, msg) {
+      const box = document.getElementById('form-edit-feedback');
+      if (!box) return;
+      if (!msg) {
+        box.style.display = 'none';
+        box.textContent = '';
+        return;
+      }
+      if (type === 'success') {
+        box.style.background = '#DCFCE7';
+        box.style.color = '#065F46';
+        box.style.border = '1px solid #86EFAC';
+      } else if (type === 'warning') {
+        box.style.background = '#FEF3C7';
+        box.style.color = '#92400E';
+        box.style.border = '1px solid #FCD34D';
+      } else {
+        box.style.background = '#FEE2E2';
+        box.style.color = '#991B1B';
+        box.style.border = '1px solid #FCA5A5';
+      }
+      box.textContent = msg;
+      box.style.display = 'block';
+    }
+
     function getFilteredFormResponses() {
       const qEl = document.getElementById('form-search-input');
+      const attEl = document.getElementById('form-attendance-filter');
       const q = qEl ? qEl.value.trim().toLowerCase() : '';
+      const attFilter = attEl ? attEl.value : 'ALL';
       return cachedFormResponses.filter(rec => {
         if (activeFormExpFilter !== 'ALL') {
           const exp = String(rec.experienceLevel || '').toLowerCase();
           if (exp !== activeFormExpFilter.toLowerCase()) return false;
         }
+        const att = normalizeAdminAttendance(rec.attendanceStatus);
+        if (attFilter === 'ATTENDED' && att !== 'ATTENDED') return false;
+        if (attFilter === 'NO_SHOW' && att !== 'NO_SHOW') return false;
+        if (attFilter === 'UNMARKED' && (att === 'ATTENDED' || att === 'NO_SHOW')) return false;
         if (q) {
           const hay = [
             rec.fullName, rec.email, rec.phone, rec.profession,
-            rec.experienceLevel, rec.expectation, rec.timestamp
+            rec.experienceLevel, rec.expectation, rec.timestamp, att
           ].join(' ').toLowerCase();
           if (!hay.includes(q)) return false;
         }
@@ -922,14 +1007,133 @@
       });
     }
 
+    function startEditFormName(rowNumber) {
+      editingFormRowNumber = Number(rowNumber);
+      showFormEditFeedback('', '');
+      renderFormResponsesTable();
+      const input = document.getElementById('edit-name-input-' + editingFormRowNumber);
+      if (input) {
+        input.focus();
+        input.select();
+      }
+    }
+
+    function cancelEditFormName() {
+      editingFormRowNumber = null;
+      renderFormResponsesTable();
+    }
+
+    async function postFormAttendeeUpdate(payload) {
+      const pin = getAdminPasscode();
+      if (!pin) {
+        lockAdminSession();
+        return { status: 'error', message: 'Admin session locked.' };
+      }
+      const resp = await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(Object.assign({
+          action: 'admin_update_form_attendee',
+          passcode: pin
+        }, payload))
+      });
+      return resp.json();
+    }
+
+    async function saveFormAttendeeName(rowNumber) {
+      const targetRow = Number(rowNumber);
+      const rec = cachedFormResponses.find(r => Number(r.rowNumber) === targetRow);
+      if (!rec) return;
+
+      const input = document.getElementById('edit-name-input-' + targetRow);
+      const saveBtn = document.getElementById('edit-name-save-' + targetRow);
+      const nextName = input ? input.value.trim() : '';
+      if (!nextName) {
+        showFormEditFeedback('error', 'Attendee name cannot be empty.');
+        if (input) input.focus();
+        return;
+      }
+
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = '...';
+      }
+
+      try {
+        const json = await postFormAttendeeUpdate({
+          rowNumber: targetRow,
+          expectedTimestamp: rec.timestamp || '',
+          fullName: nextName
+        });
+
+        if (json && json.status === 'success') {
+          rec.fullName = json.fullName || nextName;
+          if (typeof json.firstName === 'string') rec.firstName = json.firstName;
+          if (typeof json.surname === 'string') rec.surname = json.surname;
+          editingFormRowNumber = null;
+          showFormEditFeedback('success', json.message || ('Updated attendee name for Row ' + targetRow + '.'));
+          renderFormResponsesTable();
+        } else if (json && json.code === 'SHEET_READ_ONLY') {
+          showFormEditFeedback('warning', json.message);
+        } else {
+          showFormEditFeedback('error', (json && json.message) || 'Failed to update attendee name.');
+        }
+      } catch (err) {
+        showFormEditFeedback('error', 'Network error saving name: ' + err);
+      } finally {
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          saveBtn.textContent = '✓ Save';
+        }
+      }
+    }
+
+    async function saveFormAttendance(rowNumber, nextStatus, selectEl) {
+      const targetRow = Number(rowNumber);
+      const rec = cachedFormResponses.find(r => Number(r.rowNumber) === targetRow);
+      if (!rec) return;
+
+      const prevStatus = normalizeAdminAttendance(rec.attendanceStatus);
+      const cleanNext = normalizeAdminAttendance(nextStatus);
+      if (selectEl) selectEl.disabled = true;
+
+      try {
+        const json = await postFormAttendeeUpdate({
+          rowNumber: targetRow,
+          expectedTimestamp: rec.timestamp || '',
+          attendanceStatus: cleanNext
+        });
+
+        if (json && json.status === 'success') {
+          rec.attendanceStatus = normalizeAdminAttendance(json.attendanceStatus != null ? json.attendanceStatus : cleanNext);
+          showFormEditFeedback('success', json.message || ('Updated attendance for Row ' + targetRow + '.'));
+          renderFormResponsesTable();
+        } else {
+          if (selectEl) selectEl.value = prevStatus;
+          if (json && json.code === 'SHEET_READ_ONLY') {
+            showFormEditFeedback('warning', json.message);
+          } else {
+            showFormEditFeedback('error', (json && json.message) || 'Failed to save attendance status.');
+          }
+        }
+      } catch (err) {
+        if (selectEl) selectEl.value = prevStatus;
+        showFormEditFeedback('error', 'Network error saving attendance: ' + err);
+      } finally {
+        if (selectEl) selectEl.disabled = false;
+      }
+    }
+
     function renderFormResponsesTable() {
       const body = document.getElementById('form-responses-table-body');
       const badge = document.getElementById('form-sheet-badge');
+      const summaryEl = document.getElementById('form-attendance-summary');
       if (!body) return;
 
       if (!formResponsesSupported) {
         if (badge) badge.textContent = 'Backend update required';
-        body.innerHTML = '<tr><td colspan="8" style="text-align:center; white-space:normal; color:#B45309; padding:1.5rem; line-height:1.6;">Live Google Form sync is not enabled on the deployed Google Apps Script yet. Copy the updated <strong>google-sheets-webhook.js</strong> into your Google Sheet\'s Apps Script editor and redeploy the Web App to automatically load responses from your <strong>Form Responses 1</strong> tab here.</td></tr>';
+        if (summaryEl) summaryEl.textContent = '';
+        body.innerHTML = '<tr><td colspan="9" style="text-align:center; white-space:normal; color:#B45309; padding:1.5rem; line-height:1.6;">Live Google Form sync is not enabled on the deployed Google Apps Script yet. Copy the updated <strong>google-sheets-webhook.js</strong> into your Google Sheet\'s Apps Script editor and redeploy the Web App to automatically load responses from your <strong>Form Responses 1</strong> tab here.</td></tr>';
         return;
       }
 
@@ -937,14 +1141,28 @@
         badge.textContent = cachedFormSheetName ? `Sheet: "${cachedFormSheetName}" (${cachedFormResponses.length} total)` : 'No linked Form Responses sheet found yet';
       }
 
+      if (summaryEl) {
+        let attendedCnt = 0;
+        let noShowCnt = 0;
+        let unmarkedCnt = 0;
+        cachedFormResponses.forEach(r => {
+          const st = normalizeAdminAttendance(r.attendanceStatus);
+          if (st === 'ATTENDED') attendedCnt += 1;
+          else if (st === 'NO_SHOW') noShowCnt += 1;
+          else unmarkedCnt += 1;
+        });
+        summaryEl.textContent = `Attended: ${attendedCnt} · No-Show: ${noShowCnt} · Unmarked: ${unmarkedCnt}`;
+      }
+
       const list = getFilteredFormResponses();
       if (!list.length) {
-        body.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:1.25rem; color:#64748B;">No matching Google Form responses found.</td></tr>';
+        body.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:1.25rem; color:#64748B;">No matching Google Form responses found.</td></tr>';
         return;
       }
 
       body.innerHTML = '';
       list.forEach((rec, idx) => {
+        const rowNum = Number(rec.rowNumber || (idx + 1));
         const displayName = rec.fullName || [rec.firstName, rec.surname].filter(Boolean).join(' ') || 'Learner';
         const digits = String(rec.phone || '').replace(/\D/g, '');
         const phone10 = digits.slice(-10);
@@ -964,15 +1182,42 @@
           ? 'badge-paid'
           : (expText.toLowerCase() === 'intermediate' ? 'badge-partial' : 'badge-pending');
 
+        const attStatus = normalizeAdminAttendance(rec.attendanceStatus);
+        const attSelectCls = attStatus === 'ATTENDED'
+          ? 'att-attended'
+          : (attStatus === 'NO_SHOW' ? 'att-no-show' : 'att-registered');
+
+        const canEditRow = Boolean(rec.rowNumber);
+        const isEditingThis = canEditRow && editingFormRowNumber === rowNum;
+        const nameCellHtml = isEditingThis
+          ? `<div class="form-edit-row">
+              <input type="text" id="edit-name-input-${rowNum}" class="form-edit-input" value="${escapeHtml(displayName)}" onkeydown="if(event.key==='Enter'){event.preventDefault();saveFormAttendeeName(${rowNum});}else if(event.key==='Escape'){cancelEditFormName();}">
+              <button type="button" id="edit-name-save-${rowNum}" class="btn-sm btn-unlock" onclick="saveFormAttendeeName(${rowNum})">✓ Save</button>
+              <button type="button" class="btn-edit-inline" onclick="cancelEditFormName()">✕</button>
+            </div>`
+          : `<div style="display:flex; align-items:center; gap:0.45rem;">
+              <strong>${escapeHtml(displayName)}</strong>
+              ${canEditRow ? `<button type="button" class="btn-edit-inline" onclick="startEditFormName(${rowNum})" title="Edit attendee name">✏️ Edit</button>` : ''}
+            </div>`;
+
+        const attCellHtml = canEditRow
+          ? `<select class="form-att-select ${attSelectCls}" onchange="saveFormAttendance(${rowNum}, this.value, this)">
+              <option value=""${(attStatus === '' || attStatus === 'REGISTERED') ? ' selected' : ''}>🕒 Registered</option>
+              <option value="ATTENDED"${attStatus === 'ATTENDED' ? ' selected' : ''}>✅ Attended</option>
+              <option value="NO_SHOW"${attStatus === 'NO_SHOW' ? ' selected' : ''}>❌ No-Show</option>
+            </select>`
+          : '—';
+
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td><strong>${escapeHtml(rec.rowNumber || (idx + 1))}</strong></td>
+          <td><strong>${escapeHtml(rowNum)}</strong></td>
           <td>${escapeHtml(rec.timestamp || '—')}</td>
-          <td><strong>${escapeHtml(displayName)}</strong></td>
+          <td>${nameCellHtml}</td>
           <td>${escapeHtml(rec.phone || '—')}<br><small style="color:#64748B;">${escapeHtml(rec.email || '—')}</small></td>
           <td>${escapeHtml(rec.profession || '—')}</td>
           <td><span class="badge ${expBadgeCls}">${escapeHtml(expText)}</span></td>
           <td style="white-space:normal; min-width:220px; max-width:340px;">${escapeHtml(rec.expectation || '—')}</td>
+          <td>${attCellHtml}</td>
           <td style="display:flex; gap:0.35rem; flex-wrap:wrap;">${waBtn}${emailBtn || (!waBtn ? '—' : '')}</td>
         `;
         body.appendChild(tr);
@@ -986,7 +1231,7 @@
         return;
       }
       const csvCell = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-      const headers = ['Row', 'Timestamp', 'First Name', 'Surname', 'Full Name', 'Email', 'WhatsApp Number', 'Current Profession', 'Experience Level', 'Session Expectation'];
+      const headers = ['Row', 'Timestamp', 'First Name', 'Surname', 'Full Name', 'Email', 'WhatsApp Number', 'Current Profession', 'Experience Level', 'Session Expectation', 'Attendance Status'];
       const lines = [headers.map(csvCell).join(',')];
       list.forEach((r, idx) => {
         lines.push([
@@ -999,7 +1244,8 @@
           r.phone || '',
           r.profession || '',
           r.experienceLevel || '',
-          r.expectation || ''
+          r.expectation || '',
+          normalizeAdminAttendance(r.attendanceStatus) || 'REGISTERED'
         ].map(csvCell).join(','));
       });
       const blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
