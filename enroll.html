@@ -408,7 +408,7 @@
               </label>
             </div>
 
-            <button type="submit" class="enrol-submit-btn" id="reg-submit-btn" style="width:100%; background:#1E3A5F;">
+            <button type="submit" class="enrol-submit-btn" id="reg-submit-btn" style="width:100%; background:#1E3A5F; color:#FFFFFF;">
               <span id="reg-submit-text" data-en="Complete Registration &amp; Unlock Payment Option &rarr;" data-mr="नोंदणी पूर्ण करा व पेमेंट पर्याय सक्रिय करा &rarr;">Complete Registration &amp; Unlock Payment Option &rarr;</span>
             </button>
           </form>
@@ -492,7 +492,7 @@
               </div>
             </div>
 
-            <button type="button" class="enrol-submit-btn" id="proceed-secure-payment-btn" onclick="initiateDynamicRazorpayOrder()" style="width:100%; background:#0F766E;">
+            <button type="button" class="enrol-submit-btn" id="proceed-secure-payment-btn" onclick="initiateDynamicRazorpayOrder()" style="width:100%; background:#0F766E; color:#FFFFFF;">
               <span id="proceed-secure-payment-text" data-en="Proceed to Secure Payment &rarr;" data-mr="सुरक्षित पेमेंटसाठी पुढे जा &rarr;">Proceed to Secure Payment &rarr;</span>
             </button>
 
@@ -727,7 +727,8 @@
               whatsapp: ph10,
               promoCode: promo,
               emailConsent: emailConsent,
-              whatsappConsent: whatsappConsent
+              whatsappConsent: whatsappConsent,
+              deferNotifications: true
             })
           });
           const json = await resp.json();
@@ -780,6 +781,30 @@
 
       activeRegistration = regResponse;
       selectedPaymentPlanId = regResponse.defaultPlanId;
+
+      // Fire confirmation emails, reminders, and admin alerts in background after unlocking payment UI
+      if (WEBHOOK_URL && regResponse.registrationId) {
+        try {
+          fetch(WEBHOOK_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'dispatch_registration_alerts',
+              registrationId: regResponse.registrationId,
+              learnerId: regResponse.learnerId,
+              learnerName: regResponse.learnerName,
+              firstName: fn,
+              surname: ln,
+              email: em,
+              whatsapp: ph10,
+              selectedCourse: selectedCourseKey,
+              emailConsent: emailConsent,
+              whatsappConsent: whatsappConsent
+            })
+          }).catch(() => {});
+        } catch (bgErr) {}
+      }
 
       // Save pending registration in localStorage so learner can resume anytime if checkout is closed
       const pendingState = {

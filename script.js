@@ -232,6 +232,10 @@ function setLang(lang) {
       if (mrPh) el.placeholder = mrPh;
     }
   });
+
+  try {
+    document.dispatchEvent(new CustomEvent('skillansh:langchange', { detail: { lang } }));
+  } catch (e) {}
 }
 
 function initLangSwitcher() {
@@ -1357,6 +1361,688 @@ function initContentCopyProtection() {
   });
 }
 
+/* ==========================================================================
+   SKILLANSH 2026 HOME INTERACTIVE MODULES
+   1) 5-Stage Progression Explorer
+   2) Interactive Power BI Sales Dashboard (12-Invoice Masterclass Dataset)
+   3) Office Workflow Before/After Switcher
+   4) Role-Based Outcome Explorer
+   5) On-Site Free Live Masterclass Registration Modal (Google Sheets Sync)
+   ========================================================================== */
+
+function initPanchsutraExplorer() {
+  const tabs = document.querySelectorAll('.sk-stage-tab');
+  const panels = document.querySelectorAll('.sk-stage-panel');
+  if (!tabs.length || !panels.length) return;
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const targetId = tab.getAttribute('data-stage');
+      tabs.forEach(t => {
+        const active = t.getAttribute('data-stage') === targetId;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      panels.forEach(panel => {
+        panel.classList.toggle('is-active', panel.getAttribute('data-stage-panel') === targetId);
+      });
+    });
+  });
+}
+
+function initPowerBiLiveWidget() {
+  const root = document.getElementById('powerbi-live-widget');
+  if (!root) return;
+
+  const INVOICES = [
+    { id: 'JAN001', date: '2026-01-01', month: 'Jan', customer: 'ABC Traders', city: 'Pune', amount: 12500 },
+    { id: 'JAN002', date: '2026-01-05', month: 'Jan', customer: 'XYZ Enterprises', city: 'Mumbai', amount: 8500 },
+    { id: 'JAN003', date: '2026-01-12', month: 'Jan', customer: 'Global Sales', city: 'Nashik', amount: 15000 },
+    { id: 'JAN004', date: '2026-01-15', month: 'Jan', customer: 'Prime Solutions', city: 'Pune', amount: 9500 },
+    { id: 'FEB001', date: '2026-02-03', month: 'Feb', customer: 'Smart Services', city: 'Mumbai', amount: 6500 },
+    { id: 'FEB002', date: '2026-02-08', month: 'Feb', customer: 'ABC Traders', city: 'Nashik', amount: 18000 },
+    { id: 'FEB003', date: '2026-02-14', month: 'Feb', customer: 'Modern Industries', city: 'Pune', amount: 22000 },
+    { id: 'FEB004', date: '2026-02-21', month: 'Feb', customer: 'Global Sales', city: 'Mumbai', amount: 11000 },
+    { id: 'MAR001', date: '2026-03-04', month: 'Mar', customer: 'Prime Solutions', city: 'Nashik', amount: 7500 },
+    { id: 'MAR002', date: '2026-03-09', month: 'Mar', customer: 'Smart Services', city: 'Pune', amount: 13500 },
+    { id: 'MAR003', date: '2026-03-16', month: 'Mar', customer: 'North Star Ltd', city: 'Pune', amount: 9800 },
+    { id: 'MAR004', date: '2026-03-24', month: 'Mar', customer: 'Blue Sky Co.', city: 'Mumbai', amount: 7200 }
+  ];
+
+  // Consistent Skillansh BI Series Palette mapped to the 8 customers
+  const CUSTOMER_COLOR = {
+    'ABC Traders': '#142B4A',
+    'Global Sales': '#0F766E',
+    'Modern Industries': '#0284C7',
+    'Smart Services': '#F59E0B',
+    'Prime Solutions': '#4F46E5',
+    'North Star Ltd': '#10B981',
+    'XYZ Enterprises': '#E11D48',
+    'Blue Sky Co.': '#64748B'
+  };
+
+  const SHORT_CUST = {
+    'ABC Traders': 'ABC Tr.',
+    'Global Sales': 'Global',
+    'Modern Industries': 'Modern',
+    'Smart Services': 'Smart',
+    'Prime Solutions': 'Prime',
+    'North Star Ltd': 'North S.',
+    'XYZ Enterprises': 'XYZ Ent.',
+    'Blue Sky Co.': 'Blue Sky'
+  };
+
+  const MONTHS = ['Jan', 'Feb', 'Mar'];
+  const CITIES = ['Pune', 'Nashik', 'Mumbai'];
+  const state = { city: 'ALL', month: 'ALL', customer: 'ALL' };
+
+  const fmtInr = (num) => '\u20B9' + Number(num || 0).toLocaleString('en-IN');
+  const fmtK = (num) => {
+    const n = Number(num || 0);
+    if (n >= 1000) {
+      const k = n / 1000;
+      return '\u20B9' + (Number.isInteger(k) ? k : k.toFixed(1)) + 'K';
+    }
+    return '\u20B9' + n;
+  };
+
+  const kpiTotalEl = document.getElementById('pbi-kpi-total');
+  const kpiCountEl = document.getElementById('pbi-kpi-count');
+  const kpiCustEl = document.getElementById('pbi-kpi-cust');
+  const kpiTopCityEl = document.getElementById('pbi-kpi-topcity');
+  const kpiTopCitySubEl = document.getElementById('pbi-kpi-topcity-sub');
+  const pieEl = document.getElementById('pbi-pie-chart');
+  const pieLegendEl = document.getElementById('pbi-pie-legend');
+  const custColEl = document.getElementById('pbi-cust-col-chart');
+  const donutEl = document.getElementById('pbi-donut-chart');
+  const donutLegendEl = document.getElementById('pbi-donut-legend');
+  const regionColEl = document.getElementById('pbi-region-col-chart');
+  const waterfallEl = document.getElementById('pbi-waterfall-chart');
+  const stackedRegionEl = document.getElementById('pbi-stacked-region-chart');
+  const resetBtn = document.getElementById('pbi-reset-btn');
+  const statusChip = document.getElementById('pbi-filter-status');
+
+  // Optional live Microsoft Power BI Service iframe switch if URL is configured
+  const cfg = window.ACCOUNTPRO_CONFIG || {};
+  const cloudToggle = document.getElementById('pbi-cloud-toggle');
+  const builtInView = document.getElementById('pbi-builtin-view');
+  const cloudView = document.getElementById('pbi-cloud-view');
+  if (cfg.POWERBI_EMBED_URL && cloudToggle && cloudView && builtInView) {
+    cloudToggle.style.display = 'inline-flex';
+    let loadedCloud = false;
+    cloudToggle.addEventListener('click', () => {
+      const showingCloud = cloudView.style.display === 'block';
+      if (showingCloud) {
+        cloudView.style.display = 'none';
+        builtInView.style.display = 'block';
+        cloudToggle.textContent = 'Live Cloud Report';
+      } else {
+        if (!loadedCloud) {
+          cloudView.innerHTML = `<iframe title="Skillansh Live Power BI Report" src="${cfg.POWERBI_EMBED_URL}" style="width:100%;height:540px;border:0;border-radius:10px;" allowfullscreen="true"></iframe>`;
+          loadedCloud = true;
+        }
+        builtInView.style.display = 'none';
+        cloudView.style.display = 'block';
+        cloudToggle.textContent = 'Interactive Preview';
+      }
+    });
+  }
+
+  function polarToCartesian(cx, cy, r, angleDeg) {
+    const rad = ((angleDeg - 90) * Math.PI) / 180.0;
+    return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+  }
+
+  function describeSector(cx, cy, r, startAngle, endAngle) {
+    const start = polarToCartesian(cx, cy, r, endAngle);
+    const end = polarToCartesian(cx, cy, r, startAngle);
+    const largeArc = endAngle - startAngle <= 180 ? '0' : '1';
+    return `M ${cx} ${cy} L ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 ${largeArc} 0 ${end.x.toFixed(2)} ${end.y.toFixed(2)} Z`;
+  }
+
+  function describeDonutArc(cx, cy, rOuter, rInner, startAngle, endAngle) {
+    const p1 = polarToCartesian(cx, cy, rOuter, endAngle);
+    const p2 = polarToCartesian(cx, cy, rOuter, startAngle);
+    const p3 = polarToCartesian(cx, cy, rInner, startAngle);
+    const p4 = polarToCartesian(cx, cy, rInner, endAngle);
+    const largeArc = endAngle - startAngle <= 180 ? '0' : '1';
+    return `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A ${rOuter} ${rOuter} 0 ${largeArc} 0 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)} L ${p3.x.toFixed(2)} ${p3.y.toFixed(2)} A ${rInner} ${rInner} 0 ${largeArc} 1 ${p4.x.toFixed(2)} ${p4.y.toFixed(2)} Z`;
+  }
+
+  function toggleCustomer(name) {
+    state.customer = state.customer === name ? 'ALL' : name;
+    render();
+  }
+
+  function render() {
+    const isMr = (typeof currentLang !== 'undefined' && currentLang === 'mr') || document.documentElement.lang === 'mr';
+    const filtered = INVOICES.filter(row => {
+      if (state.city !== 'ALL' && row.city !== state.city) return false;
+      if (state.month !== 'ALL' && row.month !== state.month) return false;
+      if (state.customer !== 'ALL' && row.customer !== state.customer) return false;
+      return true;
+    });
+
+    const totalAmt = filtered.reduce((s, r) => s + r.amount, 0);
+    const uniqCust = new Set(filtered.map(r => r.customer)).size;
+    if (kpiTotalEl) kpiTotalEl.textContent = fmtInr(totalAmt);
+    if (kpiCountEl) kpiCountEl.textContent = String(filtered.length);
+    if (kpiCustEl) kpiCustEl.textContent = String(uniqCust);
+
+    const citySumsForTop = {};
+    filtered.forEach(r => { citySumsForTop[r.city] = (citySumsForTop[r.city] || 0) + r.amount; });
+    const sortedCitiesTop = Object.entries(citySumsForTop).sort((a, b) => b[1] - a[1]);
+    if (kpiTopCityEl && kpiTopCitySubEl) {
+      if (sortedCitiesTop.length) {
+        kpiTopCityEl.textContent = sortedCitiesTop[0][0];
+        kpiTopCitySubEl.textContent = fmtInr(sortedCitiesTop[0][1]);
+      } else {
+        kpiTopCityEl.textContent = '\u2014';
+        kpiTopCitySubEl.textContent = fmtInr(0);
+      }
+    }
+
+    root.querySelectorAll('[data-pbi-city]').forEach(btn => {
+      btn.classList.toggle('is-active', btn.getAttribute('data-pbi-city') === state.city);
+    });
+    root.querySelectorAll('[data-pbi-month]').forEach(btn => {
+      btn.classList.toggle('is-active', btn.getAttribute('data-pbi-month') === state.month);
+    });
+
+    if (statusChip) {
+      const parts = [];
+      if (state.city !== 'ALL') parts.push(state.city);
+      if (state.month !== 'ALL') parts.push(state.month + ' 2026');
+      if (state.customer !== 'ALL') parts.push(state.customer);
+      statusChip.textContent = parts.length
+        ? (isMr
+            ? `फिल्टर: ${parts.join(' · ')} (${filtered.length} नोंदी)`
+            : `Filtered: ${parts.join(' · ')} (${filtered.length} ${filtered.length === 1 ? 'row' : 'rows'})`)
+        : (isMr ? '३ Excel फायली एकत्र · १२ इनव्हॉईस' : '3 Excel Files Combined · 12 Invoices');
+    }
+
+    // Aggregate customer stats ignoring state.customer so customer visuals stay cross-filterable
+    const custScope = INVOICES.filter(r =>
+      (state.city === 'ALL' || r.city === state.city) &&
+      (state.month === 'ALL' || r.month === state.month)
+    );
+    const custAgg = {};
+    custScope.forEach(r => {
+      if (!custAgg[r.customer]) custAgg[r.customer] = { name: r.customer, amount: 0, count: 0 };
+      custAgg[r.customer].amount += r.amount;
+      custAgg[r.customer].count += 1;
+    });
+    const custByAmt = Object.values(custAgg).sort((a, b) => b.amount - a.amount);
+    const custByCount = Object.values(custAgg).sort((a, b) => b.count - a.count || b.amount - a.amount);
+    const scopeTotalAmt = Math.max(1, custByAmt.reduce((s, x) => s + x.amount, 0));
+    const scopeTotalCnt = Math.max(1, custByCount.reduce((s, x) => s + x.count, 0));
+
+    // 1. Customer Sales Report (SVG Pie Chart)
+    if (pieEl && pieLegendEl) {
+      if (!custByAmt.length) {
+        pieEl.innerHTML = `<div style="padding:2rem;color:#64748B;font-size:0.8rem;">No matching data</div>`;
+        pieLegendEl.innerHTML = '';
+      } else {
+        let angle = 0;
+        const paths = custByAmt.map(item => {
+          const share = item.amount / scopeTotalAmt;
+          const sweep = share * 360;
+          const midAngle = angle + sweep / 2;
+          const color = CUSTOMER_COLOR[item.name] || '#142B4A';
+          const isSel = state.customer === item.name;
+          const isDim = state.customer !== 'ALL' && !isSel;
+          const opacity = isDim ? '0.28' : '1';
+          const stroke = isSel ? '#F59E0B' : '#FFFFFF';
+          const sw = isSel ? '2.5' : '1.5';
+          const pctText = (share * 100).toFixed(1) + '%';
+          let shape;
+          if (share >= 0.999) {
+            shape = `<circle class="sk-pbi-slice-btn" data-cust-pick="${item.name}" cx="110" cy="95" r="74" fill="${color}" stroke="${stroke}" stroke-width="${sw}" opacity="${opacity}"><title>${item.name}: ${fmtInr(item.amount)} (${pctText})</title></circle>`;
+          } else {
+            shape = `<path class="sk-pbi-slice-btn" data-cust-pick="${item.name}" d="${describeSector(110, 95, 74, angle, angle + sweep)}" fill="${color}" stroke="${stroke}" stroke-width="${sw}" opacity="${opacity}"><title>${item.name}: ${fmtInr(item.amount)} (${pctText})</title></path>`;
+          }
+          const lblPos = polarToCartesian(110, 95, 50, midAngle);
+          const lbl = sweep >= 24 ? `<text x="${lblPos.x.toFixed(1)}" y="${lblPos.y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="#FFFFFF" font-size="9.5" font-weight="800" style="pointer-events:none;">${Math.round(share * 100)}%</text>` : '';
+          angle += sweep;
+          return shape + lbl;
+        }).join('');
+
+        pieEl.innerHTML = `<svg viewBox="0 0 220 190" width="220" height="190" role="img" aria-label="Customer Sales Pie Chart">${paths}</svg>`;
+        pieLegendEl.innerHTML = custByAmt.map(item => {
+          const isSel = state.customer === item.name;
+          const isDim = state.customer !== 'ALL' && !isSel;
+          const pct = Math.round((item.amount / scopeTotalAmt) * 100);
+          return `<button type="button" class="sk-pbi-legend-item ${isSel ? 'is-selected' : ''} ${isDim ? 'is-dim' : ''}" data-cust-pick="${item.name}"><span class="sk-pbi-dot" style="background:${CUSTOMER_COLOR[item.name] || '#142B4A'};"></span><span>${SHORT_CUST[item.name] || item.name} (${pct}%)</span></button>`;
+        }).join('');
+
+        root.querySelectorAll('#pbi-pie-chart [data-cust-pick], #pbi-pie-legend [data-cust-pick]').forEach(el => {
+          el.addEventListener('click', () => toggleCustomer(el.getAttribute('data-cust-pick')));
+        });
+      }
+    }
+
+    // 2. Invoices by Customer (Vertical Columns)
+    if (custColEl) {
+      const maxCnt = Math.max(1, ...custByCount.map(x => x.count));
+      custColEl.innerHTML = custByCount.map(item => {
+        const hPct = Math.max(14, Math.round((item.count / maxCnt) * 190));
+        const isSel = state.customer === item.name;
+        const isDim = state.customer !== 'ALL' && !isSel;
+        const barColor = isSel ? '#F59E0B' : (CUSTOMER_COLOR[item.name] || '#142B4A');
+        return `
+          <button type="button" class="sk-pbi-vcol-btn ${isDim ? 'is-dim' : ''}" data-cust-pick="${item.name}" title="${item.name}: ${item.count}">
+            <span class="sk-pbi-vcol-val">${item.count}</span>
+            <span class="sk-pbi-vcol-bar" style="height:${hPct}px;background:${barColor};"></span>
+            <span class="sk-pbi-vcol-lbl">${SHORT_CUST[item.name] || item.name}</span>
+          </button>`;
+      }).join('');
+      custColEl.querySelectorAll('[data-cust-pick]').forEach(btn => {
+        btn.addEventListener('click', () => toggleCustomer(btn.getAttribute('data-cust-pick')));
+      });
+    }
+
+    // 3. Total Count by Customer (Donut Chart with Live Center Total)
+    if (donutEl && donutLegendEl) {
+      const centerCnt = filtered.length;
+      if (!custByCount.length) {
+        donutEl.innerHTML = `<div style="padding:1.25rem;color:#64748B;font-size:0.8rem;">No data</div>`;
+        donutLegendEl.innerHTML = '';
+      } else {
+        let angle = 0;
+        const arcs = custByCount.map(item => {
+          const share = item.count / scopeTotalCnt;
+          const sweep = share * 360;
+          const color = CUSTOMER_COLOR[item.name] || '#142B4A';
+          const isSel = state.customer === item.name;
+          const isDim = state.customer !== 'ALL' && !isSel;
+          const opacity = isDim ? '0.28' : '1';
+          const stroke = isSel ? '#F59E0B' : '#FFFFFF';
+          const sw = isSel ? '2.2' : '1.5';
+          const pctText = (share * 100).toFixed(1) + '%';
+          if (share >= 0.999) {
+            return `<circle class="sk-pbi-slice-btn" data-cust-pick="${item.name}" cx="80" cy="70" r="46" fill="none" stroke="${color}" stroke-width="20" opacity="${opacity}"><title>${item.name}: ${item.count} (${pctText})</title></circle>`;
+          }
+          const d = describeDonutArc(80, 70, 56, 34, angle, angle + sweep);
+          angle += sweep;
+          return `<path class="sk-pbi-slice-btn" data-cust-pick="${item.name}" d="${d}" fill="${color}" stroke="${stroke}" stroke-width="${sw}" opacity="${opacity}"><title>${item.name}: ${item.count} (${pctText})</title></path>`;
+        }).join('');
+
+        donutEl.innerHTML = `
+          <svg viewBox="0 0 160 140" width="160" height="140" role="img" aria-label="Invoice Count Donut Chart">
+            ${arcs}
+            <text x="80" y="68" text-anchor="middle" dominant-baseline="middle" fill="#142B4A" font-size="22" font-weight="800">${centerCnt}</text>
+            <text x="80" y="84" text-anchor="middle" dominant-baseline="middle" fill="#64748B" font-size="8.5" font-weight="700">${isMr ? 'एकूण' : 'ORDERS'}</text>
+          </svg>`;
+
+        donutLegendEl.innerHTML = custByCount.slice(0, 4).map(item => {
+          const isSel = state.customer === item.name;
+          const isDim = state.customer !== 'ALL' && !isSel;
+          return `<button type="button" class="sk-pbi-legend-item ${isSel ? 'is-selected' : ''} ${isDim ? 'is-dim' : ''}" data-cust-pick="${item.name}"><span class="sk-pbi-dot" style="background:${CUSTOMER_COLOR[item.name] || '#142B4A'};"></span><span>${SHORT_CUST[item.name] || item.name} (${item.count})</span></button>`;
+        }).join('');
+
+        root.querySelectorAll('#pbi-donut-chart [data-cust-pick], #pbi-donut-legend [data-cust-pick]').forEach(el => {
+          el.addEventListener('click', () => toggleCustomer(el.getAttribute('data-cust-pick')));
+        });
+      }
+    }
+
+    // 4. Total Amount by Region (Vertical Columns)
+    if (regionColEl) {
+      const regionRows = INVOICES.filter(r =>
+        (state.month === 'ALL' || r.month === state.month) &&
+        (state.customer === 'ALL' || r.customer === state.customer)
+      );
+      const regTotals = CITIES.map(c => ({
+        city: c,
+        sum: regionRows.filter(r => r.city === c).reduce((s, r) => s + r.amount, 0)
+      })).sort((a, b) => b.sum - a.sum);
+      const maxReg = Math.max(1, ...regTotals.map(x => x.sum));
+      regionColEl.innerHTML = regTotals.map(item => {
+        const hPct = item.sum ? Math.max(10, Math.round((item.sum / maxReg) * 125)) : 4;
+        const isSel = state.city === item.city;
+        const isDim = state.city !== 'ALL' && !isSel;
+        const bg = isSel ? '#F59E0B' : 'linear-gradient(180deg, #0F766E 0%, #142B4A 100%)';
+        return `
+          <button type="button" class="sk-pbi-vcol-btn ${isDim ? 'is-dim' : ''}" data-region-pick="${item.city}">
+            <span class="sk-pbi-vcol-val">${fmtK(item.sum)}</span>
+            <span class="sk-pbi-vcol-bar" style="height:${hPct}px;background:${bg};"></span>
+            <span class="sk-pbi-vcol-lbl">${item.city}</span>
+          </button>`;
+      }).join('');
+      regionColEl.querySelectorAll('[data-region-pick]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const c = btn.getAttribute('data-region-pick');
+          state.city = state.city === c ? 'ALL' : c;
+          render();
+        });
+      });
+    }
+
+    // 5. Monthly Invoice Waterfall (Jan + Feb + Mar -> Total)
+    if (waterfallEl) {
+      const wfRows = INVOICES.filter(r =>
+        (state.city === 'ALL' || r.city === state.city) &&
+        (state.customer === 'ALL' || r.customer === state.customer)
+      );
+      const mCounts = MONTHS.map(m => ({
+        month: m,
+        cnt: wfRows.filter(r => r.month === m).length
+      }));
+      const totalCnt = Math.max(1, wfRows.length);
+      let running = 0;
+      const plotH = 128;
+
+      const colsHtml = mCounts.map(m => {
+        const bottomPx = Math.round((running / totalCnt) * plotH);
+        running += m.cnt;
+        const heightPx = m.cnt ? Math.max(14, Math.round((m.cnt / totalCnt) * plotH)) : 4;
+        const isSel = state.month === m.month;
+        const isDim = state.month !== 'ALL' && !isSel;
+        return `
+          <button type="button" class="sk-pbi-wf-col ${isSel ? 'is-selected' : ''} ${isDim ? 'is-dim' : ''}" data-wf-month="${m.month}">
+            <div class="sk-pbi-wf-bar-wrap" style="bottom:${bottomPx}px;height:${heightPx + 16}px;">
+              <span class="sk-pbi-wf-val">${m.cnt}</span>
+              <span class="sk-pbi-wf-block" style="height:${heightPx}px;"></span>
+            </div>
+          </button>`;
+      }).join('') + `
+        <button type="button" class="sk-pbi-wf-col" data-wf-total="true" data-wf-month="ALL">
+          <div class="sk-pbi-wf-bar-wrap" style="bottom:0px;height:${plotH + 16}px;">
+            <span class="sk-pbi-wf-val">${wfRows.length}</span>
+            <span class="sk-pbi-wf-block" style="height:${wfRows.length ? plotH : 4}px;"></span>
+          </div>
+        </button>`;
+
+      waterfallEl.innerHTML = `
+        <div class="sk-pbi-wf-plot">${colsHtml}</div>
+        <div class="sk-pbi-wf-labels">
+          <span>Jan</span><span>Feb</span><span>Mar</span><span>${isMr ? 'एकूण' : 'Total'}</span>
+        </div>
+        <div class="sk-pbi-wf-foot">
+          <span><i class="sk-pbi-dot" style="background:#0F766E;"></i>${isMr ? 'वाढ' : 'Increase'}</span>
+          <span><i class="sk-pbi-dot" style="background:#142B4A;"></i>${isMr ? 'एकूण' : 'Total'}</span>
+        </div>`;
+
+      waterfallEl.querySelectorAll('[data-wf-month]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const m = btn.getAttribute('data-wf-month');
+          state.month = (m === 'ALL' || state.month === m) ? 'ALL' : m;
+          render();
+        });
+      });
+    }
+
+    // 6. Sales by Region & Customer (Stacked Horizontal Bars)
+    if (stackedRegionEl) {
+      const stackScope = INVOICES.filter(r => state.month === 'ALL' || r.month === state.month);
+      const cityGroups = CITIES.map(city => {
+        const rows = stackScope.filter(r => r.city === city);
+        const byCust = {};
+        rows.forEach(r => { byCust[r.customer] = (byCust[r.customer] || 0) + r.amount; });
+        const segs = Object.entries(byCust).sort((a, b) => b[1] - a[1]);
+        const sum = segs.reduce((s, x) => s + x[1], 0);
+        return { city, segs, sum };
+      }).sort((a, b) => b.sum - a.sum);
+      const maxCityTotal = Math.max(1, ...cityGroups.map(g => g.sum));
+
+      stackedRegionEl.innerHTML = cityGroups.map(g => {
+        const segHtml = g.segs.map(([cust, amt]) => {
+          const widthPct = ((amt / maxCityTotal) * 100).toFixed(2);
+          const isDim = (state.city !== 'ALL' && state.city !== g.city) || (state.customer !== 'ALL' && state.customer !== cust);
+          const color = CUSTOMER_COLOR[cust] || '#142B4A';
+          const showLbl = Number(widthPct) >= 14;
+          return `<button type="button" class="sk-pbi-stack-seg ${isDim ? 'is-dim' : ''}" data-stack-cust="${cust}" style="width:${widthPct}%;background:${color};" title="${g.city} · ${cust}: ${fmtInr(amt)}">${showLbl ? fmtK(amt).replace('\u20B9', '') : ''}</button>`;
+        }).join('');
+        return `
+          <div class="sk-pbi-stack-row">
+            <div class="sk-pbi-stack-meta">
+              <span>${g.city}</span>
+              <span>${fmtInr(g.sum)}</span>
+            </div>
+            <div class="sk-pbi-stack-track">${segHtml || '<span style="font-size:0.7rem;color:#94A3B8;padding:4px 8px;">0</span>'}</div>
+          </div>`;
+      }).join('');
+
+      stackedRegionEl.querySelectorAll('[data-stack-cust]').forEach(btn => {
+        btn.addEventListener('click', () => toggleCustomer(btn.getAttribute('data-stack-cust')));
+      });
+    }
+  }
+
+  root.querySelectorAll('[data-pbi-city]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.city = btn.getAttribute('data-pbi-city');
+      render();
+    });
+  });
+
+  root.querySelectorAll('[data-pbi-month]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.month = btn.getAttribute('data-pbi-month');
+      render();
+    });
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      state.city = 'ALL';
+      state.month = 'ALL';
+      state.customer = 'ALL';
+      render();
+    });
+  }
+
+  document.addEventListener('skillansh:langchange', render);
+  render();
+}
+
+function initWorkflowSwitcher() {
+  const root = document.getElementById('workflow-switcher');
+  if (!root) return;
+
+  let activeScenario = 'combine';
+  let activeMode = 'after';
+
+  const scenBtns = root.querySelectorAll('.sk-wf-scen-btn');
+  const modeBtns = root.querySelectorAll('.sk-wf-mode-btn');
+  const panels = root.querySelectorAll('.sk-wf-panel');
+
+  function update() {
+    scenBtns.forEach(b => b.classList.toggle('is-active', b.getAttribute('data-scen') === activeScenario));
+    modeBtns.forEach(b => b.classList.toggle('is-active', b.getAttribute('data-mode') === activeMode));
+    panels.forEach(p => {
+      const match = p.getAttribute('data-panel-scen') === activeScenario && p.getAttribute('data-panel-mode') === activeMode;
+      p.style.display = match ? 'block' : 'none';
+    });
+  }
+
+  scenBtns.forEach(b => {
+    b.addEventListener('click', () => {
+      activeScenario = b.getAttribute('data-scen');
+      update();
+    });
+  });
+
+  modeBtns.forEach(b => {
+    b.addEventListener('click', () => {
+      activeMode = b.getAttribute('data-mode');
+      update();
+    });
+  });
+
+  update();
+}
+
+function initRoleExplorer() {
+  const btns = document.querySelectorAll('.sk-role-btn');
+  const panels = document.querySelectorAll('.sk-role-brief');
+  if (!btns.length || !panels.length) return;
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const role = btn.getAttribute('data-role');
+      btns.forEach(b => {
+        const active = b.getAttribute('data-role') === role;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      panels.forEach(p => {
+        p.style.display = p.getAttribute('data-role-panel') === role ? 'grid' : 'none';
+      });
+    });
+  });
+}
+
+function initFreeSessionModal() {
+  const overlay = document.getElementById('free-session-overlay');
+  if (!overlay) return;
+
+  const closeBtn = document.getElementById('fs-modal-close');
+  const doneBtn = document.getElementById('fs-done-btn');
+  const form = document.getElementById('free-session-form');
+  const successBox = document.getElementById('fs-success-box');
+  const submitBtn = document.getElementById('fs-submit-btn');
+  const btnText = document.getElementById('fs-btn-text');
+
+  function openModal() {
+    if (form) form.style.display = 'block';
+    if (successBox) successBox.style.display = 'none';
+    overlay.style.display = 'flex';
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    const first = document.getElementById('fs-firstname');
+    if (first) setTimeout(() => first.focus(), 140);
+  }
+
+  function closeModal() {
+    overlay.classList.remove('active');
+    overlay.style.display = 'none';
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-open-free-session="true"]').forEach(trigger => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal();
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (doneBtn) doneBtn.addEventListener('click', closeModal);
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.classList.contains('active')) closeModal();
+  });
+
+  if (form) {
+    form.querySelectorAll('input, select').forEach(inp => {
+      inp.addEventListener('input', () => {
+        inp.classList.remove('has-error');
+        const err = document.getElementById('err-' + inp.id);
+        if (err) err.style.display = 'none';
+      });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fnEl = document.getElementById('fs-firstname');
+      const lnEl = document.getElementById('fs-lastname');
+      const phEl = document.getElementById('fs-phone');
+      const emEl = document.getElementById('fs-email');
+      const roleEl = document.getElementById('fs-role');
+
+      let valid = true;
+      const showErr = (id, cond) => {
+        const el = document.getElementById('err-' + id);
+        const inp = document.getElementById(id);
+        if (cond) {
+          if (el) el.style.display = 'block';
+          if (inp) inp.classList.add('has-error');
+          valid = false;
+        }
+      };
+
+      showErr('fs-firstname', !fnEl || !fnEl.value.trim());
+      showErr('fs-lastname', !lnEl || !lnEl.value.trim());
+      const digits = phEl ? phEl.value.replace(/\D/g, '') : '';
+      showErr('fs-phone', digits.length < 10);
+      if (emEl && emEl.value.trim()) {
+        showErr('fs-email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emEl.value.trim()));
+      }
+
+      if (!valid) return;
+
+      const isMr = (typeof currentLang !== 'undefined' && currentLang === 'mr') || document.documentElement.lang === 'mr';
+      if (btnText) btnText.textContent = isMr ? 'नोंदणी पाठवत आहोत...' : 'Reserving Seat...';
+      if (submitBtn) submitBtn.disabled = true;
+
+      const fn = fnEl.value.trim();
+      const ln = lnEl.value.trim();
+      const payload = {
+        firstName: fn,
+        firstname: fn,
+        surname: ln,
+        lastname: ln,
+        name: `${fn} ${ln}`.trim(),
+        phone: phEl.value.trim(),
+        whatsapp: phEl.value.trim(),
+        email: emEl ? emEl.value.trim() : '',
+        role: roleEl ? roleEl.value : '',
+        topic: 'Free 90-Min Live Practical Masterclass',
+        plan: 'Free Live Masterclass Seat',
+        message: 'Registered from Skillansh Homepage Free Session Modal',
+        source: 'Home Free Live Masterclass Modal',
+        submitted_at: new Date().toISOString()
+      };
+
+      const cfg = window.ACCOUNTPRO_CONFIG || {};
+      if (cfg.GOOGLE_SHEET_WEBHOOK_URL) {
+        try {
+          fetch(cfg.GOOGLE_SHEET_WEBHOOK_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            cache: 'no-cache',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          }).catch(() => {});
+        } catch (err) {}
+      }
+
+      if (cfg.ENQUIRY_SUBMISSION_ENDPOINT) {
+        try {
+          fetch(cfg.ENQUIRY_SUBMISSION_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          }).catch(() => {});
+        } catch (err) {}
+      }
+
+      const waLinkEl = document.getElementById('fs-wa-community-link');
+      if (waLinkEl && cfg.WHATSAPP_COMMUNITY_URL) {
+        waLinkEl.href = cfg.WHATSAPP_COMMUNITY_URL;
+      }
+
+      setTimeout(() => {
+        form.style.display = 'none';
+        if (successBox) successBox.style.display = 'block';
+        if (submitBtn) submitBtn.disabled = false;
+        if (btnText) btnText.textContent = isMr ? 'मोफत सीट आरक्षित करा \u2192' : 'Reserve My Free Seat \u2192';
+      }, 350);
+    });
+  }
+}
+
+function initHomeInteractiveModules() {
+  initPanchsutraExplorer();
+  initPowerBiLiveWidget();
+  initWorkflowSwitcher();
+  initRoleExplorer();
+  initFreeSessionModal();
+}
+
 function initAll() {
   ensureQuickEnquiryModalInjected();
   initLangSwitcher();
@@ -1370,6 +2056,7 @@ function initAll() {
   initCountdown();
   initEnrolModal();
   initQuickEnquiryModal();
+  initHomeInteractiveModules();
   initContentCopyProtection();
 }
 

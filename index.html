@@ -24,8 +24,8 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/skillansh-favicon-v4.png">
   <link rel="icon" type="image/x-icon" href="/skillansh-favicon-v4.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/skillansh-apple-icon-v4.png">
-  <link rel="stylesheet" href="style.css?v=20261126b">
-  <link rel="stylesheet" href="chatbot.css?v=20261129a">
+  <link rel="stylesheet" href="style.css?v=20261205c">
+  <link rel="stylesheet" href="chatbot.css?v=20261205a">
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <meta name="copyright" content="© 2026 Skillansh (Girish Shelar). All Rights Reserved.">
   <script type="application/ld+json">
@@ -67,20 +67,21 @@
   </script>
 </head>
 
-<body>
+<body class="sk-home-editorial">
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <header>
-    <div class="top-bar">
-      <div class="container">
-        <span
-          data-en="🟢 Free 90-Min Live Practical Masterclass &middot; From Basic Skills to Business Excellence"
-          data-mr="🟢 ९०-मिनिटांची मोफत लाइव्ह प्रॅक्टिकल मास्टरक्लास &middot; बेसिक कौशल्यांपासून व्यावसायिक उत्कर्षापर्यंत">🟢
-          Free 90-Min Live Practical Masterclass &middot; From Basic Skills to Business Excellence</span>
-        <a href="https://forms.gle/TqDgYuWZYLHGGpYTA" target="_blank" rel="noopener noreferrer" class="top-bar-cta js-free-session-btn" data-en="Join Free Session &rarr;"
-          data-mr="मोफत लाइव्ह सत्रात सहभागी व्हा &rarr;">Join Free Session &rarr;</a>
-      </div>
+  <div class="top-bar">
+    <div class="container">
+      <span
+        data-en="Free 90-Min Live Practical Masterclass &middot; From Basic Skills to Business Excellence"
+        data-mr="९०-मिनिटांची मोफत लाईव्ह प्रॅक्टिकल मास्टरक्लास &middot; बेसिक कौशल्यांपासून व्यावसायिक उत्कर्षापर्यंत">Free 90-Min Live Practical Masterclass &middot; From Basic Skills to Business Excellence</span>
+      <button type="button" class="top-bar-cta" data-open-free-session="true"
+        data-en="Reserve Free Seat &rarr;"
+        data-mr="मोफत सीट आरक्षित करा &rarr;">Reserve Free Seat &rarr;</button>
     </div>
+  </div>
+
+  <header>
     <div class="container nav-wrap">
       <a href="index.html" class="brand" aria-label="Skillansh home">
         <img src="skillansh-logo.png?v=20261115c" alt="Skillansh logo" width="140" height="42">
@@ -89,7 +90,7 @@
         <ul class="nav-links" id="nav-links">
           <li><a href="index.html" aria-current="page"><span data-en="Home" data-mr="होम">Home</span></a></li>
           <li><a href="enroll.html"><span data-en="Course Registration" data-mr="कोर्स नोंदणी">Course Registration</span></a></li>
-          <li><a href="workshop.html"><span data-en="Live Workshop" data-mr="लाइव्ह कार्यशाळा">Live Workshop</span><span
+          <li><a href="workshop.html"><span data-en="Live Workshop" data-mr="लाईव्ह कार्यशाळा">Live Workshop</span><span
                 class="nav-live-chip">FREE</span></a></li>
           <li><a href="about.html"><span data-en="About &amp; Approach" data-mr="बद्दल व दृष्टिकोन">About &amp;
                 Approach</span></a></li>
@@ -97,7 +98,7 @@
         </ul>
       </nav>
       <button type="button" class="nav-enquiry-btn" id="open-quick-enquiry-btn" aria-label="Quick Enquiry">
-        <span class="nav-enquiry-icon">✉️</span>
+        <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
         <span data-en="Quick Enquiry" data-mr="त्वरित विचारणा">Quick Enquiry</span>
       </button>
       <button class="mobile-menu-btn" id="mobile-menu" aria-expanded="false" aria-controls="nav-links"
@@ -111,7 +112,7 @@
     </div>
   </header>
 
-  <main id="main-content" class="protected-copy-zone">
+  <main id="main-content">
 
     <!-- ============ SECTION 1: HERO SECTION ============ -->
     <section class="program-overview-banner hero-split-banner" aria-label="Build Digital Skills Hero">
@@ -142,33 +143,39 @@
             </p>
 
             <div class="hero-trust-strip">
-              <span class="hero-trust-pill"><span>📈</span> <span data-en="Workplace-Ready Skills"
-                  data-mr="कामाच्या ठिकाणी उपयुक्त">Workplace-Ready Skills</span></span>
-              <span class="hero-trust-pill"><span>⚡</span> <span data-en="Save 2-3 Hours Daily"
-                  data-mr="रोज २-३ तास वाचवा">Save 2-3 Hours Daily</span></span>
-              <span class="hero-trust-pill"><span>👨‍🏫</span> <span data-en="15+ Yrs Industry Mentor"
-                  data-mr="१५+ वर्षे प्रत्यक्ष अनुभव">15+ Yrs Industry Mentor</span></span>
+              <span class="hero-trust-pill">
+                <svg class="sk-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <span data-en="Workplace-Ready Skills" data-mr="कामाच्या ठिकाणी उपयुक्त">Workplace-Ready Skills</span>
+              </span>
+              <span class="hero-trust-pill">
+                <svg class="sk-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span data-en="Save 2–3 Hours Daily" data-mr="रोज २–३ तास वाचवा">Save 2–3 Hours Daily</span>
+              </span>
+              <span class="hero-trust-pill">
+                <svg class="sk-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span data-en="15+ Yrs Industry Mentor" data-mr="१५+ वर्षे प्रत्यक्ष अनुभव">15+ Yrs Industry Mentor</span>
+              </span>
             </div>
 
-            <!-- 3 CTAs as specified in Prompt -->
             <div class="hero-cta-group" style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
-              <a href="https://forms.gle/TqDgYuWZYLHGGpYTA" target="_blank" rel="noopener noreferrer" class="hero-btn-primary js-free-session-btn"
+              <button type="button" class="hero-btn-primary" data-open-free-session="true"
                 data-en="Join Free Session &rarr;"
-                data-mr="मोफत सत्रात सहभागी व्हा &rarr;">Join Free Session &rarr;</a>
+                data-mr="मोफत सत्रात सहभागी व्हा &rarr;">Join Free Session &rarr;</button>
               <a href="#programmes" class="hero-btn-secondary"
-                data-en="Explore Learning Programmes &darr;"
-                data-mr="अभ्यासक्रम प्रोग्राम्स पहा &darr;">Explore Learning Programmes &darr;</a>
+                data-en="Explore 5-Stage Roadmap &darr;"
+                data-mr="५-टप्प्यांचा अभ्यासक्रम पहा &darr;">Explore 5-Stage Roadmap &darr;</a>
+            </div>
+
+            <div class="hero-wa-inline-row">
+              <span data-en="Need guidance choosing a track?" data-mr="कोर्स निवडण्यास मदत हवी आहे?">Need guidance choosing a track?</span>
               <a href="https://wa.me/919922045007?text=Hello%20Skillansh%20Team,%20I%20would%20like%20to%20know%20more%20about%20your%20learning%20programmes%20and%20course%20details."
-                target="_blank" rel="noopener noreferrer"
-                style="display:inline-flex; align-items:center; gap:0.5rem; background:#25D366; color:#FFFFFF !important; padding:0.65rem 1.45rem; border-radius:10px; font-weight:800; font-size:0.9rem; text-decoration:none; box-shadow:0 4px 14px rgba(37,211,102,0.35); transition:transform 0.2s ease, box-shadow 0.2s ease;"
-                data-en="DM Us on WhatsApp" data-mr="WhatsApp वर मेसेज करा">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle; flex-shrink:0;" aria-hidden="true"><path fill="#FFFFFF" d="M12.004 2C6.48 2 2 6.48 2 12.004c0 1.762.458 3.483 1.332 5.006L2 22l5.122-1.342c1.472.804 3.125 1.228 4.882 1.228h.004c5.524 0 10.004-4.48 10.004-10.004 0-2.67-1.04-5.18-2.93-7.07A9.94 9.94 0 0012.004 2z"/><path fill="#25D366" d="M17.51 14.39c-.3-.15-1.78-.88-2.06-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.95 1.18-.18.2-.35.23-.65.08-.3-.15-1.27-.47-2.42-1.49-.9-.8-1.5-1.78-1.68-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.63-.93-2.24-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.51s1.08 2.91 1.23 3.11c.15.2 2.12 3.24 5.14 4.54.72.31 1.28.5 1.72.64.72.23 1.38.2 1.9.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.12-.28-.2-.58-.35z"/></svg>
-                <span>DM Us on WhatsApp</span>
-              </a>
+                target="_blank" rel="noopener noreferrer" class="hero-wa-inline-link"
+                data-en="Ask directly on WhatsApp (+91 9922045007) &rarr;"
+                data-mr="थेट WhatsApp वर विचारा (+९१ ९९२२०४५००७) &rarr;">Ask directly on WhatsApp (+91 9922045007) &rarr;</a>
             </div>
 
             <div class="hero-micro-note">
-              <span class="lock-icon">&#128274;</span>
+              <svg class="sk-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               <span
                 data-en="Practical learning instead of textbook theory &middot; Step-by-step guidance from beginner to advanced level."
                 data-mr="केवळ पुस्तकी ज्ञानाऐवजी प्रत्यक्ष कामाचा अनुभव &middot; बेसिकपासून प्रगत स्तरापर्यंत टप्प्याटप्प्याने मार्गदर्शन.">Practical
@@ -264,8 +271,7 @@
 
               <!-- Mentor Credibility Anchor -->
               <div class="transform-mentor-strip">
-                <img src="Image.png" alt="Girish Shelar" class="transform-mentor-avatar" width="40" height="40"
-                  loading="lazy">
+                <img src="Image.png" alt="Girish Shelar" class="transform-mentor-avatar" width="40" height="40">
                 <div class="transform-mentor-info">
                   <div class="mentor-lead-name" data-en="Guided by Girish Shelar"
                     data-mr="गिरीश शेलार यांच्या मार्गदर्शनाखाली">Guided by Girish Shelar</div>
@@ -283,463 +289,1101 @@
       </div>
     </section>
 
-    <!-- ============ SECTION 2: WHAT IS SKILLANSH? ============ -->
-    <section class="section section-white" id="about-skillansh" style="padding: 3.5rem 0;">
+    <!-- ============ SECTION 2: ABOUT & METHODOLOGY (ASYYMETRIC EDITORIAL SPLIT) ============ -->
+    <section class="sk-sec-cream" id="about-skillansh">
+      <div class="container">
+        <div class="sk-about-split">
+          <div class="sk-about-intro">
+            <span class="eyebrow" data-en="Why Skillansh Exists" data-mr="Skillansh बद्दल">Why Skillansh Exists</span>
+            <h2 data-en="Practical Office Skills — Built for Work, Not Textbooks." data-mr="प्रत्यक्ष कामासाठी उपयुक्त डिजिटल कौशल्ये — फक्त पुस्तकी ज्ञान नाही.">
+              Practical Office Skills — Built for Work, Not Textbooks.</h2>
+            <p data-en="Most courses teach disconnected shortcuts you forget by Monday. Skillansh trains you on the exact messy files, reconciliation workflows, and multi-branch reporting challenges Indian teams handle every week."
+              data-mr="बरेच कोर्सेस असे शॉर्टकट्स शिकवतात जे कामावर उपयोगी पडत नाहीत. Skillansh मध्ये तुम्हाला खऱ्या ऑफिस फाइल्स, रिकन्सिलिएशन आणि मल्टी-ब्रँच रिपोर्टिंगचे प्रत्यक्ष प्रशिक्षण मिळते.">
+              Most courses teach disconnected shortcuts you forget by Monday. Skillansh trains you on the exact messy files, reconciliation workflows, and multi-branch reporting challenges Indian teams handle every week.</p>
+
+            <div class="sk-method-strip" aria-label="Skillansh Learning Method">
+              <div class="sk-method-step">
+                <strong data-en="01 · Learn" data-mr="०१ · शिका">01 · Learn</strong>
+                <span data-en="Clear visual logic from basics" data-mr="मुळापासून सोपी व स्पष्ट मांडणी">Clear visual logic from basics</span>
+              </div>
+              <div class="sk-method-step">
+                <strong data-en="02 · Apply" data-mr="०२ · वापरा">02 · Apply</strong>
+                <span data-en="Practice on real business sheets" data-mr="खऱ्या बिझनेस फाइल्सवर सराव">Practice on real business sheets</span>
+              </div>
+              <div class="sk-method-step">
+                <strong data-en="03 · Grow" data-mr="०३ · पुढे जा">03 · Grow</strong>
+                <span data-en="Save 2–3 hrs/day &amp; lead MIS" data-mr="रोज २–३ तास वाचवा आणि प्रगती करा">Save 2–3 hrs/day &amp; lead MIS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sk-hairline-list">
+            <div class="sk-hairline-item">
+              <span class="sk-num-badge">01</span>
+              <div>
+                <h4 data-en="Step-by-Step Progression Without Jargon" data-mr="तांत्रिक गोंधळाशिवाय टप्प्याटप्प्याने प्रगती">Step-by-Step Progression Without Jargon</h4>
+                <p data-en="Move comfortably from clean spreadsheet design to automated multi-source dashboards, even if you currently use basic Excel."
+                  data-mr="तुम्ही सध्या बेसिक Excel वापरत असलात तरी साध्या स्प्रेडशीटपासून थेट ऑटोमेटेड डॅशबोर्डपर्यंत आत्मविश्वासाने पोहोचा.">
+                  Move comfortably from clean spreadsheet design to automated multi-source dashboards, even if you currently use basic Excel.</p>
+              </div>
+            </div>
+
+            <div class="sk-hairline-item">
+              <span class="sk-num-badge">02</span>
+              <div>
+                <h4 data-en="Practice on Multi-Branch Workbooks" data-mr="प्रत्यक्ष मल्टी-ब्रँच वर्कबुक्सवर सराव">Practice on Multi-Branch Workbooks</h4>
+                <p data-en="Work directly with realistic monthly sales registers, expense ledgers, Tally exports, and Maker-Checker checks."
+                  data-mr="प्रत्यक्ष सेल्स रजिस्टर्स, खर्च लेजर्स, Tally डेटा आणि मेकर-चेकर तपासणीच्या फाइल्सवर काम करा.">
+                  Work directly with realistic monthly sales registers, expense ledgers, Tally exports, and Maker-Checker checks.</p>
+              </div>
+            </div>
+
+            <div class="sk-hairline-item">
+              <span class="sk-num-badge">03</span>
+              <div>
+                <h4 data-en="Eliminate Manual Copy-Paste Fatigue" data-mr="मॅन्युअल कॉपी-पेस्टचे कष्ट कायमचे थांबवा">Eliminate Manual Copy-Paste Fatigue</h4>
+                <p data-en="Replace fragile formulas and manual Friday evening merges with repeatable Power Query, VBA, and Power BI workflows."
+                  data-mr="दर आठवड्याचे मॅन्युअल काम बाजूला ठेवून Power Query, VBA आणि Power BI च्या साहाय्याने रिपोर्ट्स स्वयंचलित करा.">
+                  Replace fragile formulas and manual Friday evening merges with repeatable Power Query, VBA, and Power BI workflows.</p>
+              </div>
+            </div>
+
+            <div class="sk-hairline-item">
+              <span class="sk-num-badge">04</span>
+              <div>
+                <h4 data-en="Practical Output for Appraisals &amp; Interviews" data-mr="मुलाखती आणि पदोन्नतीसाठी प्रत्यक्ष पोर्टफोलिओ">Practical Output for Appraisals &amp; Interviews</h4>
+                <p data-en="Walk away with live interactive reports and automation models you built yourself — real proof that managers notice."
+                  data-mr="तुम्ही स्वतः बनवलेले डॅशबोर्ड्स आणि ऑटोमेशन मॉडेल्स ही तुमच्या कौशल्याची खरी ओळख बनते.">
+                  Walk away with live interactive reports and automation models you built yourself — real proof that managers notice.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 3: 5-STAGE INTERACTIVE ROADMAP EXPLORER (ADHAAR TO BODH) ============ -->
+    <section class="sk-sec-white" id="programmes">
+      <div id="learning-journey" style="position:relative; top:-80px;"></div>
       <div class="container">
         <div class="section-head" style="text-align:center; max-width:860px; margin:0 auto 2.25rem;">
-          <span class="eyebrow" data-en="About the Platform" data-mr="प्लॅटफॉर्मबद्दल माहिती"
-            style="color:#0F766E; font-weight:800;">About the Platform</span>
-          <h2 data-en="Practical Digital Skills for Real-World Growth"
-            data-mr="प्रत्यक्ष कामाच्या अनुभवातून व्यावसायिक प्रगती"
-            style="font-size:clamp(1.75rem, 3vw, 2.25rem); font-weight:800; color:#1E3A5F; margin:0.35rem 0 0.5rem;">
-            Practical Digital Skills for Real-World Growth</h2>
-          <p data-en="Skillansh is a practical digital learning platform designed to help learners improve their technical skills, workplace productivity and professional confidence."
-            data-mr="Skillansh हे एक व्यावहारिक डिजिटल शिक्षण व्यासपीठ आहे जे विद्यार्थ्यांना आणि नोकरदारांना त्यांचे तांत्रिक कौशल्य, कामाची कार्यक्षमता आणि आत्मविश्वास वाढवण्यास मदत करते."
-            style="color:#475569; font-size:1.02rem; line-height:1.6;">Skillansh is a practical digital learning platform
-            designed to help learners improve their technical skills, workplace productivity and professional confidence.</p>
+          <span class="eyebrow" style="color:#0F766E; font-weight:800;"
+            data-en="5-Stage Connected Pathway" data-mr="५-टप्प्यांचा जोडलेला अभ्यासक्रम">5-Stage Connected Pathway</span>
+          <h2 style="font-size:clamp(1.75rem, 3.2vw, 2.3rem); font-weight:800; color:#142B4A; margin:0.35rem 0 0.5rem;"
+            data-en="One Structured Journey. Five Practical Stages."
+            data-mr="एक रचनाबद्ध प्रवास. पाच प्रॅक्टिकल टप्पे.">One Structured Journey. Five Practical Stages.</h2>
+          <p style="color:#475569; font-size:0.98rem; line-height:1.6;"
+            data-en="Select any stage below to inspect exact workplace outcomes and the live file you build inside that programme. Enrol stage-wise or in the full pathway."
+            data-mr="प्रत्येक टप्प्यावर काय शिकता येईल आणि कोणती प्रत्यक्ष फाईल तयार होईल हे पाहण्यासाठी खालील टप्पे निवडा.">
+            Select any stage below to inspect exact workplace outcomes and the live file you build inside that programme. Enrol stage-wise or in the full pathway.</p>
         </div>
 
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:1.25rem; max-width:1180px; margin:0 auto;">
-          <div style="background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.5rem; text-align:left;">
-            <div style="font-size:1.8rem; margin-bottom:0.6rem;">🪜</div>
-            <h4 style="color:#1E3A5F; font-size:1.1rem; font-weight:800; margin-bottom:0.35rem;" data-en="1. Learn Step by Step" data-mr="१. टप्प्याटप्प्याने शिका">1. Learn Step by Step</h4>
-            <p style="color:#64748B; font-size:0.88rem; line-height:1.55;" data-en="Progress smoothly from spreadsheet basics to automated executive reporting without technical overwhelm." data-mr="बेसिक स्प्रेडशीटपासून ते ऑटोमेटेड रिपोर्टिंगपर्यंत टप्प्याटप्प्याने प्रगती करा.">Progress smoothly from spreadsheet basics to automated executive reporting without technical overwhelm.</p>
+        <div class="sk-stage-tabs" role="tablist" aria-label="Skillansh 5-Stage Curriculum">
+          <button type="button" class="sk-stage-tab is-active" role="tab" data-stage="adhaar" aria-selected="true">
+            <span class="sk-stage-code" data-en="Stage 01" data-mr="टप्पा ०१">Stage 01</span>
+            <span class="sk-stage-name" data-en="ADHAAR" data-mr="आधार">ADHAAR</span>
+            <span class="sk-stage-sub" data-en="Excel Foundation" data-mr="Excel फाउंडेशन">Excel Foundation</span>
+          </button>
+
+          <button type="button" class="sk-stage-tab" role="tab" data-stage="drishti" aria-selected="false">
+            <span class="sk-stage-code" data-en="Stage 02" data-mr="टप्पा ०२">Stage 02</span>
+            <span class="sk-stage-name" data-en="DRISHTI" data-mr="दृष्टी">DRISHTI</span>
+            <span class="sk-stage-sub" data-en="MIS &amp; Dashboards" data-mr="MIS व डॅशबोर्ड्स">MIS &amp; Dashboards</span>
+          </button>
+
+          <button type="button" class="sk-stage-tab" role="tab" data-stage="kriya" aria-selected="false">
+            <span class="sk-stage-code" data-en="Stage 03" data-mr="टप्पा ०३">Stage 03</span>
+            <span class="sk-stage-name" data-en="KRIYA" data-mr="क्रिया">KRIYA</span>
+            <span class="sk-stage-sub" data-en="VBA Automation" data-mr="VBA ऑटोमेशन">VBA Automation</span>
+          </button>
+
+          <button type="button" class="sk-stage-tab" role="tab" data-stage="pravah" aria-selected="false">
+            <span class="sk-stage-code" data-en="Stage 04" data-mr="टप्पा ०४">Stage 04</span>
+            <span class="sk-stage-name" data-en="PRAVAH" data-mr="प्रवाह">PRAVAH</span>
+            <span class="sk-stage-sub" data-en="Power Query &amp; BI" data-mr="Power Query व BI">Power Query &amp; BI</span>
+          </button>
+
+          <button type="button" class="sk-stage-tab" role="tab" data-stage="bodh" aria-selected="false">
+            <span class="sk-stage-code" data-en="Stage 05" data-mr="टप्पा ०५">Stage 05</span>
+            <span class="sk-stage-name" data-en="BODH" data-mr="बोध">BODH</span>
+            <span class="sk-stage-sub" data-en="AI &amp; Capstone" data-mr="AI व कॅपस्टोन">AI &amp; Capstone</span>
+          </button>
+        </div>
+
+        <div class="sk-stage-inspector protected-copy-zone">
+
+          <!-- STAGE 01: ADHAAR -->
+          <div class="sk-stage-panel is-active" data-stage-panel="adhaar">
+            <div class="sk-stage-info">
+              <span class="sk-stage-kicker" data-en="Stage 01 · Excel Foundation" data-mr="टप्पा ०१ · Excel फाउंडेशन">Stage 01 · Excel Foundation</span>
+              <h3 data-en="ADHAAR – Foundation" data-mr="आधार (ADHAAR) – फाउंडेशन">ADHAAR – Foundation</h3>
+              <div class="sk-stage-meaning" data-en="The Foundation of Digital Skills — Speed, Structure &amp; Formula Logic" data-mr="डिजिटल कौशल्यांचा भक्कम पाया — अचूक डेटा आणि आधुनिक सूत्रे">The Foundation of Digital Skills — Speed, Structure &amp; Formula Logic</div>
+              <p class="sk-stage-desc" data-en="Start cleanly without fear of formulas. Learn clean data structure, essential office shortcuts, modern lookups, and interactive Pivot summaries for everyday reporting."
+                data-mr="कुठल्याही भीतीशिवाय Excel चा भक्कम पाया तयार करा. स्वच्छ डेटा मांडणी, अत्यावश्यक शॉर्टकट्स, आधुनिक लूकअप सूत्रे आणि पिव्हॉट टेबल्स शिका.">
+                Start cleanly without fear of formulas. Learn clean data structure, essential office shortcuts, modern lookups, and interactive Pivot summaries for everyday reporting.</p>
+              <div class="sk-stage-outcomes">
+                <strong data-en="Key Workplace Outcomes:" data-mr="कामावर मिळणारे फायदे:">Key Workplace Outcomes:</strong>
+                <ul>
+                  <li>
+                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span data-en="Clean spreadsheet structure &amp; error-proof Data Validation rules" data-mr="अचूक स्प्रेडशीट मांडणी आणि डेटा व्हॅलिडेशन नियम">Clean spreadsheet structure &amp; error-proof Data Validation rules</span>
+                  </li>
+                  <li>
+                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span data-en="Essential functions: XLOOKUP, INDEX/MATCH, SUMIFS &amp; Dynamic Arrays" data-mr="प्रमुख सूत्रे: XLOOKUP, INDEX/MATCH, SUMIFS आणि डायनॅमिक ॲरेज">Essential functions: XLOOKUP, INDEX/MATCH, SUMIFS &amp; Dynamic Arrays</span>
+                  </li>
+                  <li>
+                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span data-en="Interactive Pivot Tables, grouping &amp; instant slicer summaries" data-mr="संवादात्मक Pivot Tables, ग्रुपिंग आणि स्लाइसर रिपोर्ट्स">Interactive Pivot Tables, grouping &amp; instant slicer summaries</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="sk-stage-actions">
+                <a href="courses.html#course-adhaar" class="sk-btn-navy" data-en="View Detailed Syllabus &rarr;" data-mr="सविस्तर अभ्यासक्रम पहा &rarr;">View Detailed Syllabus &rarr;</a>
+                <button type="button" class="sk-btn-gold" data-open-free-session="true" data-en="Preview in Free Session" data-mr="मोफत सत्रात पहा">Preview in Free Session</button>
+              </div>
+            </div>
+
+            <div class="sk-deliverable-card">
+              <div class="sk-deliv-bar">
+                <span data-en="Stage 01 Lab File · Dynamic Sales Lookup" data-mr="टप्पा ०१ लॅब फाईल · डायनॅमिक सेल्स लूकअप">Stage 01 Lab File · Dynamic Sales Lookup</span>
+                <span class="sk-deliv-tag" data-en="ADHAAR" data-mr="आधार">ADHAAR</span>
+              </div>
+              <div class="sk-deliv-body">
+                <div class="sk-formula-box">=XLOOKUP(A2, CustMaster[ID], CustMaster[City], &quot;Check ID&quot;)</div>
+                <table class="sk-mini-ledger">
+                  <thead>
+                    <tr>
+                      <th data-en="Party Code" data-mr="पार्टी कोड">Party Code</th>
+                      <th data-en="Mapped City" data-mr="शहर">Mapped City</th>
+                      <th data-en="Q1 Net" data-mr="तिमाही विक्री">Q1 Net</th>
+                      <th data-en="Check" data-mr="स्थिती">Check</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>CUST-101</td><td>Pune</td><td>&#8377;30,500</td><td><span class="sk-badge-ok" data-en="Verified" data-mr="अचूक">Verified</span></td></tr>
+                    <tr><td>CUST-104</td><td>Nashik</td><td>&#8377;26,000</td><td><span class="sk-badge-ok" data-en="Verified" data-mr="अचूक">Verified</span></td></tr>
+                    <tr><td>CUST-108</td><td>Mumbai</td><td>&#8377;19,500</td><td><span class="sk-badge-ok" data-en="Verified" data-mr="अचूक">Verified</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
 
-          <div style="background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.5rem; text-align:left;">
-            <div style="font-size:1.8rem; margin-bottom:0.6rem;">💼</div>
-            <h4 style="color:#1E3A5F; font-size:1.1rem; font-weight:800; margin-bottom:0.35rem;" data-en="2. Practise with Real-World Examples" data-mr="२. प्रत्यक्ष उदाहरणांसह सराव">2. Practise with Real-World Examples</h4>
-            <p style="color:#64748B; font-size:0.88rem; line-height:1.55;" data-en="Work with realistic multi-branch sales datasets, expense ledgers, and reconciliation problems." data-mr="खऱ्या कॉर्पोरेट डेटा, सेल्स लेजर्स आणि रिकन्सिलिएशनच्या उदाहरणांवर सराव करा.">Work with realistic multi-branch sales datasets, expense ledgers, and reconciliation problems.</p>
+          <!-- STAGE 02: DRISHTI -->
+          <div class="sk-stage-panel" data-stage-panel="drishti">
+            <div class="sk-stage-info">
+              <span class="sk-stage-kicker" data-en="Stage 02 · MIS &amp; Dashboards" data-mr="टप्पा ०२ · MIS व डॅशबोर्ड्स">Stage 02 · MIS &amp; Dashboards</span>
+              <h3 data-en="DRISHTI – Analysis" data-mr="दृष्टी (DRISHTI) – ॲनालिसिस">DRISHTI – Analysis</h3>
+              <div class="sk-stage-meaning" data-en="The Power to Understand Data — Executive MIS &amp; Reconciliation Control" data-mr="डेटा समजून घेण्याची दृष्टी — व्यावसायिक MIS आणि रिकन्सिलिएशन">The Power to Understand Data — Executive MIS &amp; Reconciliation Control</div>
+              <p class="sk-stage-desc" data-en="Turn raw transactional dumps into clear management MIS reports, automated Maker-Checker reconciliation alerts, and clean 1-page Excel KPI dashboards."
+                data-mr="कच्च्या डेटाचे रूपांतर व्यवस्थापकीय MIS रिपोर्ट्समध्ये करा. मेकर-चेकर रिकन्सिलिएशन आणि १-पानांचे व्हिज्युअल Excel डॅशबोर्ड्स बनवा.">
+                Turn raw transactional dumps into clear management MIS reports, automated Maker-Checker reconciliation alerts, and clean 1-page Excel KPI dashboards.</p>
+              <div class="sk-stage-outcomes">
+                <strong data-en="Key Workplace Outcomes:" data-mr="कामावर मिळणारे फायदे:">Key Workplace Outcomes:</strong>
+                <ul>
+                  <li>
+                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span data-en="Monthly MIS variance tracking (Actual vs Target across branches)" data-mr="शाखांनुसार मासिक MIS व्हेरियन्स विश्लेषण (प्रत्यक्ष वि. उद्दिष्ट)">Monthly MIS variance tracking (Actual vs Target across branches)</span>
+                  </li>
+                  <li>
+                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span data-en="Maker-Checker GST / ledger mismatch detection with zero manual checking" data-mr="मॅन्युअल तपासणीशिवाय GST व लेजरमधील तफावत त्वरित पकडणे">Maker-Checker GST / ledger mismatch detection with zero manual checking</span>
+                  </li>
+                  <li>
+                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span data-en="Print-ready management KPI sheets for weekly review meetings" data-mr="साप्ताहिक मीटिंगसाठी प्रिंट-रेडी मॅनेजमेंट KPI डॅशबोर्ड">Print-ready management KPI sheets for weekly review meetings</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="sk-stage-actions">
+                <a href="courses.html#course-drishti" class="sk-btn-navy" data-en="View Detailed Syllabus &rarr;" data-mr="सविस्तर अभ्यासक्रम पहा &rarr;">View Detailed Syllabus &rarr;</a>
+                <button type="button" class="sk-btn-gold" data-open-free-session="true" data-en="Preview in Free Session" data-mr="मोफत सत्रात पहा">Preview in Free Session</button>
+              </div>
+            </div>
+
+            <div class="sk-deliverable-card">
+              <div class="sk-deliv-bar">
+                <span data-en="Stage 02 Lab File · Maker-Checker MIS Control" data-mr="टप्पा ०२ लॅब फाईल · मेकर-चेकर MIS कंट्रोल">Stage 02 Lab File · Maker-Checker MIS Control</span>
+                <span class="sk-deliv-tag" data-en="DRISHTI" data-mr="दृष्टी">DRISHTI</span>
+              </div>
+              <div class="sk-deliv-body">
+                <div class="sk-formula-box">=IF(ABS(BooksAmt - PortalAmt)&gt;1, &quot;MISMATCH&quot;, &quot;RECONCILED&quot;)</div>
+                <table class="sk-mini-ledger">
+                  <thead>
+                    <tr>
+                      <th data-en="Voucher" data-mr="व्हाउचर">Voucher</th>
+                      <th data-en="Books" data-mr="बुक्स">Books</th>
+                      <th data-en="Portal" data-mr="पोर्टल">Portal</th>
+                      <th data-en="Audit" data-mr="स्थिती">Audit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>INV-2041</td><td>&#8377;22,000</td><td>&#8377;22,000</td><td><span class="sk-badge-ok" data-en="MATCHED" data-mr="जुळले">MATCHED</span></td></tr>
+                    <tr><td>INV-2042</td><td>&#8377;18,000</td><td>&#8377;18,000</td><td><span class="sk-badge-ok" data-en="MATCHED" data-mr="जुळले">MATCHED</span></td></tr>
+                    <tr><td>INV-2049</td><td>&#8377;13,500</td><td>&#8377;12,900</td><td><span class="sk-badge-warn" data-en="REVIEW" data-mr="तपासा">REVIEW</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
 
-          <div style="background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.5rem; text-align:left;">
-            <div style="font-size:1.8rem; margin-bottom:0.6rem;">⚡</div>
-            <h4 style="color:#1E3A5F; font-size:1.1rem; font-weight:800; margin-bottom:0.35rem;" data-en="3. Improve Workplace Productivity" data-mr="३. कामाची गती आणि कार्यक्षमता वाढवा">3. Improve Workplace Productivity</h4>
-            <p style="color:#64748B; font-size:0.88rem; line-height:1.55;" data-en="Eliminate manual copy-paste errors and automate multi-file reporting to save 2-3 hours every workday." data-mr="मॅन्युअल चुका टाळा आणि रोजच्या कामात २-३ तास वाचवून वेळेवर घरी जा.">Eliminate manual copy-paste errors and automate multi-file reporting to save 2-3 hours every workday.</p>
+          <!-- STAGE 03: KRIYA -->
+          <div class="sk-stage-panel" data-stage-panel="kriya">
+            <div class="sk-stage-info">
+              <span class="sk-stage-kicker" data-en="Stage 03 · VBA &amp; Automation" data-mr="टप्पा ०३ · VBA व ऑटोमेशन">Stage 03 · VBA &amp; Automation</span>
+              <h3 data-en="KRIYA – Automation" data-mr="क्रिया (KRIYA) – ऑटोमेशन">KRIYA – Automation</h3>
+              <div class="sk-stage-meaning" data-en="The Power to Take Action — 1-Click VBA Macros &amp; Batch Exports" data-mr="कृतीची ताकद — १-क्लिक VBA मॅक्रो आणि स्वयंचलित रिपोर्ट्स">The Power to Take Action — 1-Click VBA Macros &amp; Batch Exports</div>
+              <p class="sk-stage-desc" data-en="Eliminate repetitive formatting, manual sheet splitting, and Friday evening PDF exporting. Build clean reusable Excel VBA buttons anyone in your office can click."
+                data-mr="रोजचे कंटाळवाणे फॉरमॅटिंग, शीट्स वेगळ्या करणे आणि PDF तयार करण्याचे काम १-क्लिक VBA मॅक्रो बटणाद्वारे स्वयंचलित करा.">
+                Eliminate repetitive formatting, manual sheet splitting, and Friday evening PDF exporting. Build clean reusable Excel VBA buttons anyone in your office can click.</p>
+              <div class="sk-stage-outcomes">
+                <strong data-en="Key Workplace Outcomes:" data-mr="कामावर मिळणारे फायदे:">Key Workplace Outcomes:</strong>
+                <ul>
+                  <li>
+                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span data-en="Write &amp; debug clean VBA loops without IT background" data-mr="कोणत्याही कोडिंग अनुभवाशिवाय VBA लूप्स लिहिणे व तपासणे">Write &amp; debug clean VBA loops without IT background</span>
+                  </li>
+                  <li>
+                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span data-en="1-Click button to split a master ledger into branch tabs &amp; PDFs" data-mr="एका क्लिकवर मास्टर लेजरमधून शाखावार शीट्स व PDF फायली तयार करणे">1-Click button to split a master ledger into branch tabs &amp; PDFs</span>
+                  </li>
+                  <li>
+                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span data-en="Guided Excel UserForms to block dirty staff data entry" data-mr="चुकीच्या डेटा एन्ट्रीला आळा घालणारे Excel UserForms">Guided Excel UserForms to block dirty staff data entry</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="sk-stage-actions">
+                <a href="courses.html#course-kriya" class="sk-btn-navy" data-en="View Detailed Syllabus &rarr;" data-mr="सविस्तर अभ्यासक्रम पहा &rarr;">View Detailed Syllabus &rarr;</a>
+                <button type="button" class="sk-btn-gold" data-open-free-session="true" data-en="Preview in Free Session" data-mr="मोफत सत्रात पहा">Preview in Free Session</button>
+              </div>
+            </div>
+
+            <div class="sk-deliverable-card">
+              <div class="sk-deliv-bar">
+                <span data-en="Stage 03 Lab File · Batch Branch PDF Exporter" data-mr="टप्पा ०३ लॅब फाईल · बॅच ब्रँच PDF एक्सपोर्ट">Stage 03 Lab File · Batch Branch PDF Exporter</span>
+                <span class="sk-deliv-tag" data-en="KRIYA" data-mr="क्रिया">KRIYA</span>
+              </div>
+              <div class="sk-deliv-body">
+                <div class="sk-formula-box">Sub ExportCityPDFs() ' Auto-splits Pune, Nashik, Mumbai tabs to /Outbox/ in 1.8 sec</div>
+                <table class="sk-mini-ledger">
+                  <thead>
+                    <tr>
+                      <th data-en="Batch Step" data-mr="टप्पा">Batch Step</th>
+                      <th data-en="Manual Time" data-mr="पूर्वीचा वेळ">Manual Time</th>
+                      <th data-en="VBA Macro" data-mr="VBA नंतर">VBA Macro</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td data-en="Format 12 tabs" data-mr="१२ शीट्स फॉरमॅट">Format 12 tabs</td><td>35 min</td><td><span class="sk-badge-ok">0.4 sec</span></td></tr>
+                    <tr><td data-en="Filter &amp; Split Cities" data-mr="शहरनिहाय विभागणी">Filter &amp; Split Cities</td><td>40 min</td><td><span class="sk-badge-ok">0.6 sec</span></td></tr>
+                    <tr><td data-en="Export Signed PDFs" data-mr="PDF फायली जतन">Export Signed PDFs</td><td>30 min</td><td><span class="sk-badge-ok">0.8 sec</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
 
-          <div style="background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.5rem; text-align:left;">
-            <div style="font-size:1.8rem; margin-bottom:0.6rem;">🚀</div>
-            <h4 style="color:#1E3A5F; font-size:1.1rem; font-weight:800; margin-bottom:0.35rem;" data-en="4. Build Skills for Professional Growth" data-mr="४. व्यावसायिक प्रगतीसाठी कौशल्ये">4. Build Skills for Professional Growth</h4>
-            <p style="color:#64748B; font-size:0.88rem; line-height:1.55;" data-en="Master high-demand analytics and automation credentials that set you apart in appraisals and interviews." data-mr="उच्च मागणी असलेल्या डेटा ॲनालिटिक्स कौशल्यांसह मुलाखती आणि पदोन्नतीमध्ये आघाडी मिळवा.">Master high-demand analytics and automation credentials that set you apart in appraisals and interviews.</p>
+          <!-- STAGE 04: PRAVAH -->
+          <div class="sk-stage-panel" data-stage-panel="pravah">
+            <div class="sk-stage-info">
+              <span class="sk-stage-kicker" data-en="Stage 04 · Power Query &amp; Power BI" data-mr="टप्पा ०४ · Power Query व Power BI">Stage 04 · Power Query &amp; Power BI</span>
+              <h3 data-en="PRAVAH – Power Query &amp; Power BI" data-mr="प्रवाह (PRAVAH) – Power Query आणि Power BI">PRAVAH – Power Query &amp; Power BI</h3>
+              <div class="sk-stage-meaning" data-en="The Flow of Data — Clean, Combine &amp; Build Live Power BI Reports" data-mr="डेटाचा प्रगत प्रवाह — फायली एकत्र करणे आणि लाईव्ह Power BI डॅशबोर्ड्स">The Flow of Data — Clean, Combine &amp; Build Live Power BI Reports</div>
+              <p class="sk-stage-desc" data-en="Stop manually combining monthly CSV or Excel files. Record Power Query transformations once, click Refresh All next month, and publish executive Power BI dashboards."
+                data-mr="दर महिन्याच्या Excel/CSV फायली मॅन्युअली जोडणे थांबवा. Power Query एकदा सेट करा आणि Power BI मध्ये थेट रिफ्रेश होणारे बिझनेस डॅशबोर्ड्स तयार करा.">
+                Stop manually combining monthly CSV or Excel files. Record Power Query transformations once, click Refresh All next month, and publish executive Power BI dashboards.</p>
+              <div class="sk-stage-outcomes">
+                <strong data-en="Key Workplace Outcomes:" data-mr="कामावर मिळणारे फायदे:">Key Workplace Outcomes:</strong>
+                <ul>
+                  <li>
+                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span data-en="Combine entire folders (Jan, Feb, Mar...) cleanly in 1 Refresh click" data-mr="संपूर्ण फोल्डरमधील मासिक फायली १ क्लिकमध्ये एकत्र करणे">Combine entire folders (Jan, Feb, Mar...) cleanly in 1 Refresh click</span>
+                  </li>
+                  <li>
+                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span data-en="Fix messy dates, split columns &amp; unpivot cross-tabs automatically" data-mr="अव्यवस्थित तारखा, कॉलम्स आणि रिपोर्ट्स स्वयंचलित स्वच्छ करणे">Fix messy dates, split columns &amp; unpivot cross-tabs automatically</span>
+                  </li>
+                  <li>
+                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span data-en="Build the live Q1 Sales Power BI dashboard demonstrated right below" data-mr="खाली दिलेला लाईव्ह Power BI सेल्स डॅशबोर्ड स्वतः तयार करणे शिका">Build the live Q1 Sales Power BI dashboard demonstrated right below</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="sk-stage-actions">
+                <a href="courses.html#course-pravah" class="sk-btn-navy" data-en="View Detailed Syllabus &rarr;" data-mr="सविस्तर अभ्यासक्रम पहा &rarr;">View Detailed Syllabus &rarr;</a>
+                <a href="#powerbi-showcase" class="sk-btn-gold" data-en="Try Live Dashboard Below &darr;" data-mr="खालील लाईव्ह डॅशबोर्ड पहा &darr;">Try Live Dashboard Below &darr;</a>
+              </div>
+            </div>
+
+            <div class="sk-deliverable-card">
+              <div class="sk-deliv-bar">
+                <span data-en="Stage 04 Pipeline · Folder Combine &rarr; Power BI" data-mr="टप्पा ०४ पाइपलाईन · फोल्डर कम्बाईन &rarr; Power BI">Stage 04 Pipeline · Folder Combine &rarr; Power BI</span>
+                <span class="sk-deliv-tag" data-en="PRAVAH" data-mr="प्रवाह">PRAVAH</span>
+              </div>
+              <div class="sk-deliv-body">
+                <div class="sk-formula-box">Folder.Files("Monthly_Sales") &rarr; Transform Sample &rarr; 12 Invoices (&#8377;1,41,000)</div>
+                <table class="sk-mini-ledger">
+                  <thead>
+                    <tr>
+                      <th data-en="Source File" data-mr="स्रोत फाईल">Source File</th>
+                      <th data-en="Rows" data-mr="नोंदी">Rows</th>
+                      <th data-en="Net Sales" data-mr="एकूण विक्री">Net Sales</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Jan_2026_Sales.xlsx</td><td>4</td><td>&#8377;45,500</td></tr>
+                    <tr><td>Feb_2026_Sales.xlsx</td><td>4</td><td>&#8377;57,500</td></tr>
+                    <tr><td>Mar_2026_Sales.xlsx</td><td>4</td><td>&#8377;38,000</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
+
+          <!-- STAGE 05: BODH -->
+          <div class="sk-stage-panel" data-stage-panel="bodh">
+            <div class="sk-stage-info">
+              <span class="sk-stage-kicker" data-en="Stage 05 · AI Smart Automation &amp; Capstone" data-mr="टप्पा ०५ · AI स्मार्ट ऑटोमेशन व कॅपस्टोन">Stage 05 · AI Smart Automation &amp; Capstone</span>
+              <h3 data-en="BODH – AI Smart Automation &amp; Capstone" data-mr="बोध (BODH) – AI स्मार्ट ऑटोमेशन आणि कॅपस्टोन">BODH – AI Smart Automation &amp; Capstone</h3>
+              <div class="sk-stage-meaning" data-en="The Power of Intelligent Thinking — Structured AI Prompts + End-to-End Capstone" data-mr="बुद्धिमान कामाची पद्धत — अचूक AI प्रॉम्प्ट्स आणि अंतिम प्रकल्प">The Power of Intelligent Thinking — Structured AI Prompts + End-to-End Capstone</div>
+              <p class="sk-stage-desc" data-en="Use practical AI safely for formula debugging, DAX measure drafting, VBA documentation, and management summaries — without sharing confidential company client numbers."
+                data-mr="गोपनीय कंपनी डेटा लीक न करता सूत्रे दुरुस्त करणे, DAX मेझर्स आणि मॅनेजमेंट रिपोर्ट समरी तयार करण्यासाठी AI चा प्रभावी वापर शिका.">
+                Use practical AI safely for formula debugging, DAX measure drafting, VBA documentation, and management summaries — without sharing confidential company client numbers.</p>
+              <div class="sk-stage-outcomes">
+                <strong data-en="Key Workplace Outcomes:" data-mr="कामावर मिळणारे फायदे:">Key Workplace Outcomes:</strong>
+                <ul>
+                  <li>
+                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span data-en="Zero-leakage masking method for AI-assisted Excel &amp; DAX prompts" data-mr="कंपनीची गोपनीयता जपून AI कडून अचूक Excel/DAX उत्तर मिळवणे">Zero-leakage masking method for AI-assisted Excel &amp; DAX prompts</span>
+                  </li>
+                  <li>
+                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span data-en="Verify AI-generated formulas &amp; macro scripts before office rollout" data-mr="ऑफिसमध्ये वापरण्यापूर्वी AI ने दिलेल्या सूत्रांची पडताळणी करणे">Verify AI-generated formulas &amp; macro scripts before office rollout</span>
+                  </li>
+                  <li>
+                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span data-en="Complete capstone linking Excel, Power Query, Power BI &amp; AI" data-mr="Excel, Power Query, Power BI आणि AI जोडणारा अंतिम कॅपस्टोन प्रकल्प">Complete capstone linking Excel, Power Query, Power BI &amp; AI</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="sk-stage-actions">
+                <a href="courses.html#course-bodh" class="sk-btn-navy" data-en="View Detailed Syllabus &rarr;" data-mr="सविस्तर अभ्यासक्रम पहा &rarr;">View Detailed Syllabus &rarr;</a>
+                <button type="button" class="sk-btn-gold" data-open-free-session="true" data-en="Preview in Free Session" data-mr="मोफत सत्रात पहा">Preview in Free Session</button>
+              </div>
+            </div>
+
+            <div class="sk-deliverable-card">
+              <div class="sk-deliv-bar">
+                <span data-en="Stage 05 Blueprint · Safe AI Verification Checklist" data-mr="टप्पा ०५ ब्लूप्रिंट · सुरक्षित AI पडताळणी">Stage 05 Blueprint · Safe AI Verification Checklist</span>
+                <span class="sk-deliv-tag" data-en="BODH" data-mr="बोध">BODH</span>
+              </div>
+              <div class="sk-deliv-body">
+                <div class="sk-formula-box">Prompt Schema Only &rarr; Generate DAX &rarr; Audit Totals vs Control Sheet</div>
+                <table class="sk-mini-ledger">
+                  <thead>
+                    <tr>
+                      <th data-en="Control Step" data-mr="नियंत्रण टप्पा">Control Step</th>
+                      <th data-en="Rule Applied" data-mr="नियम">Rule Applied</th>
+                      <th data-en="Status" data-mr="स्थिती">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td data-en="Client Data Masking" data-mr="डेटा गोपनीयता">Client Data Masking</td><td data-en="Headers only shared" data-mr="फक्त कॉलम नावे">Headers only shared</td><td><span class="sk-badge-ok" data-en="Safe" data-mr="सुरक्षित">Safe</span></td></tr>
+                    <tr><td data-en="Measure Cross-Check" data-mr="टोटल पडताळणी">Measure Cross-Check</td><td data-en="Reconciled to GL" data-mr="मुख्य लेजरशी जुळले">Reconciled to GL</td><td><span class="sk-badge-ok" data-en="100%" data-mr="१००%">100%</span></td></tr>
+                    <tr><td data-en="Board Brief Draft" data-mr="रिपोर्ट समरी">Board Brief Draft</td><td data-en="Executive summary ready" data-mr="सारांश तयार">Executive summary ready</td><td><span class="sk-badge-ok" data-en="Done" data-mr="पूर्ण">Done</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="sk-package-banner">
+          <div>
+            <strong style="display:block; color:#142B4A; font-size:1.05rem;"
+              data-en="Want the full 5-Stage Mastery Pathway (ADHAAR through BODH)?"
+              data-mr="संपूर्ण ५-टप्प्यांचा मार्ग (आधार ते बोध) एकत्र शिकायचा आहे का?">Want the full 5-Stage Mastery Pathway (ADHAAR through BODH)?</strong>
+            <span style="font-size:0.86rem; color:#475569;"
+              data-en="Get structured progression, downloadable workbooks, practitioner feedback &amp; programme completion support."
+              data-mr="रचनाबद्ध प्रगती, सराव वर्कबुक्स आणि पूर्ण मार्गदर्शनासाठी एकत्रित नोंदणी करा.">Get structured progression, downloadable workbooks, practitioner feedback &amp; programme completion support.</span>
+          </div>
+          <a href="enroll.html?course=package" class="sk-btn-gold"
+            data-en="Enrol in Complete Programme &rarr;"
+            data-mr="संपूर्ण प्रोग्राममध्ये प्रवेश घ्या &rarr;">Enrol in Complete Programme &rarr;</a>
         </div>
       </div>
     </section>
 
-    <!-- ============ SECTION 3: EXPLORE OUR LEARNING PROGRAMMES (5 CARDS INCLUDING KRIYA) ============ -->
-    <section class="section section-gray" id="programmes" style="padding: 4rem 0; background: #F8FAFC;">
+    <!-- ============ SECTION 4: LIVE INTERACTIVE POWER BI SALES DASHBOARD SHOWCASE ============ -->
+    <section class="sk-sec-slate" id="powerbi-showcase">
+      <div class="container">
+        <div class="section-head" style="text-align:center; max-width:860px; margin:0 auto 2rem;">
+          <span class="eyebrow" style="color:#0F766E; font-weight:800;"
+            data-en="Live Masterclass Output" data-mr="लाईव्ह मास्टरक्लास आऊटपुट">Live Masterclass Output</span>
+          <h2 style="font-size:clamp(1.75rem, 3.2vw, 2.3rem); font-weight:800; color:#142B4A; margin:0.35rem 0 0.5rem;"
+            data-en="Interactive Power BI Sales Dashboard — Built in Our Session"
+            data-mr="संवादात्मक Power BI सेल्स डॅशबोर्ड — सेशनमध्ये स्वतः तयार करा">Interactive Power BI Sales Dashboard — Built in Our Session</h2>
+          <p style="color:#475569; font-size:0.98rem; line-height:1.6;"
+            data-en="Real dataset combined from 3 separate monthly Excel files (Jan, Feb &amp; Mar 2026) using Power Query. Click any City pill, Month column, or Customer bar below to cross-filter every KPI and invoice row live."
+            data-mr="३ वेगवेगळ्या मासिक Excel फायलींमधून Power Query वापरून तयार केलेला खरा डॅशबोर्ड. खालील कोणत्याही शहर, महिना किंवा ग्राहकावर क्लिक करून लाईव्ह फिल्टरिंग अनुभवा.">
+            Real dataset combined from 3 separate monthly Excel files (Jan, Feb &amp; Mar 2026) using Power Query. Click any City pill, Month column, or Customer bar below to cross-filter every KPI and invoice row live.</p>
+        </div>
+
+        <div class="sk-pbi-shell" id="powerbi-live-widget">
+          <div class="sk-pbi-topbar">
+            <div class="sk-pbi-title-wrap">
+              <span class="sk-pbi-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+              <div>
+                <strong data-en="Q1 Multi-City Sales Command View" data-mr="Q1 मल्टी-सिटी सेल्स कमांड व्ह्यू">Q1 Multi-City Sales Command View</strong>
+                <span data-en="Power Query + Power BI Interactive Model" data-mr="Power Query + Power BI संवादात्मक मॉडेल">Power Query + Power BI Interactive Model</span>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+              <span class="sk-pbi-source-pill" id="pbi-filter-status">3 Excel Files Combined · 12 Invoices</span>
+              <button type="button" id="pbi-cloud-toggle" class="sk-pbi-chip" style="display:none;">Live Cloud Report</button>
+            </div>
+          </div>
+
+          <div id="pbi-builtin-view">
+            <div class="sk-pbi-slicers">
+              <div class="sk-slicer-group">
+                <span class="sk-slicer-lbl" data-en="Month:" data-mr="महिना:">Month:</span>
+                <button type="button" class="sk-pbi-chip is-active" data-pbi-month="ALL" data-en="All (Q1)" data-mr="सर्व (Q1)">All (Q1)</button>
+                <button type="button" class="sk-pbi-chip" data-pbi-month="Jan">Jan 2026</button>
+                <button type="button" class="sk-pbi-chip" data-pbi-month="Feb">Feb 2026</button>
+                <button type="button" class="sk-pbi-chip" data-pbi-month="Mar">Mar 2026</button>
+              </div>
+              <button type="button" class="sk-pbi-reset" id="pbi-reset-btn" data-en="Reset Filters" data-mr="फिल्टर रीसेट करा">Reset Filters</button>
+            </div>
+
+            <div class="sk-pbi-canvas">
+              <div class="sk-pbi-kpis">
+                <div class="sk-pbi-kpi">
+                  <span data-en="Total Revenue" data-mr="एकूण विक्री">Total Revenue</span>
+                  <strong id="pbi-kpi-total">&#8377;1,41,000</strong>
+                  <small data-en="Combined across selection" data-mr="निवडलेल्या डेटाची बेरीज">Combined across selection</small>
+                </div>
+                <div class="sk-pbi-kpi">
+                  <span data-en="Invoices Processed" data-mr="एकूण इनव्हॉईस">Invoices Processed</span>
+                  <strong id="pbi-kpi-count">12</strong>
+                  <small data-en="Consolidated monthly tabs" data-mr="एकत्रित मासिक नोंदी">Consolidated monthly tabs</small>
+                </div>
+                <div class="sk-pbi-kpi">
+                  <span data-en="Active Customers" data-mr="सक्रिय ग्राहक">Active Customers</span>
+                  <strong id="pbi-kpi-cust">8</strong>
+                  <small data-en="Distinct billing accounts" data-mr="वेगवेगळे ग्राहक खाते">Distinct billing accounts</small>
+                </div>
+                <div class="sk-pbi-kpi">
+                  <span data-en="Leading City" data-mr="आघाडीचे शहर">Leading City</span>
+                  <strong id="pbi-kpi-topcity">Pune</strong>
+                  <small id="pbi-kpi-topcity-sub">&#8377;67,300</small>
+                </div>
+              </div>
+
+              <!-- Row 1: Customer Sales Pie + Invoices by Customer Columns + Region Slicer & Donut -->
+              <div class="sk-pbi-board-top">
+                <div class="sk-pbi-card">
+                  <div class="sk-pbi-card-head">
+                    <h4 data-en="Customer Sales Report" data-mr="ग्राहक विक्री अहवाल">Customer Sales Report</h4>
+                    <span data-en="Revenue share" data-mr="विक्री हिस्सा">Revenue share</span>
+                  </div>
+                  <div class="sk-pbi-card-body">
+                    <div id="pbi-pie-chart" class="sk-pbi-svg-box"></div>
+                    <div id="pbi-pie-legend" class="sk-pbi-legend"></div>
+                  </div>
+                </div>
+
+                <div class="sk-pbi-card">
+                  <div class="sk-pbi-card-head">
+                    <h4 data-en="Invoices by Customer" data-mr="ग्राहकानुसार बिलांची संख्या">Invoices by Customer</h4>
+                    <span data-en="Count by party" data-mr="पार्टी प्रमाणे">Count by party</span>
+                  </div>
+                  <div class="sk-pbi-card-body">
+                    <div id="pbi-cust-col-chart" class="sk-pbi-vcols"></div>
+                  </div>
+                </div>
+
+                <div class="sk-pbi-right-rail">
+                  <div class="sk-pbi-card">
+                    <div class="sk-pbi-card-head">
+                      <h4 data-en="Region (City)" data-mr="प्रदेश (शहर)">Region (City)</h4>
+                      <span data-en="Slicer" data-mr="फिल्टर">Slicer</span>
+                    </div>
+                    <div class="sk-pbi-card-body sk-pbi-region-body">
+                      <button type="button" class="sk-pbi-check-btn is-active" data-pbi-city="ALL">
+                        <span class="sk-pbi-checkbox" aria-hidden="true"></span>
+                        <span data-en="All Regions" data-mr="सर्व शहरे">All Regions</span>
+                      </button>
+                      <button type="button" class="sk-pbi-check-btn" data-pbi-city="Mumbai">
+                        <span class="sk-pbi-checkbox" aria-hidden="true"></span>
+                        <span>Mumbai</span>
+                      </button>
+                      <button type="button" class="sk-pbi-check-btn" data-pbi-city="Nashik">
+                        <span class="sk-pbi-checkbox" aria-hidden="true"></span>
+                        <span>Nashik</span>
+                      </button>
+                      <button type="button" class="sk-pbi-check-btn" data-pbi-city="Pune">
+                        <span class="sk-pbi-checkbox" aria-hidden="true"></span>
+                        <span>Pune</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="sk-pbi-card">
+                    <div class="sk-pbi-card-head">
+                      <h4 data-en="Total Count by Customer" data-mr="ग्राहकानुसार एकूण संख्या">Total Count by Customer</h4>
+                    </div>
+                    <div class="sk-pbi-card-body">
+                      <div id="pbi-donut-chart" class="sk-pbi-svg-box sk-pbi-donut-box"></div>
+                      <div id="pbi-donut-legend" class="sk-pbi-legend sk-pbi-legend-compact"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 2: Total Amount by Region + Monthly Invoice Waterfall + Sales by Region & Customer -->
+              <div class="sk-pbi-board-bot">
+                <div class="sk-pbi-card">
+                  <div class="sk-pbi-card-head">
+                    <h4 data-en="Total Amount by Region" data-mr="शहरानुसार एकूण विक्री">Total Amount by Region</h4>
+                    <span data-en="Click bar to filter" data-mr="फिल्टरसाठी क्लिक करा">Click bar to filter</span>
+                  </div>
+                  <div class="sk-pbi-card-body">
+                    <div id="pbi-region-col-chart" class="sk-pbi-vcols sk-pbi-vcols-region"></div>
+                  </div>
+                </div>
+
+                <div class="sk-pbi-card">
+                  <div class="sk-pbi-card-head">
+                    <h4 data-en="Monthly Invoice Waterfall" data-mr="मासिक इनव्हॉईस वॉटरफॉल">Monthly Invoice Waterfall</h4>
+                    <span data-en="Jan &rarr; Mar Total" data-mr="जाने &rarr; मार्च एकूण">Jan &rarr; Mar Total</span>
+                  </div>
+                  <div class="sk-pbi-card-body">
+                    <div id="pbi-waterfall-chart" class="sk-pbi-waterfall"></div>
+                  </div>
+                </div>
+
+                <div class="sk-pbi-card">
+                  <div class="sk-pbi-card-head">
+                    <h4 data-en="Sales by Region &amp; Customer" data-mr="शहर व ग्राहकनिहाय विक्री">Sales by Region &amp; Customer</h4>
+                    <span data-en="Stacked breakdown" data-mr="विभागणी">Stacked breakdown</span>
+                  </div>
+                  <div class="sk-pbi-card-body">
+                    <div id="pbi-stacked-region-chart" class="sk-pbi-stacked-wrap"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="pbi-cloud-view" style="display:none; padding:1rem; background:#F8FAFC;"></div>
+        </div>
+
+        <div style="text-align:center; margin-top:1.75rem; display:flex; align-items:center; justify-content:center; gap:0.85rem; flex-wrap:wrap;">
+          <span style="font-size:0.92rem; color:#334155; font-weight:600;"
+            data-en="Want to learn how 3 messy Excel sheets turn into this report in under 15 minutes?"
+            data-mr="हेच Power BI मॉडेल अवघ्या काही मिनिटांत स्वतः बनवायला शिकायचे आहे का?">Want to learn how 3 messy Excel sheets turn into this report in under 15 minutes?</span>
+          <button type="button" class="sk-btn-gold" data-open-free-session="true"
+            data-en="Build This Live in Free Masterclass &rarr;"
+            data-mr="मोफत मास्टरक्लासमध्ये हे स्वतः बनवा &rarr;">Build This Live in Free Masterclass &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 5: WORKFLOW TRANSFORMATION SWITCHER & 6 ADVANTAGES ============ -->
+    <section class="sk-sec-cream" id="why-learn">
       <div class="container">
         <div class="section-head" style="text-align:center; max-width:840px; margin:0 auto 2.25rem;">
-          <span class="eyebrow" data-en="Authoritative Programme Catalogue" data-mr="अधिकृत अभ्यासक्रम यादी"
-            style="color:#0F766E; font-weight:800;">Authoritative Programme Catalogue</span>
-          <h2 data-en="Choose Your Learning Path"
-            data-mr="तुमचा शिकण्याचा मार्ग निवडा"
-            style="font-size:clamp(1.75rem, 3.2vw, 2.25rem); font-weight:800; color:#1E3A5F; margin:0.35rem 0 0.5rem;">
-            Choose Your Learning Path</h2>
-          <p data-en="Explore our five comprehensive learning programmes. Start with the core four-course pathway or enrol in specialized standalone automation. Zero public fees displayed."
-            data-mr="आमचे ५ सर्वसमावेशक लर्निंग प्रोग्राम्स पहा. मुख्य ४-कोर्स मार्गातून किंवा स्वतंत्र ऑटोमेशन कोर्समधून सुरुवात करा."
-            style="color:#475569; font-size:0.98rem; line-height:1.55;">Explore our five comprehensive learning
-            programmes. Start with the core four-course pathway or enrol in specialized standalone automation. Zero public fees displayed.</p>
+          <span class="eyebrow" style="color:#0F766E; font-weight:800;"
+            data-en="Real Office Impact" data-mr="प्रत्यक्ष कामातील बदल">Real Office Impact</span>
+          <h2 style="font-size:clamp(1.75rem, 3.2vw, 2.3rem); font-weight:800; color:#142B4A; margin:0.35rem 0 0.5rem;"
+            data-en="Why Professionals Learn with Skillansh"
+            data-mr="व्यावसायिक Skillansh का निवडतात?">Why Professionals Learn with Skillansh</h2>
+          <p style="color:#475569; font-size:0.98rem; line-height:1.6;"
+            data-en="Switch between everyday office scenarios below to compare hours of manual repetitive work against Skillansh automated workflows."
+            data-mr="खालील कामाची उदाहरणे तपासा आणि मॅन्युअल काम विरुद्ध Skillansh ऑटोमेटेड पद्धत यातील फरक पहा.">
+            Switch between everyday office scenarios below to compare hours of manual repetitive work against Skillansh automated workflows.</p>
         </div>
 
-        <div class="bento-ribbon-grid"
-          style="grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.35rem;">
+        <div class="sk-wf-split">
+          <div class="sk-wf-card" id="workflow-switcher">
+            <div class="sk-wf-scenarios">
+              <button type="button" class="sk-wf-scen-btn is-active" data-scen="combine" data-en="Merge 12 Monthly Files" data-mr="१२ मासिक फायली जोडणे">Merge 12 Monthly Files</button>
+              <button type="button" class="sk-wf-scen-btn" data-scen="mis" data-en="Branch MIS &amp; Reconcile" data-mr="शाखावार MIS व रिकन्सिल">Branch MIS &amp; Reconcile</button>
+              <button type="button" class="sk-wf-scen-btn" data-scen="pdf" data-en="Split Tabs to PDF" data-mr="PDF बॅच एक्सपोर्ट">Split Tabs to PDF</button>
+            </div>
 
-          <!-- 1. ADHAAR – Foundation -->
-          <div class="bento-card" style="border: 1.5px solid #BFDBFE; background: #FFFFFF; display:flex; flex-direction:column; justify-content:space-between;">
-            <div>
-              <div class="bento-top">
-                <span class="bento-badge" style="background:#1E3A5F; color:#FFFFFF;" data-en="Journey 01" data-mr="प्रवास ०१">Journey 01</span>
-                <span class="bento-badge" style="background:#FEF3C7; color:#92400E; border:1px solid #FDE68A;" data-en="Focus: Excel Foundation" data-mr="फोकस: Excel फाउंडेशन">Focus: Excel Foundation</span>
-              </div>
-              <h3 class="bento-title" data-en="ADHAAR – Foundation" data-mr="आधार (ADHAAR) – फाउंडेशन">
-                ADHAAR – Foundation</h3>
-              <p style="font-weight:700; color:#0F766E; font-size:0.86rem; margin-bottom:0.35rem;">The Foundation of Digital Skills</p>
-              <p class="bento-desc" data-en="Start your Excel journey from the basics. Learn worksheets, formulas, formatting and essential Excel tools. Build a strong foundation for everyday office work." data-mr="तुमचा Excel प्रवास बेसिकपासून सुरू करा. वर्कशीट्स, सूत्रे, फॉरमॅटिंग आणि दैनंदिन कामासाठी आवश्यक टूल्स शिका.">
-                Start your Excel journey from the basics. Learn worksheets, formulas, formatting and essential Excel tools. Build a strong foundation for everyday office work.</p>
-              <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:10px; padding:0.75rem 0.9rem; margin-top:0.65rem; font-size:0.8rem; color:#1E293B;">
-                <strong style="color:#1E3A5F; display:block; margin-bottom:0.25rem;" data-en="Key Learning Outcomes:" data-mr="मुख्य शिक्षण निष्पत्ती:">Key Learning Outcomes:</strong>
-                <div>• Clean spreadsheet structure &amp; data validation rules</div>
-                <div>• Essential functions: XLOOKUP, INDEX/MATCH, Dynamic Arrays, SUMIFS</div>
-                <div>• Interactive Pivot Tables &amp; summary reporting</div>
-              </div>
+            <div class="sk-wf-mode-bar">
+              <button type="button" class="sk-wf-mode-btn" data-mode="before" data-en="Manual Office Way" data-mr="मॅन्युअल पद्धत">Manual Office Way</button>
+              <button type="button" class="sk-wf-mode-btn is-active" data-mode="after" data-en="Skillansh Automated Way" data-mr="Skillansh ऑटोमेटेड पद्धत">Skillansh Automated Way</button>
             </div>
-            <div style="margin-top:1.25rem; padding-top:0.85rem; border-top:1px solid #E2E8F0; display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-              <a href="courses.html#course-adhaar" style="background:#1E3A5F; color:#FFFFFF; padding:0.48rem 0.95rem; border-radius:8px; font-size:0.82rem; font-weight:800; text-decoration:none;" data-en="Know More &rarr;" data-mr="अधिक माहिती &rarr;">Know More &rarr;</a>
-              <a href="https://forms.gle/TqDgYuWZYLHGGpYTA" target="_blank" rel="noopener noreferrer" class="js-free-session-btn" style="background:#F59E0B; color:#0F172A; padding:0.48rem 0.95rem; border-radius:8px; font-size:0.82rem; font-weight:800; text-decoration:none;" data-en="Join Free Session" data-mr="मोफत सत्रात या">Join Free Session</a>
-            </div>
-          </div>
 
-          <!-- 2. DRISHTI – Analysis -->
-          <div class="bento-card" style="border: 1.5px solid #BFDBFE; background: #FFFFFF; display:flex; flex-direction:column; justify-content:space-between;">
-            <div>
-              <div class="bento-top">
-                <span class="bento-badge" style="background:#1E3A5F; color:#FFFFFF;" data-en="Journey 02" data-mr="प्रवास ०२">Journey 02</span>
-                <span class="bento-badge" style="background:#FEF3C7; color:#92400E; border:1px solid #FDE68A;" data-en="Focus: MIS &amp; Dashboards" data-mr="फोकस: MIS व डॅशबोर्ड्स">Focus: MIS &amp; Dashboards</span>
-              </div>
-              <h3 class="bento-title" data-en="DRISHTI – Analysis" data-mr="दृष्टी (DRISHTI) – ॲनालिसिस">
-                DRISHTI – Analysis</h3>
-              <p style="font-weight:700; color:#0F766E; font-size:0.86rem; margin-bottom:0.35rem;">The Power to Understand Data</p>
-              <p class="bento-desc" data-en="Learn professional MIS reporting. Create interactive reports and dashboards. Understand data presentation and performance monitoring." data-mr="व्यावसायिक MIS रिपोर्टिंग शिका. संवादात्मक डॅशबोर्ड्स तयार करा आणि अचूक सादरीकरण आत्मसात करा.">
-                Learn professional MIS reporting. Create interactive reports and dashboards. Understand data presentation and performance monitoring.</p>
-              <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:10px; padding:0.75rem 0.9rem; margin-top:0.65rem; font-size:0.8rem; color:#1E293B;">
-                <strong style="color:#1E3A5F; display:block; margin-bottom:0.25rem;" data-en="Key Learning Outcomes:" data-mr="मुख्य शिक्षण निष्पत्ती:">Key Learning Outcomes:</strong>
-                <div>• Automated monthly MIS reports with variance analysis</div>
-                <div>• Maker-Checker reconciliation &amp; audit controls</div>
-                <div>• 1-Page interactive visual Excel KPI dashboards</div>
-              </div>
+            <!-- Combine Files Panels -->
+            <div class="sk-wf-panel is-before" data-panel-scen="combine" data-panel-mode="before" style="display:none;">
+              <span class="sk-wf-stat-badge" data-en="Takes ~2.5 Hours Weekly · Prone to Paste Errors" data-mr="आठवड्याला ~२.५ तास खर्च · चुका होण्याची शक्यता">Takes ~2.5 Hours Weekly · Prone to Paste Errors</span>
+              <h4 style="color:#7F1D1D; font-size:1.05rem; margin:0 0 0.25rem;" data-en="Opening Every Workbook &amp; Copying Row by Row" data-mr="प्रत्येक फाईल उघडून कॉपी-पेस्ट करणे">Opening Every Workbook &amp; Copying Row by Row</h4>
+              <ul class="sk-wf-steps">
+                <li><span data-en="1. Open 12 separate branch files manually and fix mismatched header spellings." data-mr="१. १२ वेगवेगळ्या फायली उघडून कॉलमची नावे मॅन्युअली जुळवावी लागतात.">1. Open 12 separate branch files manually and fix mismatched header spellings.</span></li>
+                <li><span data-en="2. Clean text-formatted numbers and mixed DD/MM vs MM/DD dates by hand." data-mr="२. चुकलेल्या तारखा आणि संख्या हाताने दुरुस्त कराव्या लागतात.">2. Clean text-formatted numbers and mixed DD/MM vs MM/DD dates by hand.</span></li>
+                <li><span data-en="3. Repeat every single step again next Monday when new data arrives." data-mr="३. नवीन डेटा आल्यावर पुढच्या महिन्यातही हीच मेहनत पुन्हा करावी लागते.">3. Repeat every single step again next Monday when new data arrives.</span></li>
+              </ul>
             </div>
-            <div style="margin-top:1.25rem; padding-top:0.85rem; border-top:1px solid #E2E8F0; display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-              <a href="courses.html#course-drishti" style="background:#1E3A5F; color:#FFFFFF; padding:0.48rem 0.95rem; border-radius:8px; font-size:0.82rem; font-weight:800; text-decoration:none;" data-en="Know More &rarr;" data-mr="अधिक माहिती &rarr;">Know More &rarr;</a>
-              <a href="https://forms.gle/TqDgYuWZYLHGGpYTA" target="_blank" rel="noopener noreferrer" class="js-free-session-btn" style="background:#F59E0B; color:#0F172A; padding:0.48rem 0.95rem; border-radius:8px; font-size:0.82rem; font-weight:800; text-decoration:none;" data-en="Join Free Session" data-mr="मोफत सत्रात या">Join Free Session</a>
-            </div>
-          </div>
 
-          <!-- 3. KRIYA – Automation -->
-          <div class="bento-card" style="border: 1.5px solid #BFDBFE; background: #FFFFFF; display:flex; flex-direction:column; justify-content:space-between;">
-            <div>
-              <div class="bento-top">
-                <span class="bento-badge" style="background:#1E3A5F; color:#FFFFFF;" data-en="Journey 03" data-mr="प्रवास ०३">Journey 03</span>
-                <span class="bento-badge" style="background:#FEF3C7; color:#92400E; border:1px solid #FDE68A;" data-en="Focus: VBA &amp; Automation" data-mr="फोकस: VBA व ऑटोमेशन">Focus: VBA &amp; Automation</span>
-              </div>
-              <h3 class="bento-title" data-en="KRIYA – Automation" data-mr="क्रिया (KRIYA) – ऑटोमेशन">
-                KRIYA – Automation</h3>
-              <p style="font-weight:700; color:#0F766E; font-size:0.86rem; margin-bottom:0.35rem;">The Power to Take Action</p>
-              <p class="bento-desc" data-en="Understand Excel VBA fundamentals. Automate repetitive Excel activities. Improve reporting efficiency through automation and custom 1-click macro buttons." data-mr="Excel VBA च्या मदतीने वारंवार होणारे मॅन्युअल काम १-क्लिक मॅक्रो बटणावर आणून स्वयंचलित करा.">
-                Understand Excel VBA fundamentals. Automate repetitive Excel activities. Improve reporting efficiency through automation and custom 1-click macro buttons.</p>
-              <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:10px; padding:0.75rem 0.9rem; margin-top:0.65rem; font-size:0.8rem; color:#1E293B;">
-                <strong style="color:#1E3A5F; display:block; margin-bottom:0.25rem;" data-en="Key Learning Outcomes:" data-mr="मुख्य शिक्षण निष्पत्ती:">Key Learning Outcomes:</strong>
-                <div>• Record, write &amp; structure reusable VBA subroutines</div>
-                <div>• 1-Click worksheet buttons to split master data into branch sheets</div>
-                <div>• Batch automated PDF report exports &amp; UserForm data validation</div>
-              </div>
+            <div class="sk-wf-panel is-after" data-panel-scen="combine" data-panel-mode="after">
+              <span class="sk-wf-stat-badge" data-en="Takes ~10 Seconds · One-Click Refresh" data-mr="फक्त ~१० सेकंद · १-क्लिक रिफ्रेश">Takes ~10 Seconds · One-Click Refresh</span>
+              <h4 style="color:#065F46; font-size:1.05rem; margin:0 0 0.25rem;" data-en="Drop New File in Folder &rarr; Click Refresh All" data-mr="फोल्डरमध्ये फाईल ठेवा &rarr; Refresh All क्लिक करा">Drop New File in Folder &rarr; Click Refresh All</h4>
+              <ul class="sk-wf-steps">
+                <li><span data-en="1. Power Query reads every sheet inside the folder automatically with uniform headers." data-mr="१. Power Query फोल्डरमधील सर्व फायली एकसारख्या स्वरूपात आपोआप एकत्र करते.">1. Power Query reads every sheet inside the folder automatically with uniform headers.</span></li>
+                <li><span data-en="2. Date cleanup, trim spaces, and city normalization run automatically in order." data-mr="२. तारखा आणि मजकूर स्वच्छ करण्याचे नियम आपोआप लागू होतात.">2. Date cleanup, trim spaces, and city normalization run automatically in order.</span></li>
+                <li><span data-en="3. Both Excel Pivot summaries and Power BI visuals update simultaneously." data-mr="३. Excel पिव्हॉट आणि Power BI डॅशबोर्ड एकाच वेळी अपडेट होतात.">3. Both Excel Pivot summaries and Power BI visuals update simultaneously.</span></li>
+              </ul>
             </div>
-            <div style="margin-top:1.25rem; padding-top:0.85rem; border-top:1px solid #E2E8F0; display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-              <a href="courses.html#course-kriya" style="background:#1E3A5F; color:#FFFFFF; padding:0.48rem 0.95rem; border-radius:8px; font-size:0.82rem; font-weight:800; text-decoration:none;" data-en="Know More &rarr;" data-mr="अधिक माहिती &rarr;">Know More &rarr;</a>
-              <a href="https://forms.gle/TqDgYuWZYLHGGpYTA" target="_blank" rel="noopener noreferrer" class="js-free-session-btn" style="background:#F59E0B; color:#0F172A; padding:0.48rem 0.95rem; border-radius:8px; font-size:0.82rem; font-weight:800; text-decoration:none;" data-en="Join Free Session" data-mr="मोफत सत्रात या">Join Free Session</a>
-            </div>
-          </div>
 
-          <!-- 4. PRAVAH – Power Query & Power BI -->
-          <div class="bento-card" style="border: 1.5px solid #BFDBFE; background: #FFFFFF; display:flex; flex-direction:column; justify-content:space-between;">
-            <div>
-              <div class="bento-top">
-                <span class="bento-badge" style="background:#1E3A5F; color:#FFFFFF;" data-en="Journey 04" data-mr="प्रवास ०४">Journey 04</span>
-                <span class="bento-badge" style="background:#FEF3C7; color:#92400E; border:1px solid #FDE68A;" data-en="Focus: Power Query &amp; Power BI" data-mr="फोकस: Power Query व Power BI">Focus: Power Query &amp; Power BI</span>
-              </div>
-              <h3 class="bento-title" data-en="PRAVAH – Power Query &amp; Power BI" data-mr="प्रवाह (PRAVAH) – Power Query आणि Power BI">
-                PRAVAH – Power Query &amp; Power BI</h3>
-              <p style="font-weight:700; color:#0F766E; font-size:0.86rem; margin-bottom:0.35rem;">The Flow of Data</p>
-              <p class="bento-desc" data-en="Learn data cleaning and transformation. Combine data from multiple sources. Automate repetitive data preparation tasks. Learn Power BI fundamentals and create interactive business dashboards." data-mr="डेटा क्लिनिंग आणि ट्रान्सफॉर्मेशन शिका. अनेक स्रोतांमधील डेटा एकत्र करा. ऑटोमेटेड डेटा तयारी आणि Power BI डॅशबोर्ड्स बनवा.">
-                Learn data cleaning and transformation. Combine data from multiple sources. Automate repetitive data preparation tasks. Learn Power BI fundamentals and create interactive business dashboards.</p>
-              <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:10px; padding:0.75rem 0.9rem; margin-top:0.65rem; font-size:0.8rem; color:#1E293B;">
-                <strong style="color:#1E3A5F; display:block; margin-bottom:0.25rem;" data-en="Key Learning Outcomes:" data-mr="मुख्य शिक्षण निष्पत्ती:">Key Learning Outcomes:</strong>
-                <div>• Learn data cleaning and transformation</div>
-                <div>• Combine data from multiple sources</div>
-                <div>• Automate repetitive data preparation tasks</div>
-                <div>• Learn Power BI fundamentals</div>
-                <div>• Create interactive business dashboards</div>
-              </div>
+            <!-- MIS Panels -->
+            <div class="sk-wf-panel is-before" data-panel-scen="mis" data-panel-mode="before" style="display:none;">
+              <span class="sk-wf-stat-badge" data-en="Takes ~3 Hours · Broken #N/A Formula Chains" data-mr="वेळ: ~३ तास · फॉर्म्युला चुकांचा ताण">Takes ~3 Hours · Broken #N/A Formula Chains</span>
+              <h4 style="color:#7F1D1D; font-size:1.05rem; margin:0 0 0.25rem;" data-en="Nested VLOOKUPs &amp; Manual Eyeballing for Variance" data-mr="किचकट VLOOKUP आणि हाताने तफावत शोधणे">Nested VLOOKUPs &amp; Manual Eyeballing for Variance</h4>
+              <ul class="sk-wf-steps">
+                <li><span data-en="1. Classic VLOOKUP breaks whenever columns shift left or duplicate IDs appear." data-mr="१. कॉलम बदलला की जुने VLOOKUP फॉर्म्युले #REF! किंवा #N/A दाखवतात.">1. Classic VLOOKUP breaks whenever columns shift left or duplicate IDs appear.</span></li>
+                <li><span data-en="2. Highlighting invoice mismatches between Tally &amp; GSTR portals takes all evening." data-mr="२. Tally आणि पोर्टलमधील बिलांची तफावत शोधण्यात पूर्ण संध्याकाळ जाते.">2. Highlighting invoice mismatches between Tally &amp; GSTR portals takes all evening.</span></li>
+                <li><span data-en="3. Copying numbers into summary emails invites costly decimal typos." data-mr="३. मॅन्युअल टायपिंगमुळे व्यवस्थापनाकडे चुकीचे आकडे जाण्याची भीती असते.">3. Copying numbers into summary emails invites costly decimal typos.</span></li>
+              </ul>
             </div>
-            <div style="margin-top:1.25rem; padding-top:0.85rem; border-top:1px solid #E2E8F0; display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-              <a href="courses.html#course-pravah" style="background:#1E3A5F; color:#FFFFFF; padding:0.48rem 0.95rem; border-radius:8px; font-size:0.82rem; font-weight:800; text-decoration:none;" data-en="Know More &rarr;" data-mr="अधिक माहिती &rarr;">Know More &rarr;</a>
-              <a href="https://forms.gle/TqDgYuWZYLHGGpYTA" target="_blank" rel="noopener noreferrer" class="js-free-session-btn" style="background:#F59E0B; color:#0F172A; padding:0.48rem 0.95rem; border-radius:8px; font-size:0.82rem; font-weight:800; text-decoration:none;" data-en="Join Free Session" data-mr="मोफत सत्रात या">Join Free Session</a>
+
+            <div class="sk-wf-panel is-after" data-panel-scen="mis" data-panel-mode="after" style="display:none;">
+              <span class="sk-wf-stat-badge" data-en="Takes Under 2 Minutes · Audit-Grade Reconciliation" data-mr="२ मिनिटांत पूर्ण · १००% अचूक रिकन्सिलिएशन">Takes Under 2 Minutes · Audit-Grade Reconciliation</span>
+              <h4 style="color:#065F46; font-size:1.05rem; margin:0 0 0.25rem;" data-en="Structured XLOOKUP + Automated Maker-Checker Exception List" data-mr="XLOOKUP आणि स्वयंचलित मेकर-चेकर यादी">Structured XLOOKUP + Automated Maker-Checker Exception List</h4>
+              <ul class="sk-wf-steps">
+                <li><span data-en="1. Dynamic array XLOOKUP + FILTER isolates only mismatched rows instantaneously." data-mr="१. फक्त तफावत असलेल्या नोंदी एका क्षणात वेगळ्या यादीत दिसतात.">1. Dynamic array XLOOKUP + FILTER isolates only mismatched rows instantaneously.</span></li>
+                <li><span data-en="2. Control check cells confirm grand totals match general ledger to the rupee." data-mr="२. कंट्रोल सेल्सद्वारे मुख्य लेजरशी रकमेची शंभर टक्के खात्री होते.">2. Control check cells confirm grand totals match general ledger to the rupee.</span></li>
+                <li><span data-en="3. Clean variance tables stay linked straight to executive management sheets." data-mr="३. व्यवस्थापनासाठी अचूक MIS रिपोर्ट कायम अपडेटेड राहतो.">3. Clean variance tables stay linked straight to executive management sheets.</span></li>
+              </ul>
+            </div>
+
+            <!-- PDF Split Panels -->
+            <div class="sk-wf-panel is-before" data-panel-scen="pdf" data-panel-mode="before" style="display:none;">
+              <span class="sk-wf-stat-badge" data-en="Takes ~1.5 Hours · Tedious Filtering &amp; Renaming" data-mr="वेळ: ~१.५ तास · प्रत्येक फाईल वेगळी सेव्ह करणे">Takes ~1.5 Hours · Tedious Filtering &amp; Renaming</span>
+              <h4 style="color:#7F1D1D; font-size:1.05rem; margin:0 0 0.25rem;" data-en="Filtering Customer by Customer &amp; Saving 25 Separate PDFs" data-mr="प्रत्येक ग्राहकाचे नाव फिल्टर करून वेगळी PDF बनवणे">Filtering Customer by Customer &amp; Saving 25 Separate PDFs</h4>
+              <ul class="sk-wf-steps">
+                <li><span data-en="1. Manually filter region, fix print page setup, Save As PDF, type customer name." data-mr="१. फिल्टर लावा, प्रिंट सेटअप करा आणि प्रत्येक नावाने PDF सेव्ह करा.">1. Manually filter region, fix print page setup, Save As PDF, type customer name.</span></li>
+                <li><span data-en="2. Risk accidentally attaching Mumbai's ledger inside Pune's folder." data-mr="२. चुकून एका शाखेची फाईल दुसऱ्या शाखेच्या फोल्डरमध्ये जाण्याचा धोका.">2. Risk accidentally attaching Mumbai's ledger inside Pune's folder.</span></li>
+                <li><span data-en="3. Zero time left for analysing collections or planning next week." data-mr="३. डेटा विश्लेषणाऐवजी सर्व वेळ फक्त फाईल फॉरमॅटिंगमध्ये जातो.">3. Zero time left for analysing collections or planning next week.</span></li>
+              </ul>
+            </div>
+
+            <div class="sk-wf-panel is-after" data-panel-scen="pdf" data-panel-mode="after" style="display:none;">
+              <span class="sk-wf-stat-badge" data-en="Runs in 2 Seconds · Zero Manual Mistakes" data-mr="फक्त २ सेकंदांत · शून्य चूक">Runs in 2 Seconds · Zero Manual Mistakes</span>
+              <h4 style="color:#065F46; font-size:1.05rem; margin:0 0 0.25rem;" data-en="Single VBA Button Loops Every Entity &amp; Saves Clean PDFs" data-mr="एकच VBA बटण सर्व PDF फायली स्वतः तयार करते">Single VBA Button Loops Every Entity &amp; Saves Clean PDFs</h4>
+              <ul class="sk-wf-steps">
+                <li><span data-en="1. Macro reads unique city/party list and formats margins identically every time." data-mr="१. मॅक्रो प्रत्येक शहर/ग्राहकानुसार अचूक मार्जिनसह शीट तयार करतो.">1. Macro reads unique city/party list and formats margins identically every time.</span></li>
+                <li><span data-en="2. Saves neatly named PDFs into date-stamped folders in under two seconds." data-mr="२. अचूक नावांसह सर्व PDF फायली थेट संबंधित फोल्डरमध्ये जतन होतात.">2. Saves neatly named PDFs into date-stamped folders in under two seconds.</span></li>
+                <li><span data-en="3. Leaves your evening free for meaningful analysis and on-time finish." data-mr="३. कामाचा दर्जा सुधारतो आणि तुम्ही वेळेत घर गाठू शकता.">3. Leaves your evening free for meaningful analysis and on-time finish.</span></li>
+              </ul>
             </div>
           </div>
 
-          <!-- 5. BODH – AI Smart Automation & Capstone -->
-          <div class="bento-card" style="border: 1.5px solid #BFDBFE; background: #FFFFFF; display:flex; flex-direction:column; justify-content:space-between;">
-            <div>
-              <div class="bento-top">
-                <span class="bento-badge" style="background:#1E3A5F; color:#FFFFFF;" data-en="Journey 05" data-mr="प्रवास ०५">Journey 05</span>
-                <span class="bento-badge" style="background:#FEF3C7; color:#92400E; border:1px solid #FDE68A;" data-en="Focus: AI Smart Automation &amp; Capstone" data-mr="फोकस: AI स्मार्ट ऑटोमेशन आणि कॅपस्टोन">Focus: AI Smart Automation &amp; Capstone</span>
-              </div>
-              <h3 class="bento-title" data-en="BODH – AI Smart Automation &amp; Capstone" data-mr="बोध (BODH) – AI स्मार्ट ऑटोमेशन आणि कॅपस्टोन">
-                BODH – AI Smart Automation &amp; Capstone</h3>
-              <p style="font-weight:700; color:#0F766E; font-size:0.86rem; margin-bottom:0.35rem;">The Power of Intelligent Thinking</p>
-              <p class="bento-desc" data-en="AI-assisted analysis. Responsible automation and decision support. Explore practical AI applications for productivity and analysis." data-mr="AI-सहाय्यित ॲनालिटिक्स. जबाबदार ऑटोमेशन आणि निर्णय सहाय्य. उत्पादकता आणि विश्लेषणासाठी प्रॅक्टिकल AI चे अनुप्रयोग.">
-                AI-assisted analysis. Responsible automation and decision support. Explore practical AI applications for productivity and analysis.</p>
-              <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:10px; padding:0.75rem 0.9rem; margin-top:0.65rem; font-size:0.8rem; color:#1E293B;">
-                <strong style="color:#1E3A5F; display:block; margin-bottom:0.25rem;" data-en="Key Learning Outcomes:" data-mr="मुख्य शिक्षण निष्पत्ती:">Key Learning Outcomes:</strong>
-                <div>• AI-assisted analysis</div>
-                <div>• Responsible automation and decision support</div>
-                <div>• Explore practical AI applications for productivity and analysis</div>
+          <div class="sk-hairline-list">
+            <div class="sk-hairline-item">
+              <span class="sk-num-badge">01</span>
+              <div>
+                <h4 data-en="Beginner-Friendly Logic" data-mr="सुरुवातीच्या विद्यार्थ्यांसाठी सोपे मार्गदर्शन">Beginner-Friendly Logic</h4>
+                <p data-en="Every formula and tool starts from plain business intuition — no coding degree or technical background needed."
+                  data-mr="प्रत्येक सूत्र साध्या व्यावहारिक उदाहरणापासून शिकवले जाते — कोणत्याही तांत्रिक पदवीची गरज नाही.">Every formula and tool starts from plain business intuition — no coding degree or technical background needed.</p>
               </div>
             </div>
-            <div style="margin-top:1.25rem; padding-top:0.85rem; border-top:1px solid #E2E8F0; display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-              <a href="courses.html#course-bodh" style="background:#1E3A5F; color:#FFFFFF; padding:0.48rem 0.95rem; border-radius:8px; font-size:0.82rem; font-weight:800; text-decoration:none;" data-en="Know More &rarr;" data-mr="अधिक माहिती &rarr;">Know More &rarr;</a>
-              <a href="https://forms.gle/TqDgYuWZYLHGGpYTA" target="_blank" rel="noopener noreferrer" class="js-free-session-btn" style="background:#F59E0B; color:#0F172A; padding:0.48rem 0.95rem; border-radius:8px; font-size:0.82rem; font-weight:800; text-decoration:none;" data-en="Join Free Session" data-mr="मोफत सत्रात या">Join Free Session</a>
+            <div class="sk-hairline-item">
+              <span class="sk-num-badge">02</span>
+              <div>
+                <h4 data-en="Live Screen Walkthroughs" data-mr="लाईव्ह स्क्रीनवर प्रात्यक्षिके">Live Screen Walkthroughs</h4>
+                <p data-en="Watch formula debugging, messy CSV cleanup, and Power BI relationship building live step-by-step."
+                  data-mr="चुका शोधणे, खराब डेटा स्वच्छ करणे आणि डॅशबोर्ड जोडणे हे सर्व स्क्रीनवर लाईव्ह शिका.">Watch formula debugging, messy CSV cleanup, and Power BI relationship building live step-by-step.</p>
+              </div>
             </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SECTION 4: SKILLANSH LEARNING JOURNEY (ROADMAP) ============ -->
-    <section class="section section-white" id="learning-journey" style="padding: 4rem 0;">
-      <div class="container">
-        <div class="section-head" style="text-align:center; max-width:820px; margin:0 auto 2.5rem;">
-          <span class="eyebrow" data-en="Structured Journey" data-mr="रचनाबद्ध प्रवास"
-            style="color:#0F766E; font-weight:800;">Structured Journey</span>
-          <h2 data-en="One Structured Journey. Five Powerful Learning Programmes."
-            data-mr="एक रचनाबद्ध प्रवास. पाच शक्तिशाली शिक्षण कार्यक्रम."
-            style="font-size:clamp(1.75rem, 3.2vw, 2.25rem); font-weight:800; color:#1E3A5F; margin:0.35rem 0 0.5rem;">
-            One Structured Journey. Five Powerful Learning Programmes.</h2>
-          <p data-en="Learners progressively develop Excel, MIS, data transformation, Power BI and AI skills across a connected sequential 5-stage roadmap."
-            data-mr="विद्यार्थी आणि नोकरदार टप्प्याटप्प्याने Excel, MIS, ऑटोमेशन, डेटा ट्रान्सफॉर्मेशन, Power BI आणि AI कौशल्ये आत्मसात करतात."
-            style="color:#475569; font-size:1rem; line-height:1.6;">Learners progressively develop Excel, MIS, data
-            transformation, Power BI and AI skills across a connected sequential 5-stage roadmap.</p>
-        </div>
-
-        <!-- Visual Connected Pathway Flow -->
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:1rem; max-width:1180px; margin:0 auto 2rem; position:relative;">
-          
-          <div style="background:#FFFFFF; border:2px solid #BFDBFE; border-radius:14px; padding:1.25rem; position:relative; box-shadow:0 6px 16px rgba(30,58,95,0.06);">
-            <span style="display:inline-block; background:#1E3A5F; color:#FFFFFF; font-size:0.75rem; font-weight:800; padding:0.2rem 0.65rem; border-radius:999px; margin-bottom:0.6rem;">JOURNEY 01</span>
-            <h4 style="color:#1E3A5F; font-size:1.05rem; font-weight:800; margin-bottom:0.25rem;">ADHAAR – Foundation</h4>
-            <div style="color:#0F766E; font-size:0.78rem; font-weight:700; margin-bottom:0.4rem;">The Foundation of Digital Skills &bull; Excel Foundation</div>
-            <p style="color:#64748B; font-size:0.84rem; line-height:1.5;">Master spreadsheet design, data validation, modern lookups, dynamic arrays &amp; Pivot Tables.</p>
-          </div>
-
-          <div style="background:#FFFFFF; border:2px solid #BFDBFE; border-radius:14px; padding:1.25rem; position:relative; box-shadow:0 6px 16px rgba(30,58,95,0.06);">
-            <span style="display:inline-block; background:#1E3A5F; color:#FFFFFF; font-size:0.75rem; font-weight:800; padding:0.2rem 0.65rem; border-radius:999px; margin-bottom:0.6rem;">JOURNEY 02</span>
-            <h4 style="color:#1E3A5F; font-size:1.05rem; font-weight:800; margin-bottom:0.25rem;">DRISHTI – Analysis</h4>
-            <div style="color:#0F766E; font-size:0.78rem; font-weight:700; margin-bottom:0.4rem;">The Power to Understand Data &bull; MIS &amp; Dashboards</div>
-            <p style="color:#64748B; font-size:0.84rem; line-height:1.5;">Build automated monthly MIS reports, Maker-Checker reconciliation controls &amp; 1-page visual dashboards.</p>
-          </div>
-
-          <div style="background:#FFFFFF; border:2px solid #BFDBFE; border-radius:14px; padding:1.25rem; position:relative; box-shadow:0 6px 16px rgba(30,58,95,0.06);">
-            <span style="display:inline-block; background:#1E3A5F; color:#FFFFFF; font-size:0.75rem; font-weight:800; padding:0.2rem 0.65rem; border-radius:999px; margin-bottom:0.6rem;">JOURNEY 03</span>
-            <h4 style="color:#1E3A5F; font-size:1.05rem; font-weight:800; margin-bottom:0.25rem;">KRIYA – Automation</h4>
-            <div style="color:#0F766E; font-size:0.78rem; font-weight:700; margin-bottom:0.4rem;">The Power to Take Action &bull; VBA &amp; Automation</div>
-            <p style="color:#64748B; font-size:0.84rem; line-height:1.5;">Eliminate daily repetitive tasks with Excel VBA macros, automated PDF generation &amp; custom workflows.</p>
-          </div>
-
-          <div style="background:#FFFFFF; border:2px solid #BFDBFE; border-radius:14px; padding:1.25rem; position:relative; box-shadow:0 6px 16px rgba(30,58,95,0.06);">
-            <span style="display:inline-block; background:#1E3A5F; color:#FFFFFF; font-size:0.75rem; font-weight:800; padding:0.2rem 0.65rem; border-radius:999px; margin-bottom:0.6rem;">JOURNEY 04</span>
-            <h4 style="color:#1E3A5F; font-size:1.05rem; font-weight:800; margin-bottom:0.25rem;">PRAVAH – Power Query &amp; Power BI</h4>
-            <div style="color:#0F766E; font-size:0.78rem; font-weight:700; margin-bottom:0.4rem;">The Flow of Data &bull; Power Query &amp; Power BI</div>
-            <p style="color:#64748B; font-size:0.84rem; line-height:1.5;">Learn data cleaning, multi-source combining, repetitive data prep automation &amp; Power BI dashboards.</p>
-          </div>
-
-          <div style="background:#FFFFFF; border:2px solid #BFDBFE; border-radius:14px; padding:1.25rem; position:relative; box-shadow:0 6px 16px rgba(30,58,95,0.06);">
-            <span style="display:inline-block; background:#1E3A5F; color:#FFFFFF; font-size:0.75rem; font-weight:800; padding:0.2rem 0.65rem; border-radius:999px; margin-bottom:0.6rem;">JOURNEY 05</span>
-            <h4 style="color:#1E3A5F; font-size:1.05rem; font-weight:800; margin-bottom:0.25rem;">BODH – AI Smart Automation &amp; Capstone</h4>
-            <div style="color:#0F766E; font-size:0.78rem; font-weight:700; margin-bottom:0.4rem;">The Power of Intelligent Thinking &bull; AI Smart Automation &amp; Capstone</div>
-            <p style="color:#64748B; font-size:0.84rem; line-height:1.5;">AI-assisted analysis, responsible automation, decision support &amp; practical productivity AI capstone.</p>
-          </div>
-
-        </div>
-
-        <div style="text-align:center;">
-          <a href="enroll.html?course=package" class="btn-gold-primary" style="display:inline-flex; align-items:center; gap:0.4rem; padding:0.85rem 1.6rem; font-weight:800; font-size:0.95rem; border-radius:10px; background:#F59E0B; color:#0F172A; text-decoration:none;"
-            data-en="Enrol in 5-Journey Learning Programme &rarr;"
-            data-mr="५-प्रवास लर्निंग प्रोग्राममध्ये प्रवेश घ्या &rarr;">Enrol in 5-Journey Learning Programme &rarr;</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SECTION 5: WHY LEARN WITH SKILLANSH? (6 BENEFIT CARDS) ============ -->
-    <section class="section section-gray" id="why-learn" style="padding: 4rem 0; background: #F8FAFC;">
-      <div class="container">
-        <div class="section-head" style="text-align:center; max-width:820px; margin:0 auto 2.25rem;">
-          <span class="eyebrow" data-en="Skillansh Advantage" data-mr="Skillansh चा फायदा"
-            style="color:#0F766E; font-weight:800;">Skillansh Advantage</span>
-          <h2 data-en="Why Learn with Skillansh?"
-            data-mr="Skillansh का निवडावे?"
-            style="font-size:clamp(1.75rem, 3.2vw, 2.25rem); font-weight:800; color:#1E3A5F; margin:0.35rem 0 0.5rem;">
-            Why Learn with Skillansh?</h2>
-          <p data-en="Our practical curriculum is focused entirely on workplace productivity and professional confidence—without unrealistic marketing claims."
-            data-mr="आमचा प्रॅक्टिकल अभ्यासक्रम केवळ कामातील उपयुक्तता आणि कार्यक्षमतेवर आधारित आहे."
-            style="color:#475569; font-size:0.98rem; line-height:1.55;">Our practical curriculum is focused entirely on
-            workplace productivity and professional confidence—without unrealistic marketing claims.</p>
-        </div>
-
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:1.25rem; max-width:1180px; margin:0 auto;">
-          <div style="background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.5rem;">
-            <div style="font-size:1.6rem; margin-bottom:0.5rem;">🌱</div>
-            <h4 style="color:#1E3A5F; font-size:1.05rem; font-weight:800; margin-bottom:0.35rem;">1. Beginner-Friendly Learning</h4>
-            <p style="color:#64748B; font-size:0.88rem; line-height:1.55;">Start with zero fear of complex code or formulas. Every concept begins with intuitive real-world logic.</p>
-          </div>
-
-          <div style="background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.5rem;">
-            <div style="font-size:1.6rem; margin-bottom:0.5rem;">🖥️</div>
-            <h4 style="color:#1E3A5F; font-size:1.05rem; font-weight:800; margin-bottom:0.35rem;">2. Practical Demonstrations</h4>
-            <p style="color:#64748B; font-size:0.88rem; line-height:1.55;">Watch live, practical demonstrations of data cleaning, formula debugging, and dashboard design.</p>
-          </div>
-
-          <div style="background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.5rem;">
-            <div style="font-size:1.6rem; margin-bottom:0.5rem;">🏢</div>
-            <h4 style="color:#1E3A5F; font-size:1.05rem; font-weight:800; margin-bottom:0.35rem;">3. Workplace-Focused Examples</h4>
-            <p style="color:#64748B; font-size:0.88rem; line-height:1.55;">Tackle actual reporting challenges: sales ageing, monthly variance reconciliations, and executive KPI summaries.</p>
-          </div>
-
-          <div style="background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.5rem;">
-            <div style="font-size:1.6rem; margin-bottom:0.5rem;">🗺️</div>
-            <h4 style="color:#1E3A5F; font-size:1.05rem; font-weight:800; margin-bottom:0.35rem;">4. Step-by-Step Guidance</h4>
-            <p style="color:#64748B; font-size:0.88rem; line-height:1.55;">Never get lost in technical jargon. Clear structured steps make advanced automation easy to follow.</p>
-          </div>
-
-          <div style="background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.5rem;">
-            <div style="font-size:1.6rem; margin-bottom:0.5rem;">⏱️</div>
-            <h4 style="color:#1E3A5F; font-size:1.05rem; font-weight:800; margin-bottom:0.35rem;">5. Digital Productivity Skills</h4>
-            <p style="color:#64748B; font-size:0.88rem; line-height:1.55;">Save 2-3 hours of manual copy-pasting daily and leave the office on time with peaceful confidence.</p>
-          </div>
-
-          <div style="background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.5rem;">
-            <div style="font-size:1.6rem; margin-bottom:0.5rem;">💼</div>
-            <h4 style="color:#1E3A5F; font-size:1.05rem; font-weight:800; margin-bottom:0.35rem;">6. Career-Oriented Skill Development</h4>
-            <p style="color:#64748B; font-size:0.88rem; line-height:1.55;">Build a verified portfolio of dashboards, automated models, and practical credentials that enhance your resume.</p>
+            <div class="sk-hairline-item">
+              <span class="sk-num-badge">03</span>
+              <div>
+                <h4 data-en="Downloadable Practice Sheets" data-mr="सरावासाठी डाउनलोड करण्यायोग्य फाईल्स">Downloadable Practice Sheets</h4>
+                <p data-en="Follow along with structured homework workbooks modeled after authentic sales, stock &amp; GST ledgers."
+                  data-mr="सेल्स, स्टॉक आणि GST लेजर्सवर आधारित प्रॅक्टिस वर्कबुक्ससोबत स्वतः सराव करा.">Follow along with structured homework workbooks modeled after authentic sales, stock &amp; GST ledgers.</p>
+              </div>
+            </div>
+            <div class="sk-hairline-item">
+              <span class="sk-num-badge">04</span>
+              <div>
+                <h4 data-en="Bilingual Clarity (EN + मराठी)" data-mr="मराठी व इंग्रजी अशा दोन्ही भाषांतून समजून घेणे">Bilingual Clarity (EN + मराठी)</h4>
+                <p data-en="Complex reporting concepts become effortless when explained cleanly in practical everyday English and Marathi."
+                  data-mr="अवघड रिपोर्टिंग संकल्पना दैनंदिन मराठी आणि इंग्रजीच्या मदतीने सहज लक्षात राहतात.">Complex reporting concepts become effortless when explained cleanly in practical everyday English and Marathi.</p>
+              </div>
+            </div>
+            <div class="sk-hairline-item">
+              <span class="sk-num-badge">05</span>
+              <div>
+                <h4 data-en="Honest, Realistic Positioning" data-mr="प्रामाणिक आणि वास्तववादी दृष्टिकोन">Honest, Realistic Positioning</h4>
+                <p data-en="Zero false placement guarantees or overnight hype — we focus strictly on capability that earns workplace respect."
+                  data-mr="खोट्या नोकरीच्या आश्वासनांऐवजी तुमची प्रत्यक्ष कार्यक्षमता आणि आत्मविश्वास वाढवण्यावर आमचा भर आहे.">Zero false placement guarantees or overnight hype — we focus strictly on capability that earns workplace respect.</p>
+              </div>
+            </div>
+            <div class="sk-hairline-item">
+              <span class="sk-num-badge">06</span>
+              <div>
+                <h4 data-en="15+ Yrs Practitioner Support" data-mr="१५+ वर्षांच्या अनुभवी मार्गदर्शकाची साथ">15+ Yrs Practitioner Support</h4>
+                <p data-en="Direct workbook troubleshooting and practical Q&amp;A guided by Girish Shelar across live doubt sessions."
+                  data-mr="लाइव्ह शंका निवारण सत्रात गिरीश शेलार यांच्याकडून थेट तुमच्या ऑफिस फाइल्सवरील समस्यांचे मार्गदर्शन.">Direct workbook troubleshooting and practical Q&amp;A guided by Girish Shelar across live doubt sessions.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ SECTION 6: WHO CAN JOIN? ============ -->
-    <section class="section section-white" id="who-can-join" style="padding: 3.5rem 0;">
+    <!-- ============ SECTION 6: WHO CAN JOIN? (INTERACTIVE 6-ROLE PATHWAYS) ============ -->
+    <section class="sk-sec-white" id="who-can-join">
       <div class="container">
-        <div class="section-head" style="text-align:center; max-width:820px; margin:0 auto 2.25rem;">
-          <span class="eyebrow" data-en="Target Audience" data-mr="लक्ष्यित वर्ग"
-            style="color:#0F766E; font-weight:800;">Target Audience</span>
-          <h2 data-en="Who Can Join Skillansh Programmes?"
-            data-mr="Skillansh प्रोग्राम्समध्ये कोण सहभागी होऊ शकते?"
-            style="font-size:clamp(1.75rem, 3.2vw, 2.25rem); font-weight:800; color:#1E3A5F; margin:0.35rem 0 0.5rem;">
-            Who Can Join Skillansh Programmes?</h2>
-          <p data-en="Skillansh is engineered for individuals who want tangible, job-ready digital skills and reporting confidence."
-            data-mr="हे प्रोग्राम्स नोकरीमध्ये प्रत्यक्ष कामाची गती आणि कौशल्य वाढवू इच्छिणाऱ्या प्रत्येकासाठी उपयुक्त आहेत."
-            style="color:#475569; font-size:0.98rem; line-height:1.55;">Skillansh is engineered for individuals who
-            want tangible, job-ready digital skills and reporting confidence.</p>
+        <div class="section-head" style="text-align:center; max-width:840px; margin:0 auto 2rem;">
+          <span class="eyebrow" style="color:#0F766E; font-weight:800;"
+            data-en="Tailored Learning Outcomes" data-mr="तुमच्या भूमिकेनुसार अभ्यासक्रम">Tailored Learning Outcomes</span>
+          <h2 style="font-size:clamp(1.75rem, 3.2vw, 2.3rem); font-weight:800; color:#142B4A; margin:0.35rem 0 0.5rem;"
+            data-en="Select Your Role to See Your Ideal Pathway"
+            data-mr="तुमच्या प्रोफाइलनुसार योग्य शिक्षण मार्ग पहा">Select Your Role to See Your Ideal Pathway</h2>
+          <p style="color:#475569; font-size:0.98rem; line-height:1.6;"
+            data-en="Click your current role below to see which bottleneck disappears first and where to start."
+            data-mr="सुरुवात कुठून करावी आणि कामातील कोणता त्रास कमी होईल हे पाहण्यासाठी तुमची भूमिका निवडा.">
+            Click your current role below to see which bottleneck disappears first and where to start.</p>
         </div>
 
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.15rem; max-width:1180px; margin:0 auto;">
-          <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:1.35rem;">
-            <div style="font-size:1.5rem; margin-bottom:0.4rem;">🎓</div>
-            <h4 style="color:#1E3A5F; font-size:1rem; font-weight:800; margin-bottom:0.25rem;">Students &amp; Fresh Graduates</h4>
-            <p style="color:#64748B; font-size:0.84rem; line-height:1.5;">Commerce, Management, Science &amp; Arts students aiming for early corporate and data roles.</p>
+        <div class="sk-role-chips" role="tablist" aria-label="Target Learner Profiles">
+          <button type="button" class="sk-role-btn is-active" role="tab" data-role="students" aria-selected="true">
+            <span class="sk-role-ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </span>
+            <div>
+              <strong data-en="Students &amp; Freshers" data-mr="विद्यार्थी व फ्रेशर्स">Students &amp; Freshers</strong>
+              <span data-en="Commerce, MBA &amp; Graduates" data-mr="कॉमर्स, MBA आणि पदवीधर">Commerce, MBA &amp; Graduates</span>
+            </div>
+          </button>
+
+          <button type="button" class="sk-role-btn" role="tab" data-role="finance" aria-selected="false">
+            <span class="sk-role-ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </span>
+            <div>
+              <strong data-en="Accounts &amp; Finance" data-mr="अकाउंट्स व फायनान्स">Accounts &amp; Finance</strong>
+              <span data-en="Tally, GST &amp; Audit Teams" data-mr="Tally, GST आणि ऑडिट">Tally, GST &amp; Audit Teams</span>
+            </div>
+          </button>
+
+          <button type="button" class="sk-role-btn" role="tab" data-role="mis" aria-selected="false">
+            <span class="sk-role-ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </span>
+            <div>
+              <strong data-en="MIS &amp; Reporting" data-mr="MIS व रिपोर्टिंग">MIS &amp; Reporting</strong>
+              <span data-en="Data Analysts &amp; Execs" data-mr="डेटा एक्झिक्युटिव्ह आणि ॲनालिस्ट">Data Analysts &amp; Execs</span>
+            </div>
+          </button>
+
+          <button type="button" class="sk-role-btn" role="tab" data-role="professionals" aria-selected="false">
+            <span class="sk-role-ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </span>
+            <div>
+              <strong data-en="Working Professionals" data-mr="कार्यरत व्यावसायिक">Working Professionals</strong>
+              <span data-en="Sales, Ops, HR &amp; Supply Chain" data-mr="सेल्स, ऑपरेशन्स व HR">Sales, Ops, HR &amp; Supply Chain</span>
+            </div>
+          </button>
+
+          <button type="button" class="sk-role-btn" role="tab" data-role="founders" aria-selected="false">
+            <span class="sk-role-ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18"/><path d="M9 8h1"/><path d="M9 12h1"/><path d="M9 16h1"/><path d="M14 8h1"/><path d="M14 12h1"/><path d="M14 16h1"/><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/></svg>
+            </span>
+            <div>
+              <strong data-en="Business Owners" data-mr="व्यवसाय मालक">Business Owners</strong>
+              <span data-en="MSME Directors &amp; Founders" data-mr="MSME मालक व संस्थापक">MSME Directors &amp; Founders</span>
+            </div>
+          </button>
+
+          <button type="button" class="sk-role-btn" role="tab" data-role="seekers" aria-selected="false">
+            <span class="sk-role-ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            </span>
+            <div>
+              <strong data-en="Digital Skill Seekers" data-mr="नवीन कौशल्य शोधणारे">Digital Skill Seekers</strong>
+              <span data-en="Career Restarters &amp; Upskillers" data-mr="करिअर पुनरागमन व प्रगती">Career Restarters &amp; Upskillers</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Role Panel 1: Students -->
+        <div class="sk-role-brief" data-role-panel="students">
+          <div class="sk-role-col">
+            <small data-en="Current Bottleneck" data-mr="सध्याची अडचण">Current Bottleneck</small>
+            <h4 data-en="Classroom Theory Isn't Enough" data-mr="फक्त कॉलेज डिग्री पुरेशी ठरत नाही">Classroom Theory Isn't Enough</h4>
+            <p data-en="Practical company Excel tests require fast lookups, clean formatting, and real Pivot reporting — not textbook definitions."
+              data-mr="नोकरीच्या चाचण्यांमध्ये पुस्तकी व्याख्या नाही तर वेगवान Excel लूकअप आणि पिव्हॉट रिपोर्ट्सची मागणी असते.">Practical company Excel tests require fast lookups, clean formatting, and real Pivot reporting — not textbook definitions.</p>
+          </div>
+          <div class="sk-role-col">
+            <small data-en="Recommended Pathway" data-mr="शिफारस केलेला मार्ग">Recommended Pathway</small>
+            <h4 data-en="ADHAAR &rarr; DRISHTI &rarr; PRAVAH" data-mr="आधार &rarr; दृष्टी &rarr; प्रवाह">ADHAAR &rarr; DRISHTI &rarr; PRAVAH</h4>
+            <p data-en="Build solid Excel &amp; MIS foundations first, then add an interactive Power BI dashboard portfolio before sitting for interviews."
+              data-mr="प्रथम Excel व MIS चा पाया पक्का करा आणि मुलाखतीपूर्वी स्वतःचा Power BI डॅशबोर्ड तयार ठेवा.">Build solid Excel &amp; MIS foundations first, then add an interactive Power BI dashboard portfolio before sitting for interviews.</p>
+          </div>
+          <div class="sk-role-col">
+            <small data-en="Practical Outcome" data-mr="मिळणारे कौशल्य">Practical Outcome</small>
+            <h4 data-en="Day-1 Job Readiness" data-mr="पहिल्या दिवसापासून कामासाठी सज्ज">Day-1 Job Readiness</h4>
+            <p data-en="Demonstrate real reporting sheets and confident formula answers instead of nervous guesswork in technical rounds."
+              data-mr="तांत्रिक मुलाखतीत आत्मविश्वासाने प्रत्यक्ष उदाहरणांसह उत्तरे द्या.">Demonstrate real reporting sheets and confident formula answers instead of nervous guesswork in technical rounds.</p>
+          </div>
+        </div>
+
+        <!-- Role Panel 2: Finance -->
+        <div class="sk-role-brief" data-role-panel="finance" style="display:none;">
+          <div class="sk-role-col">
+            <small data-en="Current Bottleneck" data-mr="सध्याची अडचण">Current Bottleneck</small>
+            <h4 data-en="Slow GST &amp; Party Reconciliations" data-mr="वेळखाऊ GST व लेजर जुळवणी">Slow GST &amp; Party Reconciliations</h4>
+            <p data-en="Exported Tally sheets have blank rows and messy ledgers that burn days during monthly tax closing deadlines."
+              data-mr="Tally मधून काढलेल्या फाइल्समध्ये रिकाम्या ओळी आणि तफावत शोधण्यात महिन्याचे बरेच दिवस वाया जातात.">Exported Tally sheets have blank rows and messy ledgers that burn days during monthly tax closing deadlines.</p>
+          </div>
+          <div class="sk-role-col">
+            <small data-en="Recommended Pathway" data-mr="शिफारस केलेला मार्ग">Recommended Pathway</small>
+            <h4 data-en="DRISHTI + KRIYA + PRAVAH" data-mr="दृष्टी + क्रिया + प्रवाह">DRISHTI + KRIYA + PRAVAH</h4>
+            <p data-en="Automate Maker-Checker variance checks, Power Query Tally cleanup, and 1-click party ageing PDF exports."
+              data-mr="मेकर-चेकर तपासणी, Power Query ने Tally डेटा क्लिनिंग आणि १-क्लिक PDF एक्सपोर्ट आत्मसात करा.">Automate Maker-Checker variance checks, Power Query Tally cleanup, and 1-click party ageing PDF exports.</p>
+          </div>
+          <div class="sk-role-col">
+            <small data-en="Practical Outcome" data-mr="मिळणारे कौशल्य">Practical Outcome</small>
+            <h4 data-en="Stress-Free Month-End Closing" data-mr="ताणतणावमुक्त मंथ-एंड क्लोजिंग">Stress-Free Month-End Closing</h4>
+            <p data-en="Reconcile hundreds of invoices accurately in minutes and earn trust as a sharp finance control specialist."
+              data-mr="शेकडो बिलांची अचूक पडताळणी काही मिनिटांत पूर्ण करा.">Reconcile hundreds of invoices accurately in minutes and earn trust as a sharp finance control specialist.</p>
+          </div>
+        </div>
+
+        <!-- Role Panel 3: MIS -->
+        <div class="sk-role-brief" data-role-panel="mis" style="display:none;">
+          <div class="sk-role-col">
+            <small data-en="Current Bottleneck" data-mr="सध्याची अडचण">Current Bottleneck</small>
+            <h4 data-en="Repeated Morning Copy-Pasting" data-mr="दररोज सकाळचे कॉपी-पेस्ट काम">Repeated Morning Copy-Pasting</h4>
+            <p data-en="Consolidating branch sheets every morning with slow VLOOKUPs crashes workbooks when row counts cross 50,000+."
+              data-mr="दररोज अनेक शाखांमधील फाइल्स VLOOKUP ने जोडताना फाईल्स स्लो होतात किंवा क्रॅश होतात.">Consolidating branch sheets every morning with slow VLOOKUPs crashes workbooks when row counts cross 50,000+.</p>
+          </div>
+          <div class="sk-role-col">
+            <small data-en="Recommended Pathway" data-mr="शिफारस केलेला मार्ग">Recommended Pathway</small>
+            <h4 data-en="KRIYA + PRAVAH + BODH" data-mr="क्रिया + प्रवाह + बोध">KRIYA + PRAVAH + BODH</h4>
+            <p data-en="Upgrade from manual formulas to automated Power Query M pipelines, DAX KPIs, VBA batch splits, and AI summaries."
+              data-mr="Power Query M पाइपलाईन्स, DAX सूत्रे, VBA ऑटोमेशन आणि AI सारांश रिपोर्ट्स शिका.">Upgrade from manual formulas to automated Power Query M pipelines, DAX KPIs, VBA batch splits, and AI summaries.</p>
+          </div>
+          <div class="sk-role-col">
+            <small data-en="Practical Outcome" data-mr="मिळणारे कौशल्य">Practical Outcome</small>
+            <h4 data-en="1-Click Executive Pipelines" data-mr="१-क्लिक एक्झिक्युटिव्ह डॅशबोर्ड">1-Click Executive Pipelines</h4>
+            <p data-en="Shift from a manual report operator into an automated BI architect trusted by senior leadership."
+              data-mr="मॅन्युअल डेटा ऑपरेटरपासून प्रगत BI डॅशबोर्ड तज्ज्ञ म्हणून ओळख निर्माण करा.">Shift from a manual report operator into an automated BI architect trusted by senior leadership.</p>
+          </div>
+        </div>
+
+        <!-- Role Panel 4: Working Professionals -->
+        <div class="sk-role-brief" data-role-panel="professionals" style="display:none;">
+          <div class="sk-role-col">
+            <small data-en="Current Bottleneck" data-mr="सध्याची अडचण">Current Bottleneck</small>
+            <h4 data-en="Late Evenings on Tracker Sheets" data-mr="ट्रॅकर्स अपडेट करण्यात उशिरापर्यंत काम">Late Evenings on Tracker Sheets</h4>
+            <p data-en="Sales targets, HR attendance dumps, and dispatch sheets consume hours outside your actual core responsibilities."
+              data-mr="सेल्स टार्गेट, HR किंवा डिस्पॅच शीट्स सांभाळण्यात मूळ कामापेक्षा जास्त वेळ खर्ची पडतो.">Sales targets, HR attendance dumps, and dispatch sheets consume hours outside your actual core responsibilities.</p>
+          </div>
+          <div class="sk-role-col">
+            <small data-en="Recommended Pathway" data-mr="शिफारस केलेला मार्ग">Recommended Pathway</small>
+            <h4 data-en="Full 5-Stage Pathway (ADHAAR &rarr; BODH)" data-mr="संपूर्ण ५-टप्प्यांचा प्रवास (आधार ते बोध)">Full 5-Stage Pathway (ADHAAR &rarr; BODH)</h4>
+            <p data-en="Build reusable clean templates and automated weekly trackers once so routine reporting finishes in minutes."
+              data-mr="साप्ताहिक आणि मासिक ट्रॅकर्ससाठी स्वयंचलित टेम्पलेट्स एकदाच तयार करायला शिका.">Build reusable clean templates and automated weekly trackers once so routine reporting finishes in minutes.</p>
+          </div>
+          <div class="sk-role-col">
+            <small data-en="Practical Outcome" data-mr="मिळणारे कौशल्य">Practical Outcome</small>
+            <h4 data-en="Save 2–3 Hours Daily" data-mr="दररोज २–३ तासांची बचत">Save 2–3 Hours Daily</h4>
+            <p data-en="Present crisp weekly insights cleanly during review meetings and finish your workday peacefully on schedule."
+              data-mr="मीटिंगमध्ये अचूक रिपोर्ट्स सादर करा आणि वेळेत काम पूर्ण करा.">Present crisp weekly insights cleanly during review meetings and finish your workday peacefully on schedule.</p>
+          </div>
+        </div>
+
+        <!-- Role Panel 5: Business Owners -->
+        <div class="sk-role-brief" data-role-panel="founders" style="display:none;">
+          <div class="sk-role-col">
+            <small data-en="Current Bottleneck" data-mr="सध्याची अडचण">Current Bottleneck</small>
+            <h4 data-en="Waiting Days for Clarity" data-mr="अचूक बिझनेस आकड्यांसाठी प्रतीक्षा">Waiting Days for Clarity</h4>
+            <p data-en="Relying on scattered static sheets delays visibility into overdue receivables, city-wise margins, and slow stock."
+              data-mr="वेगवेगळ्या फायलींमुळे उधारी, शहरानुसार नफा आणि स्टॉकची सद्यस्थिती वेळेवर समजत नाही.">Relying on scattered static sheets delays visibility into overdue receivables, city-wise margins, and slow stock.</p>
+          </div>
+          <div class="sk-role-col">
+            <small data-en="Recommended Pathway" data-mr="शिफारस केलेला मार्ग">Recommended Pathway</small>
+            <h4 data-en="DRISHTI + PRAVAH + BODH" data-mr="दृष्टी + प्रवाह + बोध">DRISHTI + PRAVAH + BODH</h4>
+            <p data-en="Set up a 1-page interactive owner visibility scorecard that pulls directly from your staff billing files."
+              data-mr="तुमच्या स्टाफच्या फायलींमधून थेट अपडेट होणारा १-पानाचा व्यवसाय डॅशबोर्ड तयार करा.">Set up a 1-page interactive owner visibility scorecard that pulls directly from your staff billing files.</p>
+          </div>
+          <div class="sk-role-col">
+            <small data-en="Practical Outcome" data-mr="मिळणारे कौशल्य">Practical Outcome</small>
+            <h4 data-en="Daily Profit &amp; Cash Control" data-mr="रोजच्या नफा आणि कॅशफ्लोवर नियंत्रण">Daily Profit &amp; Cash Control</h4>
+            <p data-en="Make confident pricing, city focus, and collection decisions backed by clean live visuals."
+              data-mr="लाइव्ह डेटाच्या आधारे अचूक व्यवसाय निर्णय वेगाने घ्या.">Make confident pricing, city focus, and collection decisions backed by clean live visuals.</p>
+          </div>
+        </div>
+
+        <!-- Role Panel 6: Digital Skill Seekers -->
+        <div class="sk-role-brief" data-role-panel="seekers" style="display:none;">
+          <div class="sk-role-col">
+            <small data-en="Current Bottleneck" data-mr="सध्याची अडचण">Current Bottleneck</small>
+            <h4 data-en="Overwhelmed by Scattered Videos" data-mr="विखुरलेल्या व्हिडिओंमुळे गोंधळ">Overwhelmed by Scattered Videos</h4>
+            <p data-en="Watching random tips online gives bits of trivia without a connected roadmap or safe practice exercises."
+              data-mr="ऑनलाइन वेगवेगळे छोटे व्हिडिओ पाहून सलग आणि व्यावसायिक कामाची पद्धत समजत नाही.">Watching random tips online gives bits of trivia without a connected roadmap or safe practice exercises.</p>
+          </div>
+          <div class="sk-role-col">
+            <small data-en="Recommended Pathway" data-mr="शिफारस केलेला मार्ग">Recommended Pathway</small>
+            <h4 data-en="Start Free Masterclass &rarr; ADHAAR" data-mr="मोफत मास्टरक्लास &rarr; आधार">Start Free Masterclass &rarr; ADHAAR</h4>
+            <p data-en="Experience our bilingual teaching style in a free Sunday session, then progress sequentially with mentor support."
+              data-mr="रविवारच्या मोफत सत्रातून आमची शिकवण्याची पद्धत पहा आणि टप्प्याटप्प्याने पुढे जा.">Experience our bilingual teaching style in a free Sunday session, then progress sequentially with mentor support.</p>
+          </div>
+          <div class="sk-role-col">
+            <small data-en="Practical Outcome" data-mr="मिळणारे कौशल्य">Practical Outcome</small>
+            <h4 data-en="Structured Practical Mastery" data-mr="रचनाबद्ध तांत्रिक प्रभुत्व">Structured Practical Mastery</h4>
+            <p data-en="Gain steady, measurable fluency across modern spreadsheets, BI visuals, and smart office AI."
+              data-mr="आधुनिक स्प्रेडशीट, Power BI आणि स्मार्ट AI यामध्ये टप्प्याटप्प्याने प्राविण्य मिळवा.">Gain steady, measurable fluency across modern spreadsheets, BI visuals, and smart office AI.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ SECTION 7: MENTOR SPOTLIGHT, TOOLS STACK & CREDENTIAL ============ -->
+    <section class="sk-sec-slate" id="mentor-proof">
+      <div class="container">
+        <div class="section-head" style="text-align:center; max-width:820px; margin:0 auto 2rem;">
+          <span class="eyebrow" style="color:#0F766E; font-weight:800;"
+            data-en="Mentor &amp; Programme Proof" data-mr="मार्गदर्शक व प्रमाणपत्र">Mentor &amp; Programme Proof</span>
+          <h2 style="font-size:clamp(1.75rem, 3.2vw, 2.3rem); font-weight:800; color:#142B4A; margin:0.35rem 0 0.5rem;"
+            data-en="Learn Directly from 15+ Years of Real Industry Experience"
+            data-mr="१५+ वर्षांच्या प्रत्यक्ष कॉर्पोरेट अनुभवातून शिका">Learn Directly from 15+ Years of Real Industry Experience</h2>
+          <p style="color:#475569; font-size:0.98rem; line-height:1.6;"
+            data-en="Built and taught by practitioner Girish Shelar — bridging everyday Indian workplace workflows across Pune &amp; Maharashtra with clear modern automation."
+            data-mr="गिरीश शेलार (१५+ वर्षे अनुभव) यांच्या प्रत्यक्ष मार्गदर्शनाखाली पुणे व महाराष्ट्रातील कामाच्या पद्धतींनुसार आधुनिक ऑटोमेशनचे प्रशिक्षण.">
+            Built and taught by practitioner Girish Shelar — bridging everyday Indian workplace workflows across Pune &amp; Maharashtra with clear modern automation.</p>
+        </div>
+
+        <div class="mentor-executive-card" style="max-width:1140px; margin:0 auto; background:#FFFFFF;">
+          <div class="mentor-img-frame">
+            <img src="Image.png?v=20261115c" alt="Girish Shelar - Founder &amp; Mentor at Skillansh" width="160" height="160" />
+          </div>
+          <div class="mentor-executive-content">
+            <span class="badge-chip" data-en="Practitioner Founder &middot; 15+ Years Experience" data-mr="संस्थापक व मार्गदर्शक &middot; १५+ वर्षे अनुभव">Practitioner Founder &middot; 15+ Years Experience</span>
+            <h3 data-en="Girish Shelar — Corporate MIS, Finance &amp; Automation Mentor"
+              data-mr="गिरीश शेलार — कॉर्पोरेट MIS, फायनान्स आणि ऑटोमेशन मार्गदर्शक">Girish Shelar — Corporate MIS, Finance &amp; Automation Mentor</h3>
+            <p data-en="After solving thousands of multi-branch reconciliation, MIS reporting, and Excel automation bottlenecks across real corporate teams, Girish created Skillansh to teach practical clarity over textbook theory — in English and मराठी."
+              data-mr="अनेक वर्षे प्रत्यक्ष कॉर्पोरेट क्षेत्रातील MIS रिपोर्टिंग, रिकन्सिलिएशन आणि ऑटोमेशनच्या समस्या सोडवल्यानंतर, विद्यार्थ्यांना आणि नोकरदारांना सोप्या मराठी व इंग्रजी भाषेत प्रॅक्टिकल कौशल्य मिळावे म्हणून गिरीश शेलार यांनी Skillansh ची सुरुवात केली.">
+              After solving thousands of multi-branch reconciliation, MIS reporting, and Excel automation bottlenecks across real corporate teams, Girish created Skillansh to teach practical clarity over textbook theory — in English and मराठी.</p>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:0.35rem;">
+              <a href="about.html" class="sk-btn-navy" data-en="Read Mentor Approach &rarr;" data-mr="शिकवण्याची पद्धत पहा &rarr;">Read Mentor Approach &rarr;</a>
+              <button type="button" class="sk-btn-gold" data-open-free-session="true" data-en="Attend Live Session with Mentor" data-mr="लाइव्ह सत्रात सहभागी व्हा">Attend Live Session with Mentor</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sk-proof-split">
+          <div class="sk-stack-card">
+            <span class="eyebrow" style="color:#0F766E; font-weight:800; font-size:0.76rem;"
+              data-en="Workplace Ecosystem" data-mr="प्रत्यक्ष टूल्स व प्रणाली">Workplace Ecosystem</span>
+            <h3 style="color:#142B4A; font-size:1.2rem; font-weight:800; margin:0.25rem 0 0.35rem;"
+              data-en="Core Tools &amp; Controls You Practise" data-mr="तुम्ही प्रत्यक्ष शिकणारी प्रमुख टूल्स">Core Tools &amp; Controls You Practise</h3>
+            <p style="font-size:0.86rem; color:#475569; margin:0;"
+              data-en="Every workflow integrates standard desktop tools already installed across Indian businesses."
+              data-mr="भारतीय कार्यालयांमध्ये नियमित वापरल्या जाणाऱ्या सर्व टूल्सचा यामध्ये एकत्रित समावेश आहे.">
+              Every workflow integrates standard desktop tools already installed across Indian businesses.</p>
+            <div class="sk-stack-chips">
+              <span class="sk-stack-chip">Microsoft Excel 365</span>
+              <span class="sk-stack-chip">XLOOKUP &amp; Dynamic Arrays</span>
+              <span class="sk-stack-chip">Power Query (M)</span>
+              <span class="sk-stack-chip">Power BI Desktop</span>
+              <span class="sk-stack-chip">DAX KPI Measures</span>
+              <span class="sk-stack-chip">Excel VBA Macros</span>
+              <span class="sk-stack-chip">Maker-Checker Audits</span>
+              <span class="sk-stack-chip">Tally Export Cleanup</span>
+              <span class="sk-stack-chip">Safe AI Prompting</span>
+            </div>
           </div>
 
-          <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:1.35rem;">
-            <div style="font-size:1.5rem; margin-bottom:0.4rem;">💼</div>
-            <h4 style="color:#1E3A5F; font-size:1rem; font-weight:800; margin-bottom:0.25rem;">Working Professionals</h4>
-            <p style="color:#64748B; font-size:0.84rem; line-height:1.5;">Operations, HR, Sales, Supply Chain and Admin teams spending hours on daily spreadsheets.</p>
-          </div>
-
-          <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:1.35rem;">
-            <div style="font-size:1.5rem; margin-bottom:0.4rem;">📊</div>
-            <h4 style="color:#1E3A5F; font-size:1rem; font-weight:800; margin-bottom:0.25rem;">Accounts &amp; Finance Executives</h4>
-            <p style="color:#64748B; font-size:0.84rem; line-height:1.5;">Accountants, tax practitioners &amp; audit associates handling multi-ledger reconciliations.</p>
-          </div>
-
-          <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:1.35rem;">
-            <div style="font-size:1.5rem; margin-bottom:0.4rem;">📈</div>
-            <h4 style="color:#1E3A5F; font-size:1rem; font-weight:800; margin-bottom:0.25rem;">MIS &amp; Reporting Professionals</h4>
-            <p style="color:#64748B; font-size:0.84rem; line-height:1.5;">Data executives and analysts needing automated 1-click Power Query &amp; Power BI pipelines.</p>
-          </div>
-
-          <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:1.35rem;">
-            <div style="font-size:1.5rem; margin-bottom:0.4rem;">🏢</div>
-            <h4 style="color:#1E3A5F; font-size:1rem; font-weight:800; margin-bottom:0.25rem;">Business Owners &amp; Entrepreneurs</h4>
-            <p style="color:#64748B; font-size:0.84rem; line-height:1.5;">Founders who want fast, clear visibility into daily business cash flows, sales &amp; inventory.</p>
-          </div>
-
-          <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:1.35rem;">
-            <div style="font-size:1.5rem; margin-bottom:0.4rem;">💻</div>
-            <h4 style="color:#1E3A5F; font-size:1rem; font-weight:800; margin-bottom:0.25rem;">Digital Skill Seekers</h4>
-            <p style="color:#64748B; font-size:0.84rem; line-height:1.5;">Anyone wanting to master AI prompts and practical automation to stand out in their career.</p>
+          <div class="sk-cert-card">
+            <span class="eyebrow" style="color:#0F766E; font-weight:800; font-size:0.76rem;"
+              data-en="Verified Completion Credential" data-mr="अभ्यासक्रम पूर्णत्व प्रमाणपत्र">Verified Completion Credential</span>
+            <h3 style="color:#142B4A; font-size:1.2rem; font-weight:800; margin:0.25rem 0 0.35rem;"
+              data-en="Skillansh Practitioner Certificate" data-mr="Skillansh प्रॅक्टिशनर प्रमाणपत्र">Skillansh Practitioner Certificate</h3>
+            <div class="sk-cert-frame">
+              <div class="sk-cert-top">
+                <strong style="font-size:0.82rem; color:#142B4A; letter-spacing:0.04em;">SKILLANSH ACADEMY</strong>
+                <span class="sk-cert-seal" data-en="PRACTICAL TRACK" data-mr="प्रॅक्टिकल ट्रॅक">PRACTICAL TRACK</span>
+              </div>
+              <div style="font-size:0.98rem; font-weight:800; color:#142B4A; margin-bottom:0.25rem;"
+                data-en="Certificate of Practical Completion" data-mr="प्रॅक्टिकल कौशल्य पूर्णत्व प्रमाणपत्र">Certificate of Practical Completion</div>
+              <p style="font-size:0.78rem; color:#475569; line-height:1.45; margin:0 0 0.5rem;"
+                data-en="Awarded upon finishing hands-on workbooks across ADHAAR, DRISHTI, KRIYA, PRAVAH &amp; BODH. Mentored by Girish Shelar."
+                data-mr="आधार, दृष्टी, क्रिया, प्रवाह आणि बोध या प्रॅक्टिकल वर्कबुक्स पूर्ण केल्यानंतर दिले जाणारे प्रमाणपत्र.">
+                Awarded upon finishing hands-on workbooks across ADHAAR, DRISHTI, KRIYA, PRAVAH &amp; BODH. Mentored by Girish Shelar.</p>
+              <div style="font-size:0.7rem; color:#64748B; font-style:italic;"
+                data-en="Industry-practitioner skill credential for career &amp; resume strength (independent learning credential, not a university degree)."
+                data-mr="व्यावसायिक कौशल्य वाढीसाठी स्वतंत्र प्रमाणपत्र (विद्यापीठ पदवी नाही).">
+                Industry-practitioner skill credential for career &amp; resume strength (independent learning credential, not a university degree).</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ SECTION 7: LEARNING EXPERIENCE ============ -->
-    <section class="section section-gray" id="learning-experience" style="padding: 3.5rem 0; background: #F8FAFC;">
+    <!-- ============ SECTIONS 8 & 9: FREE INTRODUCTORY SESSION & WHATSAPP CONCIERGE ============ -->
+    <section class="sk-sec-white" id="conversion-hub">
       <div class="container">
-        <div class="section-head" style="text-align:center; max-width:820px; margin:0 auto 2.25rem;">
-          <span class="eyebrow" data-en="Skillansh Experience" data-mr="शिकण्याचा अनुभव"
-            style="color:#0F766E; font-weight:800;">Skillansh Experience</span>
-          <h2 data-en="Learn. Apply. Grow."
-            data-mr="शिका. वापरा. पुढे जा."
-            style="font-size:clamp(1.75rem, 3.2vw, 2.25rem); font-weight:800; color:#1E3A5F; margin:0.35rem 0 0.5rem;">
-            Learn. Apply. Grow.</h2>
-          <p data-en="A modern, high-engagement educational journey designed for actual workplace mastery."
-            data-mr="कामाच्या ठिकाणी प्रत्यक्ष यश मिळवून देणारा आधुनिक शिक्षण प्रवास."
-            style="color:#475569; font-size:0.98rem; line-height:1.55;">A modern, high-engagement educational journey
-            designed for actual workplace mastery.</p>
-        </div>
+        <div style="max-width:1100px; margin:0 auto; background:linear-gradient(135deg, #142B4A 0%, #0B192C 100%); border:2px solid #F59E0B; border-radius:22px; padding:2.5rem; box-shadow:0 20px 45px rgba(15, 23, 42, 0.22); color:#FFFFFF;">
 
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.25rem; max-width:1080px; margin:0 auto;">
-          <div style="background:#FFFFFF; border:1.5px solid #BFDBFE; border-radius:14px; padding:1.5rem; border-left:4px solid #1E3A5F;">
-            <h4 style="color:#1E3A5F; font-size:1.05rem; font-weight:800; margin-bottom:0.35rem;">Interactive Learning Sessions</h4>
-            <p style="color:#64748B; font-size:0.86rem; line-height:1.55;">Live classes focused on problem-solving, live formula auditing, and answering learner doubts directly.</p>
-          </div>
-
-          <div style="background:#FFFFFF; border:1.5px solid #BFDBFE; border-radius:14px; padding:1.5rem; border-left:4px solid #10B981;">
-            <h4 style="color:#1E3A5F; font-size:1.05rem; font-weight:800; margin-bottom:0.35rem;">Practical Demonstrations</h4>
-            <p style="color:#64748B; font-size:0.86rem; line-height:1.55;">Real-time screen walkthroughs showing exactly how to clean messy data and write clean formulas.</p>
-          </div>
-
-          <div style="background:#FFFFFF; border:1.5px solid #BFDBFE; border-radius:14px; padding:1.5rem; border-left:4px solid #F59E0B;">
-            <h4 style="color:#1E3A5F; font-size:1.05rem; font-weight:800; margin-bottom:0.35rem;">Recorded Learning Resources</h4>
-            <p style="color:#64748B; font-size:0.86rem; line-height:1.55;">Review course sessions at your own pace anytime with step-by-step downloadable exercise sheets.</p>
-          </div>
-
-          <div style="background:#FFFFFF; border:1.5px solid #BFDBFE; border-radius:14px; padding:1.5rem; border-left:4px solid #0F766E;">
-            <h4 style="color:#1E3A5F; font-size:1.05rem; font-weight:800; margin-bottom:0.35rem;">Practice Exercises &amp; Worksheets</h4>
-            <p style="color:#64748B; font-size:0.86rem; line-height:1.55;">Hands-on homework workbooks matching genuine workplace scenarios for continuous reinforcement.</p>
-          </div>
-
-          <div style="background:#FFFFFF; border:1.5px solid #BFDBFE; border-radius:14px; padding:1.5rem; border-left:4px solid #38BDF8;">
-            <h4 style="color:#1E3A5F; font-size:1.05rem; font-weight:800; margin-bottom:0.35rem;">Structured Course Progression</h4>
-            <p style="color:#64748B; font-size:0.86rem; line-height:1.55;">Sequential LMS unlocks keep you on track without feeling lost or overwhelmed by too much information.</p>
-          </div>
-
-          <div style="background:#FFFFFF; border:1.5px solid #BFDBFE; border-radius:14px; padding:1.5rem; border-left:4px solid #8B5CF6;">
-            <h4 style="color:#1E3A5F; font-size:1.05rem; font-weight:800; margin-bottom:0.35rem;">Mentor Guidance &amp; Support</h4>
-            <p style="color:#64748B; font-size:0.86rem; line-height:1.55;">Direct assistance from 15+ years corporate practitioner Girish Shelar to troubleshoot workbook issues.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SECTIONS 8 & 9: FREE INTRODUCTORY SESSION & WHATSAPP ENQUIRY ============ -->
-    <section class="section section-white" id="conversion-hub" style="padding: 4rem 0;">
-      <div class="container">
-        <div style="max-width:1080px; margin:0 auto; background:linear-gradient(135deg, #1E3A5F 0%, #0F172A 100%); border:2px solid #F59E0B; border-radius:22px; padding:2.5rem; box-shadow:0 20px 45px rgba(0,0,0,0.25); color:#FFFFFF;">
-          
           <div style="text-align:center; max-width:800px; margin:0 auto 2rem;">
-            <span class="eyebrow" style="background:#F59E0B; color:#0F172A; padding:0.25rem 0.85rem; border-radius:999px; font-weight:800; display:inline-block; margin-bottom:0.6rem;" data-en="Two Simple Ways to Get Started" data-mr="सुरुवात करण्याचे दोन सोपे मार्ग">Two Simple Ways to Get Started</span>
-            <h2 style="font-size:clamp(1.75rem, 3vw, 2.25rem); font-weight:800; color:#FFFFFF; margin-bottom:0.5rem;" data-en="Not Sure Where to Start? Join Our FREE Introductory Session." data-mr="कुठून सुरुवात करावी खात्री नाही? मोफत सत्रात सहभागी व्हा.">Not Sure Where to Start? Join Our FREE Introductory Session.</h2>
-            <p style="color:#DBEAFE; font-size:1rem; line-height:1.6;" data-en="Attend our upcoming free introductory session to understand the Skillansh learning programmes, course structure and practical benefits." data-mr="Skillansh चे अभ्यासक्रम, रचना आणि फायदे समजून घेण्यासाठी आगामी मोफत सत्रात सहभागी व्हा.">Attend our upcoming free introductory session to understand the Skillansh learning programmes, course structure and practical benefits.</p>
+            <span class="eyebrow" style="background:#F59E0B; color:#0F172A; padding:0.25rem 0.85rem; border-radius:999px; font-weight:800; display:inline-block; margin-bottom:0.6rem;"
+              data-en="Two Simple Ways to Start" data-mr="सुरुवात करण्याचे दोन सोपे मार्ग">Two Simple Ways to Start</span>
+            <h2 style="font-size:clamp(1.75rem, 3vw, 2.25rem); font-weight:800; color:#FFFFFF; margin-bottom:0.5rem;"
+              data-en="Not Sure Where to Start? Watch Our Teaching Live First."
+              data-mr="कुठून सुरुवात करावी? प्रथम आमचे लाईव्ह प्रशिक्षण अनुभवा.">Not Sure Where to Start? Watch Our Teaching Live First.</h2>
+            <p style="color:#DBEAFE; font-size:1rem; line-height:1.6;"
+              data-en="Join our FREE 90-minute Sunday live workshop to see Excel, Power Query &amp; Power BI built step by step, or message our team directly for stage guidance."
+              data-mr="Excel, Power Query आणि Power BI प्रत्यक्षात कसे काम करतात ते पाहण्यासाठी रविवारच्या मोफत ९०-मिनिटांच्या सेशनमध्ये सहभागी व्हा किंवा थेट WhatsApp वर विचारा.">
+              Join our FREE 90-minute Sunday live workshop to see Excel, Power Query &amp; Power BI built step by step, or message our team directly for stage guidance.</p>
           </div>
 
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:1.75rem;">
-            
-            <!-- Section 8: Free Introductory Session Card -->
-            <div style="background:#FFFFFF; color:#1E293B; border-radius:16px; padding:2rem; display:flex; flex-direction:column; justify-content:space-between; border:2px solid #BFDBFE;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.5rem;">
+
+            <div style="background:#FFFFFF; color:#1E293B; border-radius:16px; padding:1.85rem; display:flex; flex-direction:column; justify-content:space-between; border:2px solid #BFDBFE;">
               <div>
-                <span style="background:#1E3A5F; color:#FDE68A; font-size:0.75rem; font-weight:800; padding:0.25rem 0.75rem; border-radius:999px; text-transform:uppercase;" data-en="Option 1 &middot; Free Webinar" data-mr="पर्याय १ &middot; मोफत वेबिनार">Option 1 &middot; Free Webinar</span>
-                <h3 style="font-size:1.3rem; font-weight:800; color:#142B4A; margin:0.65rem 0 0.45rem;" data-en="Register for Free Session" data-mr="मोफत सत्रासाठी नावनोंदणी करा">Register for Free Session</h3>
-                <p style="font-size:0.92rem; color:#475569; line-height:1.6; margin-bottom:1.5rem;" data-en="Join our upcoming FREE Sunday live masterclass. Experience our practical teaching, watch a live automation demo, and understand enrolment options." data-mr="या रविवारी होणाऱ्या मोफत क्लासमध्ये या आणि शिकवण्याची प्रॅक्टिकल पद्धत अनुभवा.">Join our upcoming FREE Sunday live masterclass. Experience our practical teaching, watch a live automation demo, and understand enrolment options.</p>
+                <span style="background:#142B4A; color:#FDE68A; font-size:0.75rem; font-weight:800; padding:0.25rem 0.75rem; border-radius:999px; text-transform:uppercase;"
+                  data-en="Option 1 · Free Sunday Session" data-mr="पर्याय १ · मोफत रविवार सत्र">Option 1 · Free Sunday Session</span>
+                <h3 style="font-size:1.3rem; font-weight:800; color:#142B4A; margin:0.65rem 0 0.45rem;"
+                  data-en="Reserve Free Masterclass Seat" data-mr="मोफत मास्टरक्लास सीट आरक्षित करा">Reserve Free Masterclass Seat</h3>
+                <p style="font-size:0.92rem; color:#475569; line-height:1.6; margin-bottom:1.5rem;"
+                  data-en="Register in 20 seconds without leaving this page. We send the Zoom link, dataset, and schedule directly on WhatsApp."
+                  data-mr="याच पेजवर अवघ्या २० सेकंदांत नोंदणी करा. तुम्हाला झूम लिंक आणि सराव डेटा थेट व्हॉट्सॲपवर पाठवला जाईल.">
+                  Register in 20 seconds without leaving this page. We send the Zoom link, dataset, and schedule directly on WhatsApp.</p>
               </div>
-              <a href="https://forms.gle/TqDgYuWZYLHGGpYTA" target="_blank" rel="noopener noreferrer" class="js-free-session-btn" style="display:inline-flex; align-items:center; justify-content:center; background:#F59E0B; color:#142B4A; font-weight:800; font-size:0.95rem; padding:0.85rem 1.4rem; border-radius:10px; text-decoration:none; text-align:center;"
-                data-en="Register for Free Session &rarr;"
-                data-mr="मोफत सत्रासाठी नोंदणी करा &rarr;">Register for Free Session &rarr;</a>
+              <button type="button" data-open-free-session="true" style="border:none; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; justify-content:center; background:#F59E0B; color:#142B4A; font-weight:800; font-size:0.95rem; padding:0.85rem 1.4rem; border-radius:10px;"
+                data-en="Reserve Free Seat Now &rarr;"
+                data-mr="आता मोफत सीट आरक्षित करा &rarr;">Reserve Free Seat Now &rarr;</button>
             </div>
 
-            <!-- Section 9: WhatsApp Enquiry Card -->
-            <div style="background:#FFFFFF; color:#1E293B; border-radius:16px; padding:2rem; display:flex; flex-direction:column; justify-content:space-between; border:2px solid #BFDBFE;">
+            <div style="background:#FFFFFF; color:#1E293B; border-radius:16px; padding:1.85rem; display:flex; flex-direction:column; justify-content:space-between; border:2px solid #BFDBFE;">
               <div>
-                <span style="background:#047857; color:#FFFFFF; font-size:0.75rem; font-weight:800; padding:0.25rem 0.75rem; border-radius:999px; text-transform:uppercase;" data-en="Option 2 &middot; Direct Assistance" data-mr="पर्याय २ &middot; थेट मदत">Option 2 &middot; Direct Assistance</span>
-                <h3 style="font-size:1.3rem; font-weight:800; color:#142B4A; margin:0.65rem 0 0.45rem;" data-en="Need Help Choosing the Right Programme?" data-mr="योग्य कोर्स निवडण्यात मदत हवी आहे?">Need Help Choosing the Right Programme?</h3>
-                <p style="font-size:0.92rem; color:#475569; line-height:1.6; margin-bottom:1rem;" data-en="Connect with us on WhatsApp to understand the programmes, learning structure and course options." data-mr="कोर्सेस, अभ्यासक्रम रचना आणि पर्यायांची माहिती घेण्यासाठी आमच्याशी WhatsApp वर थेट संपर्क साधा.">Connect with us on WhatsApp to understand the programmes, learning structure and course options.</p>
-                <div style="font-size:0.88rem; font-weight:800; color:#1E3A5F; margin-bottom:1.5rem;">WhatsApp Contact: <span style="color:#0F766E;">+91 9922045007</span></div>
+                <span style="background:#0F766E; color:#FFFFFF; font-size:0.75rem; font-weight:800; padding:0.25rem 0.75rem; border-radius:999px; text-transform:uppercase;"
+                  data-en="Option 2 · Direct Guidance" data-mr="पर्याय २ · थेट मार्गदर्शन">Option 2 · Direct Guidance</span>
+                <h3 style="font-size:1.3rem; font-weight:800; color:#142B4A; margin:0.65rem 0 0.45rem;"
+                  data-en="Need Help Picking Your Stage?" data-mr="योग्य टप्पा निवडण्यात मदत हवी आहे?">Need Help Picking Your Stage?</h3>
+                <p style="font-size:0.92rem; color:#475569; line-height:1.6; margin-bottom:1rem;"
+                  data-en="Message us with your current job role or comfort level in Excel — we'll reply honestly with the right starting stage and confidential enrolment details."
+                  data-mr="तुमची सध्याची कामाची भूमिका किंवा Excel मधील अनुभव आम्हाला सांगा — आम्ही योग्य टप्पा आणि प्रवेशाची माहिती देऊ.">
+                  Message us with your current job role or comfort level in Excel — we'll reply honestly with the right starting stage and confidential enrolment details.</p>
+                <div style="font-size:0.88rem; font-weight:800; color:#142B4A; margin-bottom:1.5rem;">WhatsApp: <span style="color:#0F766E;">+91 9922045007</span></div>
               </div>
-              <a href="https://wa.me/919922045007?text=Hello%20Skillansh%20Team,%20I%20would%20like%20to%20know%20more%20about%20your%20learning%20programmes%20and%20course%20details."
-                target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; justify-content:center; background:#25D366; color:#FFFFFF; font-weight:800; font-size:0.95rem; padding:0.85rem 1.4rem; border-radius:10px; text-decoration:none; text-align:center;"
-                data-en="DM Us on WhatsApp"
-                data-mr="WhatsApp वर मेसेज करा">DM Us on WhatsApp</a>
+              <a href="https://wa.me/919922045007?text=Hello%20Skillansh%20Team,%20I%20would%20like%20help%20choosing%20the%20right%20Skillansh%20stage%20and%20programme%20details."
+                target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; justify-content:center; background:#25D366; color:#FFFFFF; font-weight:800; font-size:0.95rem; padding:0.85rem 1.4rem; border-radius:10px; text-decoration:none;"
+                data-en="DM Us on WhatsApp &rarr;"
+                data-mr="WhatsApp वर मेसेज करा &rarr;">DM Us on WhatsApp &rarr;</a>
             </div>
 
           </div>
@@ -755,7 +1399,7 @@
             style="color:#0F766E; font-weight:800;">Frequently Asked Questions</span>
           <h2 data-en="Answers Before You Ask" data-mr="तुमच्या मनातील प्रश्नांची उत्तरे"
             style="color:#1E3A5F; font-size:clamp(1.75rem, 3vw, 2.25rem); font-weight:800;">Answers Before You Ask</h2>
-          <p style="font-size:0.96rem; color:#64748B;">Clear, straightforward information about Skillansh programmes and learning options.</p>
+          <p style="font-size:0.96rem; color:#64748B;" data-en="Clear, straightforward information about Skillansh programmes and learning options." data-mr="Skillansh अभ्यासक्रम आणि प्रवेशाबाबतची स्पष्ट व सरळ माहिती.">Clear, straightforward information about Skillansh programmes and learning options.</p>
         </div>
 
         <div class="faq-grid" style="display:flex; flex-direction:column; gap:0.9rem;">
@@ -763,88 +1407,93 @@
           <!-- Q1: What is Skillansh? -->
           <div class="faq-item">
             <button class="faq-question-btn" type="button" aria-expanded="false">
-              <span>1. What is Skillansh?</span>
+              <span data-en="1. What is Skillansh?" data-mr="१. Skillansh काय आहे?">1. What is Skillansh?</span>
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-answer">
-              <p>Skillansh is a practical digital learning platform designed to help students, working professionals, accountants, and finance executives improve workplace productivity and digital skills through structured Excel, MIS, Power Query, VBA, Power BI, and AI training.</p>
+              <p data-en="Skillansh is a practical digital learning platform designed to help students, working professionals, accountants, and finance executives improve workplace productivity and digital skills through structured Excel, MIS, Power Query, VBA, Power BI, and AI training."
+                data-mr="Skillansh हे विद्यार्थी, नोकरदार, अकाउंटंट्स आणि फायनान्स व्यावसायिकांसाठी तयार केलेले प्रॅक्टिकल डिजिटल शिक्षण व्यासपीठ आहे — जेथे Excel, MIS, Power Query, VBA, Power BI आणि AI चे प्रत्यक्ष प्रशिक्षण दिले जाते.">Skillansh is a practical digital learning platform designed to help students, working professionals, accountants, and finance executives improve workplace productivity and digital skills through structured Excel, MIS, Power Query, VBA, Power BI, and AI training.</p>
             </div>
           </div>
 
           <!-- Q2: Who can join? -->
           <div class="faq-item">
             <button class="faq-question-btn" type="button" aria-expanded="false">
-              <span>2. Who can join Skillansh programmes?</span>
+              <span data-en="2. Who can join Skillansh programmes?" data-mr="२. Skillansh प्रोग्राम्समध्ये कोण सहभागी होऊ शकते?">2. Who can join Skillansh programmes?</span>
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-answer">
-              <p>Anyone who works with spreadsheets, reporting, or business data can join! This includes college students, fresh graduates, working professionals across operations/sales/HR, accounts and finance executives, MIS reporting analysts, and business owners.</p>
+              <p data-en="Anyone who works with spreadsheets, reporting, or business data can join! This includes college students, fresh graduates, working professionals across operations/sales/HR, accounts and finance executives, MIS reporting analysts, and business owners."
+                data-mr="स्प्रेडशीट्स, रिपोर्टिंग किंवा बिझनेस डेटासोबत काम करणारी कोणतीही व्यक्ती यामध्ये सहभागी होऊ शकते — महाविद्यालयीन विद्यार्थी, फ्रेशर्स, अकाउंट्स/फायनान्स एक्झिक्युटिव्ह, MIS ॲनालिस्ट, कार्यरत कर्मचारी आणि व्यवसाय मालक.">Anyone who works with spreadsheets, reporting, or business data can join! This includes college students, fresh graduates, working professionals across operations/sales/HR, accounts and finance executives, MIS reporting analysts, and business owners.</p>
             </div>
           </div>
 
           <!-- Q3: Prior knowledge? -->
           <div class="faq-item">
             <button class="faq-question-btn" type="button" aria-expanded="false">
-              <span>3. Do I need prior Excel knowledge?</span>
+              <span data-en="3. Do I need prior Excel knowledge?" data-mr="३. मला आधीच Excel येणे आवश्यक आहे का?">3. Do I need prior Excel knowledge?</span>
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-answer">
-              <p>No advanced background or coding knowledge is required. We start right from the ground up in ADHAAR, building clear table design and practical formula understanding before moving step by step into automated dashboards and analytics.</p>
+              <p data-en="No advanced background or coding knowledge is required. We start right from the ground up in ADHAAR, building clear table design and practical formula understanding before moving step by step into automated dashboards and analytics."
+                data-mr="कोणत्याही तांत्रिक किंवा कोडिंग पार्श्वभूमीची गरज नाही. आम्ही 'आधार' मधून अगदी मुळापासून सुरुवात करतो आणि टप्प्याटप्प्याने ऑटोमेटेड डॅशबोर्ड्सकडे पुढे जातो.">No advanced background or coding knowledge is required. We start right from the ground up in ADHAAR, building clear table design and practical formula understanding before moving step by step into automated dashboards and analytics.</p>
             </div>
           </div>
 
           <!-- Q4: Individual course? -->
           <div class="faq-item">
             <button class="faq-question-btn" type="button" aria-expanded="false">
-              <span>4. Can I choose an individual course?</span>
+              <span data-en="4. Can I choose an individual course?" data-mr="४. मी एखादा स्वतंत्र कोर्स निवडू शकतो का?">4. Can I choose an individual course?</span>
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-answer">
-              <p>Yes. While most learners benefit from the comprehensive 4-course pathway (ADHAAR + DRISHTI + PRAVAH + BODH), you can also register for individual courses or our standalone KRIYA – VBA &amp; Automation course based on your specific workplace needs.</p>
+              <p data-en="Yes. While most learners benefit from the comprehensive pathway (ADHAAR + DRISHTI + PRAVAH + BODH), you can also register for individual courses or our standalone KRIYA – VBA &amp; Automation course based on your specific workplace needs."
+                data-mr="होय. बहुतेक जण संपूर्ण प्रवासाचा लाभ घेतात, परंतु तुम्ही तुमच्या कामाच्या गरजेनुसार स्वतंत्र कोर्स किंवा फक्त KRIYA – VBA आणि ऑटोमेशन कोर्सदेखील निवडू शकता.">Yes. While most learners benefit from the comprehensive pathway (ADHAAR + DRISHTI + PRAVAH + BODH), you can also register for individual courses or our standalone KRIYA – VBA &amp; Automation course based on your specific workplace needs.</p>
             </div>
           </div>
 
           <!-- Q5: Learning Journey? -->
           <div class="faq-item">
             <button class="faq-question-btn" type="button" aria-expanded="false">
-              <span>5. What is the Skillansh Learning Journey?</span>
+              <span data-en="5. What is the Skillansh Learning Journey?" data-mr="५. Skillansh लर्निंग जर्नी म्हणजे काय?">5. What is the Skillansh Learning Journey?</span>
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-answer">
-              <p>The Skillansh Learning Journey is our structured 5-stage progression: ADHAAR (Foundation) &rarr; DRISHTI (MIS &amp; Dashboards) &rarr; KRIYA (VBA &amp; Automation) &rarr; PRAVAH (Power Query &amp; Power BI) &rarr; BODH (AI Smart Automation &amp; Capstone), giving you end-to-end reporting confidence.</p>
+              <p data-en="The Skillansh Learning Journey is our structured 5-stage progression: ADHAAR (Foundation) &rarr; DRISHTI (MIS &amp; Dashboards) &rarr; KRIYA (VBA &amp; Automation) &rarr; PRAVAH (Power Query &amp; Power BI) &rarr; BODH (AI Smart Automation &amp; Capstone), giving you end-to-end reporting confidence."
+                data-mr="Skillansh लर्निंग जर्नी हा ५ टप्प्यांचा रचनाबद्ध मार्ग आहे: आधार (फाउंडेशन) &rarr; दृष्टी (MIS व डॅशबोर्ड्स) &rarr; क्रिया (VBA ऑटोमेशन) &rarr; प्रवाह (Power Query व Power BI) &rarr; बोध (AI स्मार्ट ऑटोमेशन व कॅपस्टोन).">The Skillansh Learning Journey is our structured 5-stage progression: ADHAAR (Foundation) &rarr; DRISHTI (MIS &amp; Dashboards) &rarr; KRIYA (VBA &amp; Automation) &rarr; PRAVAH (Power Query &amp; Power BI) &rarr; BODH (AI Smart Automation &amp; Capstone), giving you end-to-end reporting confidence.</p>
             </div>
           </div>
 
           <!-- Q6: Structure & Fees (Directed strictly to WhatsApp enquiry) -->
           <div class="faq-item">
             <button class="faq-question-btn" type="button" aria-expanded="false">
-              <span>6. How can I understand the course structure and fees?</span>
+              <span data-en="6. How can I understand the course structure and fees?" data-mr="६. कोर्सची रचना आणि फी बद्दल माहिती कशी मिळेल?">6. How can I understand the course structure and fees?</span>
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-answer">
-              <p>We maintain course details and fees confidentially. You can understand the complete curriculum, batch structure, and available payment options by attending our <a href="https://forms.gle/TqDgYuWZYLHGGpYTA" target="_blank" rel="noopener noreferrer" class="js-free-session-btn" style="font-weight:700; color:#0F766E;">Free Introductory Session</a> or by sending a direct enquiry to our team on <a href="https://wa.me/919922045007?text=Hello%20Skillansh%20Team,%20I%20would%20like%20to%20know%20more%20about%20your%20learning%20programmes%20and%20course%20details." target="_blank" rel="noopener noreferrer" style="font-weight:700; color:#059669;">WhatsApp (9922045007)</a>. Applicable payment options are also activated dynamically after course registration.</p>
+              <p><span data-en="We maintain course details and fees confidentially. You can understand the complete curriculum, batch structure, and available payment options by attending our" data-mr="आम्ही कोर्स फी आणि तपशील गोपनीय ठेवतो. संपूर्ण अभ्यासक्रम व बॅचची माहिती मिळवण्यासाठी तुम्ही आमच्या">We maintain course details and fees confidentially. You can understand the complete curriculum, batch structure, and available payment options by attending our</span> <a href="https://forms.gle/TqDgYuWZYLHGGpYTA" target="_blank" rel="noopener noreferrer" class="js-free-session-btn" style="font-weight:700; color:#0F766E;" data-en="Free Introductory Session" data-mr="मोफत प्रास्ताविक सत्रात">Free Introductory Session</a> <span data-en="or by sending a direct enquiry to our team on" data-mr="सहभागी होऊ शकता किंवा थेट आमच्या टीमला">or by sending a direct enquiry to our team on</span> <a href="https://wa.me/919922045007?text=Hello%20Skillansh%20Team,%20I%20would%20like%20to%20know%20more%20about%20your%20learning%20programmes%20and%20course%20details." target="_blank" rel="noopener noreferrer" style="font-weight:700; color:#059669;" data-en="WhatsApp (9922045007)" data-mr="WhatsApp वर (९९२२०४५००७)">WhatsApp (9922045007)</a>. <span data-en="Applicable payment options are also activated dynamically after course registration." data-mr="मेसेज करू शकता. कोर्स नोंदणीनंतर पेमेंट पर्याय सक्रिय होतात.">Applicable payment options are also activated dynamically after course registration.</span></p>
             </div>
           </div>
 
           <!-- Q7: Register for free session -->
           <div class="faq-item">
             <button class="faq-question-btn" type="button" aria-expanded="false">
-              <span>7. How can I register for the free introductory session?</span>
+              <span data-en="7. How can I register for the free introductory session?" data-mr="७. मोफत प्रास्ताविक सत्रासाठी नोंदणी कशी करावी?">7. How can I register for the free introductory session?</span>
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-answer">
-              <p>Simply click the "Register for Free Session" button on this page or visit our <a href="workshop.html" style="font-weight:700; color:#0F766E;">Free Workshop Page</a> to reserve your spot for this Sunday's live practical masterclass.</p>
+              <p><span data-en="Simply click any &ldquo;Join Free Session&rdquo; button on this page to reserve your seat in 20 seconds, or visit our" data-mr="फक्त या पेजवरील कोणत्याही &ldquo;मोफत सत्रात सहभागी व्हा&rdquo; बटणावर क्लिक करून २० सेकंदांत सीट आरक्षित करा किंवा आमच्या">Simply click any &ldquo;Join Free Session&rdquo; button on this page to reserve your seat in 20 seconds, or visit our</span> <a href="workshop.html" style="font-weight:700; color:#0F766E;" data-en="Free Workshop Page" data-mr="मोफत कार्यशाळा पेजला">Free Workshop Page</a> <span data-en="for this Sunday's live practical masterclass." data-mr="भेट द्या.">for this Sunday's live practical masterclass.</span></p>
             </div>
           </div>
 
           <!-- Q8: Contact team -->
           <div class="faq-item">
             <button class="faq-question-btn" type="button" aria-expanded="false">
-              <span>8. How can I contact the Skillansh team?</span>
+              <span data-en="8. How can I contact the Skillansh team?" data-mr="८. मी Skillansh टीमशी संपर्क कसा साधू शकतो?">8. How can I contact the Skillansh team?</span>
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-answer">
-              <p>You can connect directly with our mentor team on WhatsApp at <a href="https://wa.me/919922045007" target="_blank" rel="noopener noreferrer" style="font-weight:700; color:#059669;">+91 9922045007</a>, email us at <a href="mailto:support@skillansh.com" style="font-weight:700; color:#1E3A5F;">support@skillansh.com</a>, or click the Quick Enquiry button in the navigation bar.</p>
+              <p><span data-en="You can connect directly with our mentor team on WhatsApp at" data-mr="तुम्ही आमच्या मार्गदर्शक टीमशी थेट संपर्क साधू शकता — WhatsApp:">You can connect directly with our mentor team on WhatsApp at</span> <a href="https://wa.me/919922045007" target="_blank" rel="noopener noreferrer" style="font-weight:700; color:#059669;">+91 9922045007</a>, <span data-en="email us at" data-mr="ईमेल:">email us at</span> <a href="mailto:support@skillansh.com" style="font-weight:700; color:#1E3A5F;">support@skillansh.com</a>, <span data-en="or click the Quick Enquiry button in the navigation bar." data-mr="किंवा नेव्हिगेशन बारमधील त्वरित विचारणा बटणावर क्लिक करा.">or click the Quick Enquiry button in the navigation bar.</span></p>
             </div>
           </div>
 
@@ -863,9 +1512,9 @@
           Take the first step towards improving your digital skills and workplace productivity with Skillansh.
         </p>
         <div style="display:flex; justify-content:center; gap:0.85rem; flex-wrap:wrap;">
-          <a href="https://forms.gle/TqDgYuWZYLHGGpYTA" target="_blank" rel="noopener noreferrer" class="js-free-session-btn btn-gold-primary" style="background:#F59E0B; color:#0F172A; padding:0.85rem 1.6rem; border-radius:10px; font-weight:800; font-size:0.95rem; text-decoration:none;"
+          <button type="button" data-open-free-session="true" class="btn-gold-primary" style="border:none; cursor:pointer; font-family:inherit; background:#F59E0B; color:#0F172A; padding:0.85rem 1.6rem; border-radius:10px; font-weight:800; font-size:0.95rem;"
             data-en="Join Free Session &rarr;"
-            data-mr="मोफत सत्रात या &rarr;">Join Free Session &rarr;</a>
+            data-mr="मोफत सत्रात या &rarr;">Join Free Session &rarr;</button>
           <a href="https://wa.me/919922045007?text=Hello%20Skillansh%20Team,%20I%20would%20like%20to%20know%20more%20about%20your%20learning%20programmes%20and%20course%20details."
             target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:0.4rem; background:#25D366; color:#FFFFFF; padding:0.85rem 1.5rem; border-radius:10px; font-weight:800; font-size:0.95rem; text-decoration:none;"
             data-en="DM Us on WhatsApp"
@@ -898,7 +1547,8 @@
         <div class="footer-col">
           <h5 data-en="Program" data-mr="प्रोग्राम">Program</h5>
           <ul>
-            <li><a href="#learning-journey" data-en="Skillansh Learning Journey" data-mr="लर्निंग प्रवास">Skillansh Learning Journey</a></li>
+            <li><a href="#learning-journey" data-en="5-Stage Learning Pathway" data-mr="५-टप्प्यांचा प्रवास">5-Stage Learning Pathway</a></li>
+            <li><a href="#powerbi-showcase" data-en="Live Power BI Dashboard" data-mr="लाईव्ह Power BI डॅशबोर्ड">Live Power BI Dashboard</a></li>
             <li><a href="workshop.html" data-en="Live Workshop Enrolment" data-mr="कार्यशाळा नोंदणी">Live Workshop Enrolment</a></li>
             <li><a href="#why-learn" data-en="Why Learn with Skillansh" data-mr="Skillansh का निवडावे">Why Learn with Skillansh</a></li>
             <li><a href="#faq" data-en="Frequently Asked Questions" data-mr="नेहमी विचारले जाणारे प्रश्न">FAQs</a></li>
@@ -911,6 +1561,8 @@
                 data-mr="गोपनीयता धोरण">Privacy Policy</a></li>
             <li id="footer-terms-item"><a href="terms.html" id="footer-terms-link" data-en="Terms &amp; Conditions"
                 data-mr="नियम आणि अटी">Terms &amp; Conditions</a></li>
+            <li><a href="terms.html#refunds" data-en="Refund &amp; Cancellation Policy"
+                data-mr="परतावा आणि रद्द करण्याचे धोरण">Refund &amp; Cancellation Policy</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -919,7 +1571,7 @@
             <li>
               <a href="mailto:support@skillansh.com"
                 style="display:inline-flex; align-items:center; gap:0.45rem; color:#F8FAFC; font-weight:700;">
-                <span>✉️</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                 <span>support@skillansh.com</span>
               </a>
             </li>
@@ -948,9 +1600,10 @@
                 <span>Subscribe on YouTube (@SkillAnsh)</span>
               </a>
             </li>
-            <li style="color:#94A3B8; font-size:0.8rem; margin-top:0.25rem;">
-              <span data-en="📍 Pune, Maharashtra &middot; Mon–Sat (10 AM – 7 PM IST)"
-                data-mr="📍 पुणे, महाराष्ट्र &middot; सोम–शनि (सकाळी १० ते सायं ७)">📍 Pune, Maharashtra &middot;
+            <li style="color:#94A3B8; font-size:0.8rem; margin-top:0.25rem; display:flex; align-items:flex-start; gap:0.45rem;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-top:2px; flex-shrink:0;" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span data-en="Pune, Maharashtra &middot; Mon–Sat (10 AM – 7 PM IST)"
+                data-mr="पुणे, महाराष्ट्र &middot; सोम–शनि (सकाळी १० ते सायं ७)">Pune, Maharashtra &middot;
                 Mon–Sat (10 AM – 7 PM IST)</span>
             </li>
           </ul>
@@ -974,17 +1627,19 @@
   <div class="sticky-mobile-bar" id="sticky-mobile-bar">
     <a href="https://wa.me/919922045007?text=Hello%20Skillansh%20Team,%20I%20would%20like%20to%20know%20more%20about%20your%20learning%20programmes%20and%20course%20details."
       target="_blank" rel="noopener noreferrer" class="btn-mobile-wa">
-      💬 WhatsApp
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.004 2C6.48 2 2 6.48 2 12.004c0 1.762.458 3.483 1.332 5.006L2 22l5.122-1.342c1.472.804 3.125 1.228 4.882 1.228h.004c5.524 0 10.004-4.48 10.004-10.004 0-2.67-1.04-5.18-2.93-7.07A9.94 9.94 0 0012.004 2z"/></svg>
+      <span data-en="WhatsApp" data-mr="WhatsApp">WhatsApp</span>
     </a>
-    <a href="workshop.html" class="btn-mobile-cta" style="background:var(--color-primary);">Free Live Workshop &rarr;</a>
+    <button type="button" data-open-free-session="true" class="btn-mobile-cta" style="background:var(--color-primary); cursor:pointer; font-family:inherit;"
+      data-en="Join Free Session &rarr;" data-mr="मोफत सत्रात या &rarr;">Join Free Session &rarr;</button>
   </div>
 
-  <script src="config.js?v=20261126a"></script>
-  <script src="script.js?v=20261126b"></script>
+  <script src="config.js?v=20261205a"></script>
+  <script src="script.js?v=20261205c"></script>
   <script src="chatbot.js?v=20261129a" defer></script>
 
   <script>
-    // Free Session Registration URL dynamic resolver
+    // Free Session Registration URL dynamic resolver (backup links)
     window.addEventListener('DOMContentLoaded', function () {
       var cfg = window.ACCOUNTPRO_CONFIG || {};
       var freeUrl = cfg.FREE_SESSION_REGISTRATION_URL || 'https://forms.gle/TqDgYuWZYLHGGpYTA';
@@ -995,21 +1650,6 @@
           btn.target = '_blank';
           btn.rel = 'noopener noreferrer';
         }
-      });
-
-      // FAQ accordion handler
-      document.querySelectorAll('.faq-question-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var item = btn.closest('.faq-item');
-          var isOpen = item.classList.contains('active');
-          document.querySelectorAll('.faq-item').forEach(function (i) { i.classList.remove('active'); });
-          if (!isOpen) {
-            item.classList.add('active');
-            btn.setAttribute('aria-expanded', 'true');
-          } else {
-            btn.setAttribute('aria-expanded', 'false');
-          }
-        });
       });
     });
   </script>
@@ -1105,6 +1745,75 @@
           data-mr="धन्यवाद! तुमची विचारणा आमच्या सिस्टीममध्ये नोंदवली गेली आहे. आमची मेंटर टीम लवकरच तुमच्याशी व्हॉट्सॲप किंवा फोनवर संपर्क साधेल.">
           Thank you! Your enquiry has been recorded in our system. Our mentor team will connect with you shortly on WhatsApp or phone.</p>
         <button type="button" class="qe-done-btn" id="qe-done-btn" data-en="Close" data-mr="बंद करा">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Free Live Masterclass Seat Reservation Modal -->
+  <div class="quick-enquiry-overlay" id="free-session-overlay" role="dialog" aria-modal="true" aria-labelledby="fs-modal-title" style="display:none;">
+    <div class="quick-enquiry-box">
+      <button type="button" class="quick-enquiry-close" id="fs-modal-close" aria-label="Close modal">&times;</button>
+      <div class="quick-enquiry-header">
+        <span class="quick-enquiry-badge" data-en="90-MIN LIVE PRACTICAL MASTERCLASS · FREE SEAT" data-mr="९० मिनिटांचा लाईव्ह प्रॅक्टिकल मास्टरक्लास · मोफत सीट">90-MIN LIVE PRACTICAL MASTERCLASS · FREE SEAT</span>
+        <h3 id="fs-modal-title" data-en="Reserve Your Free Live Session Seat" data-mr="तुमची मोफत लाईव्ह सेशन सीट आरक्षित करा">Reserve Your Free Live Session Seat</h3>
+        <p class="quick-enquiry-sub" data-en="Watch messy monthly Excel files become one live Power BI &amp; automated MIS workflow — in English &amp; मराठी." data-mr="विखुरलेल्या मासिक Excel फायलींमधून थेट Power BI आणि ऑटोमेटेड MIS डॅशबोर्ड कसा तयार होतो ते लाईव्ह पहा — मराठी आणि इंग्रजीतून.">Watch messy monthly Excel files become one live Power BI &amp; automated MIS workflow — in English &amp; मराठी.</p>
+      </div>
+
+      <form id="free-session-form" novalidate>
+        <div class="qe-form-row">
+          <div class="qe-form-group">
+            <label for="fs-firstname" data-en="First Name *" data-mr="पहिले नाव *">First Name *</label>
+            <input type="text" id="fs-firstname" required placeholder="e.g. Rajesh" autocomplete="given-name" />
+            <div class="qe-field-error" id="err-fs-firstname" data-en="Please enter your first name." data-mr="कृपया तुमचे पहिले नाव भरा.">Please enter your first name.</div>
+          </div>
+          <div class="qe-form-group">
+            <label for="fs-lastname" data-en="Last Name *" data-mr="आडनाव *">Last Name *</label>
+            <input type="text" id="fs-lastname" required placeholder="e.g. Kulkarni" autocomplete="family-name" />
+            <div class="qe-field-error" id="err-fs-lastname" data-en="Please enter your last name." data-mr="कृपया तुमचे आडनाव भरा.">Please enter your last name.</div>
+          </div>
+        </div>
+
+        <div class="qe-form-row">
+          <div class="qe-form-group">
+            <label for="fs-phone" data-en="WhatsApp / Mobile Number *" data-mr="व्हॉट्सॲप / मोबाईल नंबर *">WhatsApp / Mobile Number *</label>
+            <input type="tel" id="fs-phone" required placeholder="10-digit WhatsApp number" autocomplete="tel" />
+            <div class="qe-field-error" id="err-fs-phone" data-en="Please enter a valid 10-digit WhatsApp number." data-mr="कृपया वैध १० अंकी व्हॉट्सॲप नंबर भरा.">Please enter a valid 10-digit WhatsApp number.</div>
+          </div>
+          <div class="qe-form-group">
+            <label for="fs-email" data-en="Email Address (Optional)" data-mr="ईमेल पत्ता (ऐच्छिक)">Email Address (Optional)</label>
+            <input type="email" id="fs-email" placeholder="you@example.com" autocomplete="email" />
+            <div class="qe-field-error" id="err-fs-email" data-en="Please enter a valid email address." data-mr="कृपया वैध ईमेल पत्ता भरा.">Please enter a valid email address.</div>
+          </div>
+        </div>
+
+        <div class="qe-form-group">
+          <label for="fs-role" data-en="Current Profile" data-mr="सध्याची भूमिका / प्रोफाइल">Current Profile</label>
+          <select id="fs-role">
+            <option value="Commerce / MBA Student" data-en="Commerce / MBA Student" data-mr="कॉमर्स / MBA विद्यार्थी">Commerce / MBA Student</option>
+            <option value="Accounts / Tally Executive" data-en="Accounts / Tally Executive" data-mr="अकाउंट्स / Tally एक्झिक्युटिव्ह">Accounts / Tally Executive</option>
+            <option value="MIS &amp; Reporting Analyst" data-en="MIS &amp; Reporting Analyst" data-mr="MIS आणि रिपोर्टिंग ॲनालिस्ट">MIS &amp; Reporting Analyst</option>
+            <option value="Working Professional / Manager" data-en="Working Professional / Manager" data-mr="कार्यरत व्यावसायिक / मॅनेजर">Working Professional / Manager</option>
+            <option value="Business Owner / CA" data-en="Business Owner / CA" data-mr="व्यवसाय मालक / CA">Business Owner / CA</option>
+            <option value="Job Seeker / Fresher" data-en="Job Seeker / Fresher" data-mr="नोकरी शोधणारे / फ्रेशर">Job Seeker / Fresher</option>
+          </select>
+        </div>
+
+        <p class="qe-trust-note" data-en="Zoom link + practice dataset sent directly on WhatsApp. Zero spam." data-mr="झूम लिंक आणि सराव डेटा थेट व्हॉट्सॲपवर पाठवला जाईल. कोणताही स्पॅम नाही.">Zoom link + practice dataset sent directly on WhatsApp. Zero spam.</p>
+
+        <button type="submit" class="qe-submit-btn" id="fs-submit-btn">
+          <span id="fs-btn-text" data-en="Reserve My Free Seat &rarr;" data-mr="मोफत सीट आरक्षित करा &rarr;">Reserve My Free Seat &rarr;</span>
+        </button>
+
+        <div class="qe-contact-link-row">
+          <a href="https://forms.gle/TqDgYuWZYLHGGpYTA" target="_blank" rel="noopener noreferrer" class="qe-contact-page-link" data-en="Prefer Google Form registration? Open backup form &rarr;" data-mr="Google Form मधून नोंदणी करायची आहे का? बॅकअप फॉर्म उघडा &rarr;">Prefer Google Form registration? Open backup form &rarr;</a>
+        </div>
+      </form>
+
+      <div class="qe-success-box" id="fs-success-box" style="display:none;">
+        <h4 style="color:#065F46;font-size:1.15rem;margin-bottom:0.4rem;" data-en="Seat Confirmed for Live Masterclass!" data-mr="लाईव्ह मास्टरक्लाससाठी तुमची सीट निश्चित झाली आहे!">Seat Confirmed for Live Masterclass!</h4>
+        <p style="font-size:0.88rem;color:#475569;margin-bottom:1rem;" data-en="Our team will send the Zoom link &amp; practice workbook before the session. Join the WhatsApp Learner Group for instant updates:" data-mr="सेशनपूर्वी तुम्हाला व्हॉट्सॲपवर झूम लिंक आणि सराव फाईल मिळेल. तात्काळ अपडेट्ससाठी आमचा व्हॉट्सॲप ग्रुप जॉईन करा:">Our team will send the Zoom link &amp; practice workbook before the session. Join the WhatsApp Learner Group for instant updates:</p>
+        <a href="https://chat.whatsapp.com/L70yQ3OXHdM3KCgDwxJsIU" id="fs-wa-community-link" target="_blank" rel="noopener noreferrer" class="qe-submit-btn" style="text-decoration:none;margin-bottom:0.65rem;" data-en="Join WhatsApp Learner Group &rarr;" data-mr="व्हॉट्सॲप लर्नर ग्रुप जॉईन करा &rarr;">Join WhatsApp Learner Group &rarr;</a>
+        <button type="button" class="qe-done-btn" id="fs-done-btn" data-en="Back to Page" data-mr="पेजवर परत जा">Back to Page</button>
       </div>
     </div>
   </div>

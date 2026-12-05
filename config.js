@@ -156,6 +156,9 @@ window.ACCOUNTPRO_CONFIG = {
   // Formspree endpoint — backup email notification
   ENQUIRY_SUBMISSION_ENDPOINT: 'https://formspree.io/f/xqppyvgd',
 
+  // Optional Microsoft Power BI Service "Publish to web" public embed URL (leave '' to use built-in interactive report)
+  POWERBI_EMBED_URL: '',
+
   // Legal pages
   PRIVACY_INFORMATION_URL: 'privacy.html',
   TERMS_URL: 'terms.html',

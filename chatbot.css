@@ -687,7 +687,7 @@
   }
 
   #sa-chatbot-launcher {
-    bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important; /* Clearly above the 56px sticky bar */
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important; /* Clearly above the sticky mobile bar */
     right: 14px !important;
     padding: 0;
     -webkit-transform: translate3d(0, 0, 0) !important;
