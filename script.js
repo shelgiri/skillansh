@@ -1561,6 +1561,9 @@ function initPanchsutraExplorer() {
       });
     });
 
+    const mapEl = document.querySelector('.sk-panch-map');
+    if (mapEl) mapEl.classList.toggle('is-core-4', kriyaSkipped);
+
     cards.forEach(card => {
       const id = card.getAttribute('data-stage');
       const isAct = id === activeStage;
