@@ -24,24 +24,24 @@
     }
     .portal-shell {
       background: #F8FAFC;
-      padding: 2.5rem 0 4rem;
+      padding: 1.5rem 0 2.75rem;
       min-height: calc(100vh - 140px);
     }
     .portal-tabs {
       display: flex;
       justify-content: center;
       gap: 0.75rem;
-      margin-bottom: 2rem;
+      margin-bottom: 1.25rem;
       flex-wrap: wrap;
     }
     .portal-tab-btn {
-      padding: 0.75rem 1.5rem;
+      padding: 0.65rem 1.35rem;
       border-radius: 999px;
       border: 1.5px solid #CBD5E1;
       background: #FFFFFF;
       color: #1E3A5F;
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -54,10 +54,27 @@
     .reg-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.35rem;
-      max-width: 780px;
+      gap: 1rem;
+      max-width: 880px;
       margin: 0 auto;
       align-items: start;
+    }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+    }
+    .consent-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    @media (max-width: 780px) {
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .consent-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .cat-grid { grid-template-columns: 1fr; }
     }
     .step1-collapsed-bar {
       display: none;
@@ -92,19 +109,19 @@
     .reg-card {
       background: #FFFFFF;
       border: 1.5px solid #E2E8F0;
-      border-radius: 18px;
-      padding: 1.75rem;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+      border-radius: 16px;
+      padding: 1.35rem 1.5rem;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
     }
     .cat-option {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 0.85rem;
-      padding: 0.95rem 1.15rem;
+      gap: 0.6rem;
+      padding: 0.68rem 0.8rem;
       border: 1.5px solid #E2E8F0;
-      border-radius: 12px;
-      margin-bottom: 0.65rem;
+      border-radius: 10px;
+      margin-bottom: 0;
       cursor: pointer;
       transition: all 0.18s ease;
       background: #FFFFFF;
@@ -113,15 +130,15 @@
     .cat-option.active {
       border-color: #1E3A5F;
       background: #EFF6FF;
-      box-shadow: 0 4px 14px rgba(30, 58, 95, 0.1);
+      box-shadow: 0 4px 12px rgba(30, 58, 95, 0.09);
     }
     .cat-option input[type="radio"] {
-      margin-top: 0.25rem;
+      margin-top: 0.2rem;
       accent-color: #1E3A5F;
-      transform: scale(1.15);
+      transform: scale(1.1);
     }
-    .cat-title { font-weight: 800; color: #1E3A5F; font-size: 0.96rem; }
-    .cat-desc { font-size: 0.81rem; color: #475569; margin-top: 0.2rem; line-height: 1.45; }
+    .cat-title { font-weight: 800; color: #1E3A5F; font-size: 0.84rem; line-height: 1.3; }
+    .cat-desc { font-size: 0.74rem; color: #475569; margin-top: 0.18rem; line-height: 1.35; }
     .cat-tag {
       display: inline-block;
       font-size: 0.68rem;
@@ -325,76 +342,76 @@
 
           <form id="skillansh-reg-form" novalidate>
             <!-- Course / Package Selection (Zero Prices Displayed Prior to Registration Submission) -->
-            <div style="margin-bottom:1.1rem;">
-              <label style="display:block; font-weight:800; color:#1E3A5F; font-size:0.86rem; margin-bottom:0.5rem;" data-en="1. Selected Course / Learning Journey *" data-mr="१. निवडलेला कोर्स / लर्निंग प्रवास *">1. Selected Course / Learning Journey *</label>
+            <div style="margin-bottom:0.9rem;">
+              <label style="display:block; font-weight:800; color:#1E3A5F; font-size:0.84rem; margin-bottom:0.45rem;" data-en="1. Selected Course / Learning Journey *" data-mr="१. निवडलेला कोर्स / लर्निंग प्रवास *">1. Selected Course / Learning Journey *</label>
 
-              <!-- Complete 5-Journey Programme (ADHAAR + DRISHTI + KRIYA + PRAVAH + BODH) -->
-              <label class="cat-option active" id="opt-course-package">
-                <div style="display:flex; gap:0.75rem;">
-                  <input type="radio" name="selected_course" value="package" checked>
-                  <div>
-                    <div class="cat-title"><span data-en="Complete 5-Journey Programme (ADHAAR + DRISHTI + KRIYA + PRAVAH + BODH)" data-mr="संपूर्ण ५-टप्प्यांचा प्रोग्राम (ADHAAR + DRISHTI + KRIYA + PRAVAH + BODH)">Complete 5-Journey Programme (ADHAAR + DRISHTI + KRIYA + PRAVAH + BODH)</span> <span class="cat-tag" data-en="5-Stage Journey" data-mr="५-टप्प्यांचा प्रवास">5-Stage Journey</span></div>
-                    <div class="cat-desc" data-en="Includes ADHAAR (Foundation), DRISHTI (Analysis), KRIYA (Automation), PRAVAH (Power Query &amp; Power BI), and BODH (AI Smart Automation &amp; Capstone). Both Full Payment and Instalment options unlock upon registration." data-mr="यामध्ये ADHAAR (फाउंडेशन), DRISHTI (विश्लेषण), KRIYA (ऑटोमेशन), PRAVAH (Power Query व Power BI) आणि BODH (AI स्मार्ट ऑटोमेशन व कॅपस्टोन) समाविष्ट आहेत. नोंदणीनंतर पूर्ण पेमेंट व हप्त्यांचे दोन्ही पर्याय खुलतात.">Includes ADHAAR (Foundation), DRISHTI (Analysis), KRIYA (Automation), PRAVAH (Power Query &amp; Power BI), and BODH (AI Smart Automation &amp; Capstone). Both Full Payment and Instalment options unlock upon registration.</div>
+              <div class="cat-grid">
+                <!-- Complete 5-Journey Programme -->
+                <label class="cat-option active" id="opt-course-package">
+                  <div style="display:flex; gap:0.5rem;">
+                    <input type="radio" name="selected_course" value="package" checked>
+                    <div>
+                      <div class="cat-title"><span data-en="Complete 5-Journey" data-mr="संपूर्ण ५-टप्पे प्रोग्राम">Complete 5-Journey</span> <span class="cat-tag" style="margin-left:0.2rem;" data-en="Full + EMI" data-mr="पूर्ण + हप्ता">Full + EMI</span></div>
+                      <div class="cat-desc" data-en="ADHAAR to BODH · All 5 Stages" data-mr="ADHAAR ते BODH · सर्व ५ टप्पे">ADHAAR to BODH · All 5 Stages</div>
+                    </div>
                   </div>
-                </div>
-              </label>
+                </label>
 
-              <div style="margin:0.75rem 0 0.45rem; font-size:0.74rem; font-weight:800; color:#64748B; text-transform:uppercase; letter-spacing:0.04em;" data-en="Or Register for an Individual Journey:" data-mr="किंवा स्वतंत्र टप्प्यासाठी नोंदणी करा:">Or Register for an Individual Journey:</div>
-
-              <!-- 1. ADHAAR -->
-              <label class="cat-option" id="opt-course-adhaar">
-                <div style="display:flex; gap:0.75rem;">
-                  <input type="radio" name="selected_course" value="adhaar">
-                  <div>
-                    <div class="cat-title"><span data-en="ADHAAR – Foundation" data-mr="ADHAAR – फाउंडेशन">ADHAAR – Foundation</span> <span style="font-size:0.75rem; color:#0F766E; font-weight:700;" data-en="(Journey 01)" data-mr="(टप्पा ०१)">(Journey 01)</span></div>
-                    <div class="cat-desc" data-en="The Foundation of Digital Skills &bull; Excel Foundation. Master spreadsheet design, data validation, modern lookups, dynamic arrays &amp; Pivot Tables." data-mr="डिजिटल कौशल्यांचा पाया &bull; Excel फाउंडेशन. स्प्रेडशीट डिझाइन, डेटा व्हॅलिडेशन, आधुनिक लूकअप फॉर्म्युले, डायनॅमिक अ‍ॅरे आणि Pivot Tables मध्ये प्राविण्य मिळवा.">The Foundation of Digital Skills &bull; Excel Foundation. Master spreadsheet design, data validation, modern lookups, dynamic arrays &amp; Pivot Tables.</div>
+                <!-- 1. ADHAAR -->
+                <label class="cat-option" id="opt-course-adhaar">
+                  <div style="display:flex; gap:0.5rem;">
+                    <input type="radio" name="selected_course" value="adhaar">
+                    <div>
+                      <div class="cat-title" data-en="ADHAAR (01)" data-mr="ADHAAR (०१)">ADHAAR (01)</div>
+                      <div class="cat-desc" data-en="Excel Foundation &amp; Pivots" data-mr="Excel फाउंडेशन व पिव्हॉट">Excel Foundation &amp; Pivots</div>
+                    </div>
                   </div>
-                </div>
-              </label>
+                </label>
 
-              <!-- 2. DRISHTI -->
-              <label class="cat-option" id="opt-course-drishti">
-                <div style="display:flex; gap:0.75rem;">
-                  <input type="radio" name="selected_course" value="drishti">
-                  <div>
-                    <div class="cat-title"><span data-en="DRISHTI – Analysis" data-mr="DRISHTI – विश्लेषण">DRISHTI – Analysis</span> <span style="font-size:0.75rem; color:#0F766E; font-weight:700;" data-en="(Journey 02)" data-mr="(टप्पा ०२)">(Journey 02)</span></div>
-                    <div class="cat-desc" data-en="The Power to Understand Data &bull; MIS &amp; Dashboards. Build automated monthly MIS reports, Maker-Checker reconciliation controls &amp; 1-page visual dashboards." data-mr="डेटा समजून घेण्याची क्षमता &bull; MIS आणि डॅशबोर्ड्स. स्वयंचलित मासिक MIS रिपोर्ट्स, मेकर-चेकर तपासणी नियंत्रणे आणि १-पेज व्हिज्युअल डॅशबोर्ड्स तयार करा.">The Power to Understand Data &bull; MIS &amp; Dashboards. Build automated monthly MIS reports, Maker-Checker reconciliation controls &amp; 1-page visual dashboards.</div>
+                <!-- 2. DRISHTI -->
+                <label class="cat-option" id="opt-course-drishti">
+                  <div style="display:flex; gap:0.5rem;">
+                    <input type="radio" name="selected_course" value="drishti">
+                    <div>
+                      <div class="cat-title" data-en="DRISHTI (02)" data-mr="DRISHTI (०२)">DRISHTI (02)</div>
+                      <div class="cat-desc" data-en="MIS Reporting &amp; Dashboards" data-mr="MIS रिपोर्टिंग व डॅशबोर्ड">MIS Reporting &amp; Dashboards</div>
+                    </div>
                   </div>
-                </div>
-              </label>
+                </label>
 
-              <!-- 3. KRIYA -->
-              <label class="cat-option" id="opt-course-kriya">
-                <div style="display:flex; gap:0.75rem;">
-                  <input type="radio" name="selected_course" value="kriya">
-                  <div>
-                    <div class="cat-title"><span data-en="KRIYA – Automation" data-mr="KRIYA – ऑटोमेशन">KRIYA – Automation</span> <span style="font-size:0.75rem; color:#0F766E; font-weight:700;" data-en="(Journey 03)" data-mr="(टप्पा ०३)">(Journey 03)</span></div>
-                    <div class="cat-desc" data-en="The Power to Take Action &bull; VBA &amp; Automation. Eliminate daily repetitive tasks with Excel VBA macros, automated PDF generation &amp; custom workflows." data-mr="कृती करण्याची क्षमता &bull; VBA आणि ऑटोमेशन. Excel VBA मॅक्रो, स्वयंचलित PDF निर्मिती आणि कस्टम वर्कफ्लो वापरून रोजची पुनरावृत्ती होणारी कामे टाळा.">The Power to Take Action &bull; VBA &amp; Automation. Eliminate daily repetitive tasks with Excel VBA macros, automated PDF generation &amp; custom workflows.</div>
+                <!-- 3. KRIYA -->
+                <label class="cat-option" id="opt-course-kriya">
+                  <div style="display:flex; gap:0.5rem;">
+                    <input type="radio" name="selected_course" value="kriya">
+                    <div>
+                      <div class="cat-title" data-en="KRIYA (03)" data-mr="KRIYA (०३)">KRIYA (03)</div>
+                      <div class="cat-desc" data-en="Excel VBA &amp; 1-Click Macros" data-mr="Excel VBA व ऑटोमेशन">Excel VBA &amp; 1-Click Macros</div>
+                    </div>
                   </div>
-                </div>
-              </label>
+                </label>
 
-              <!-- 4. PRAVAH -->
-              <label class="cat-option" id="opt-course-pravah">
-                <div style="display:flex; gap:0.75rem;">
-                  <input type="radio" name="selected_course" value="pravah">
-                  <div>
-                    <div class="cat-title"><span data-en="PRAVAH – Power Query &amp; Power BI" data-mr="PRAVAH – Power Query आणि Power BI">PRAVAH – Power Query &amp; Power BI</span> <span style="font-size:0.75rem; color:#0F766E; font-weight:700;" data-en="(Journey 04)" data-mr="(टप्पा ०४)">(Journey 04)</span></div>
-                    <div class="cat-desc" data-en="The Flow of Data &bull; Power Query &amp; Power BI. Learn data cleaning, multi-source combining, repetitive data prep automation &amp; Power BI dashboards." data-mr="डेटाचा प्रवाह &bull; Power Query आणि Power BI. डेटा स्वच्छता, अनेक स्रोतांचा डेटा एकत्र करणे, डेटा तयारी ऑटोमेशन आणि Power BI डॅशबोर्ड्स शिका.">The Flow of Data &bull; Power Query &amp; Power BI. Learn data cleaning, multi-source combining, repetitive data prep automation &amp; Power BI dashboards.</div>
+                <!-- 4. PRAVAH -->
+                <label class="cat-option" id="opt-course-pravah">
+                  <div style="display:flex; gap:0.5rem;">
+                    <input type="radio" name="selected_course" value="pravah">
+                    <div>
+                      <div class="cat-title" data-en="PRAVAH (04)" data-mr="PRAVAH (०४)">PRAVAH (04)</div>
+                      <div class="cat-desc" data-en="Power Query &amp; Power BI" data-mr="Power Query व Power BI">Power Query &amp; Power BI</div>
+                    </div>
                   </div>
-                </div>
-              </label>
+                </label>
 
-              <!-- 5. BODH -->
-              <label class="cat-option" id="opt-course-bodh">
-                <div style="display:flex; gap:0.75rem;">
-                  <input type="radio" name="selected_course" value="bodh">
-                  <div>
-                    <div class="cat-title"><span data-en="BODH – AI Smart Automation &amp; Capstone" data-mr="BODH – AI स्मार्ट ऑटोमेशन व कॅपस्टोन">BODH – AI Smart Automation &amp; Capstone</span> <span style="font-size:0.75rem; color:#0F766E; font-weight:700;" data-en="(Journey 05)" data-mr="(टप्पा ०५)">(Journey 05)</span></div>
-                    <div class="cat-desc" data-en="The Power of Intelligent Thinking &bull; AI Smart Automation &amp; Capstone. AI-assisted analysis, responsible automation, decision support &amp; practical productivity AI capstone." data-mr="बुद्धिमान विचारांची ताकद &bull; AI स्मार्ट ऑटोमेशन व कॅपस्टोन. AI-सहाय्यित विश्लेषण, जबाबदार ऑटोमेशन, निर्णय सहाय्य आणि प्रॅक्टिकल उत्पादकता AI प्रोजेक्ट.">The Power of Intelligent Thinking &bull; AI Smart Automation &amp; Capstone. AI-assisted analysis, responsible automation, decision support &amp; practical productivity AI capstone.</div>
+                <!-- 5. BODH -->
+                <label class="cat-option" id="opt-course-bodh">
+                  <div style="display:flex; gap:0.5rem;">
+                    <input type="radio" name="selected_course" value="bodh">
+                    <div>
+                      <div class="cat-title" data-en="BODH (05)" data-mr="BODH (०५)">BODH (05)</div>
+                      <div class="cat-desc" data-en="AI Smart Automation &amp; Capstone" data-mr="AI ऑटोमेशन व कॅपस्टोन">AI Smart Automation &amp; Capstone</div>
+                    </div>
                   </div>
-                </div>
-              </label>
+                </label>
+              </div>
             </div>
 
             <div class="enrol-form-row">
@@ -410,34 +427,36 @@
               </div>
             </div>
 
-            <div class="enrol-form-group">
-              <label for="reg-email" data-en="4. Email Address *" data-mr="४. ईमेल पत्ता *">4. Email Address *</label>
-              <input type="email" id="reg-email" required placeholder="learner@example.com" data-placeholder-en="learner@example.com" data-placeholder-mr="learner@example.com" autocomplete="email">
-              <span class="enrol-field-error" id="reg-err-em" data-en="Please enter a valid Email Address." data-mr="कृपया वैध ईमेल पत्ता प्रविष्ट करा.">Please enter a valid Email Address.</span>
+            <div class="enrol-form-row">
+              <div class="enrol-form-group">
+                <label for="reg-email" data-en="4. Email Address *" data-mr="४. ईमेल पत्ता *">4. Email Address *</label>
+                <input type="email" id="reg-email" required placeholder="learner@example.com" data-placeholder-en="learner@example.com" data-placeholder-mr="learner@example.com" autocomplete="email">
+                <span class="enrol-field-error" id="reg-err-em" data-en="Please enter a valid Email Address." data-mr="कृपया वैध ईमेल पत्ता प्रविष्ट करा.">Please enter a valid Email Address.</span>
+              </div>
+              <div class="enrol-form-group">
+                <label for="reg-whatsapp" data-en="5. WhatsApp Number (10-Digit) *" data-mr="५. WhatsApp क्रमांक (१० अंकी) *">5. WhatsApp Number (10-Digit) *</label>
+                <input type="tel" id="reg-whatsapp" required placeholder="9876543210" data-placeholder-en="9876543210" data-placeholder-mr="९८७६५४३२१०" maxlength="14" autocomplete="tel">
+                <span class="enrol-field-error" id="reg-err-ph" data-en="Please enter a valid 10-digit Indian WhatsApp number." data-mr="कृपया वैध १० अंकी भारतीय WhatsApp क्रमांक प्रविष्ट करा.">Please enter a valid 10-digit Indian WhatsApp number.</span>
+              </div>
             </div>
 
-            <div class="enrol-form-group">
-              <label for="reg-whatsapp" data-en="5. WhatsApp Number (10-Digit Indian Mobile) *" data-mr="५. WhatsApp क्रमांक (१० अंकी भारतीय मोबाईल) *">5. WhatsApp Number (10-Digit Indian Mobile) *</label>
-              <input type="tel" id="reg-whatsapp" required placeholder="9876543210" data-placeholder-en="9876543210" data-placeholder-mr="९८७६५४३२१०" maxlength="14" autocomplete="tel">
-              <span class="enrol-field-error" id="reg-err-ph" data-en="Please enter a valid 10-digit Indian WhatsApp number." data-mr="कृपया वैध १० अंकी भारतीय WhatsApp क्रमांक प्रविष्ट करा.">Please enter a valid 10-digit Indian WhatsApp number.</span>
-            </div>
-
-            <div class="enrol-form-group">
+            <div class="enrol-form-group" style="margin-bottom:0.75rem;">
               <label for="reg-promo" data-en="6. Promo Code (Optional)" data-mr="६. प्रोमो कोड (ऐच्छिक)">6. Promo Code (Optional)</label>
               <input type="text" id="reg-promo" placeholder="Optional promo code" data-placeholder-en="Optional promo code" data-placeholder-mr="ऐच्छिक प्रोमो कोड" autocomplete="off">
             </div>
 
-            <!-- Separate Email & WhatsApp Communication Consent Checkboxes -->
-            <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:0.85rem 1rem; margin-bottom:1.1rem; font-size:0.81rem; color:#334155;">
-              <div style="font-weight:800; color:#1E3A5F; margin-bottom:0.45rem;" data-en="7. Communication Preferences &amp; Consent" data-mr="७. संवाद प्राधान्ये आणि संमती">7. Communication Preferences &amp; Consent</div>
-              <label style="display:flex; align-items:flex-start; gap:0.5rem; margin-bottom:0.4rem; cursor:pointer;">
-                <input type="checkbox" id="reg-consent-email" checked style="margin-top:0.2rem; accent-color:#0F766E;">
-                <span data-en="I consent to receive automated registration acknowledgements, payment receipts, reminders, and course welcome emails from Skillansh (&lt;code&gt;support@skillansh.com&lt;/code&gt;)." data-mr="Skillansh (&lt;code&gt;support@skillansh.com&lt;/code&gt;) कडून स्वयंचलित नोंदणी पोचपावती, पेमेंट पावती, स्मरणपत्रे आणि कोर्स स्वागत ईमेल प्राप्त करण्यास माझी संमती आहे.">I consent to receive automated registration acknowledgements, payment receipts, reminders, and course welcome emails from Skillansh (<code>support@skillansh.com</code>).</span>
-              </label>
-              <label style="display:flex; align-items:flex-start; gap:0.5rem; cursor:pointer;">
-                <input type="checkbox" id="reg-consent-whatsapp" checked style="margin-top:0.2rem; accent-color:#0F766E;">
-                <span data-en="I consent to receive automated WhatsApp updates (course welcome, payment status, and instalment reminders) on my registered WhatsApp number." data-mr="माझ्या नोंदणीकृत WhatsApp क्रमांकावर स्वयंचलित WhatsApp अपडेट्स (कोर्स स्वागत, पेमेंट स्थिती आणि हप्त्याचे स्मरणपत्र) प्राप्त करण्यास माझी संमती आहे.">I consent to receive automated WhatsApp updates (course welcome, payment status, and instalment reminders) on my registered WhatsApp number.</span>
-              </label>
+            <!-- Compact Separate Email & WhatsApp Communication Consent -->
+            <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:0.7rem 0.9rem; margin-bottom:0.95rem; font-size:0.77rem; color:#334155;">
+              <div class="consent-row">
+                <label style="display:flex; align-items:flex-start; gap:0.45rem; cursor:pointer;">
+                  <input type="checkbox" id="reg-consent-email" checked style="margin-top:0.18rem; accent-color:#0F766E;">
+                  <span data-en="Receive registration, payment receipts &amp; course emails from &lt;code&gt;support@skillansh.com&lt;/code&gt;." data-mr="नोंदणी, पेमेंट पावती आणि कोर्स ईमेल (&lt;code&gt;support@skillansh.com&lt;/code&gt;) मिळवण्यास संमती.">Receive registration, payment receipts &amp; course emails from <code>support@skillansh.com</code>.</span>
+                </label>
+                <label style="display:flex; align-items:flex-start; gap:0.45rem; cursor:pointer;">
+                  <input type="checkbox" id="reg-consent-whatsapp" checked style="margin-top:0.18rem; accent-color:#0F766E;">
+                  <span data-en="Receive automated WhatsApp course welcome &amp; payment reminders." data-mr="नोंदणीकृत WhatsApp वर कोर्स स्वागत व पेमेंट अपडेट्स मिळवण्यास संमती.">Receive automated WhatsApp course welcome &amp; payment reminders.</span>
+                </label>
+              </div>
             </div>
 
             <button type="submit" class="enrol-submit-btn" id="reg-submit-btn" style="width:100%; background:#1E3A5F; color:#FFFFFF;">
@@ -446,8 +465,8 @@
           </form>
         </div>
 
-        <!-- STEP 2 – CONDITIONAL PAYMENT ACTIVATION (BELOW REGISTRATION FORM) -->
-        <div class="reg-card" id="step2-payment-card" style="scroll-margin-top:84px;">
+        <!-- STEP 2 – CONDITIONAL PAYMENT ACTIVATION (REVEALED BELOW STEP 1 ONLY AFTER SUBMIT) -->
+        <div class="reg-card" id="step2-payment-card" style="display:none; scroll-margin-top:84px;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
             <span style="background:#0F766E; color:#FFFFFF; font-size:0.72rem; font-weight:800; padding:0.22rem 0.7rem; border-radius:999px; text-transform:uppercase;" data-en="Step 2 of 2 &middot; Conditional Payment Activation" data-mr="टप्पा २ / २ &middot; सशर्त पेमेंट सक्रियता">Step 2 of 2 &middot; Conditional Payment Activation</span>
             <span id="payment-step-status-pill" class="status-pill status-locked" data-en="🔒 Locked Until Registered" data-mr="🔒 नोंदणी होईपर्यंत लॉक">🔒 Locked Until Registered</span>
@@ -708,8 +727,10 @@
       selectedPaymentPlanId = null;
       const formEl = document.getElementById('skillansh-reg-form');
       const barEl = document.getElementById('step1-collapsed-bar');
+      const step2Card = document.getElementById('step2-payment-card');
       if (formEl) formEl.style.display = 'block';
       if (barEl) barEl.style.display = 'none';
+      if (step2Card) step2Card.style.display = 'none';
       document.getElementById('payment-locked-box').style.display = 'block';
       document.getElementById('payment-activated-box').style.display = 'none';
       document.getElementById('reg-confirmation-box').style.display = 'none';
@@ -725,6 +746,8 @@
       step1EditBtn.addEventListener('click', () => {
         document.getElementById('skillansh-reg-form').style.display = 'block';
         document.getElementById('step1-collapsed-bar').style.display = 'none';
+        const step2Card = document.getElementById('step2-payment-card');
+        if (step2Card) step2Card.style.display = 'none';
       });
     }
 
@@ -895,6 +918,7 @@
 
       const step2Card = document.getElementById('step2-payment-card');
       if (step2Card) {
+        step2Card.style.display = 'block';
         setTimeout(() => step2Card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
       }
 
