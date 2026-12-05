@@ -53,14 +53,41 @@
     }
     .reg-grid {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 1.75rem;
-      max-width: 1180px;
+      grid-template-columns: 1fr;
+      gap: 1.35rem;
+      max-width: 780px;
       margin: 0 auto;
       align-items: start;
     }
-    @media (max-width: 920px) {
-      .reg-grid { grid-template-columns: 1fr; }
+    .step1-collapsed-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      background: #ECFDF5;
+      border: 1.5px solid #34D399;
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      margin-top: 0.35rem;
+    }
+    .step1-edit-btn {
+      appearance: none;
+      background: #FFFFFF;
+      border: 1px solid #0F766E;
+      color: #0F766E;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      min-height: 34px;
+      min-width: auto;
+      font-family: inherit;
+    }
+    .step1-edit-btn:hover {
+      background: #0F766E;
+      color: #FFFFFF;
     }
     .reg-card {
       background: #FFFFFF;
@@ -291,6 +318,11 @@
           <h3 style="color:#1E3A5F; font-size:1.18rem; font-weight:800; margin-bottom:0.3rem;" data-en="Course Selection &amp; Learner Registration" data-mr="कोर्स निवड आणि विद्यार्थी नोंदणी">Course Selection &amp; Learner Registration</h3>
           <p style="color:#64748B; font-size:0.83rem; margin-bottom:1rem;" data-en="Select your learning journey or the Complete 5-Journey Programme and submit your details. Your registration is saved securely before payment and generates a unique Registration ID." data-mr="तुमचा लर्निंग टप्पा किंवा संपूर्ण ५-टप्प्यांचा प्रोग्राम निवडा आणि तुमची माहिती सबमिट करा. पेमेंटपूर्वी तुमची नोंदणी सुरक्षितपणे जतन होऊन युनिक Registration ID तयार केला जातो.">Select your learning journey or the Complete 5-Journey Programme and submit your details. Your registration is saved securely before payment and generates a unique Registration ID.</p>
 
+          <div id="step1-collapsed-bar" class="step1-collapsed-bar">
+            <div id="step1-summary-text" style="font-size:0.84rem; color:#065F46; font-weight:700; line-height:1.45;"></div>
+            <button type="button" id="step1-edit-btn" class="step1-edit-btn" data-en="Edit Details" data-mr="माहिती बदला">Edit Details</button>
+          </div>
+
           <form id="skillansh-reg-form" novalidate>
             <!-- Course / Package Selection (Zero Prices Displayed Prior to Registration Submission) -->
             <div style="margin-bottom:1.1rem;">
@@ -414,8 +446,8 @@
           </form>
         </div>
 
-        <!-- RIGHT COLUMN: STEP 2 – CONDITIONAL PAYMENT ACTIVATION (HIDDEN/LOCKED UNTIL REGISTRATION IS SUBMITTED) -->
-        <div class="reg-card">
+        <!-- STEP 2 – CONDITIONAL PAYMENT ACTIVATION (BELOW REGISTRATION FORM) -->
+        <div class="reg-card" id="step2-payment-card" style="scroll-margin-top:84px;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
             <span style="background:#0F766E; color:#FFFFFF; font-size:0.72rem; font-weight:800; padding:0.22rem 0.7rem; border-radius:999px; text-transform:uppercase;" data-en="Step 2 of 2 &middot; Conditional Payment Activation" data-mr="टप्पा २ / २ &middot; सशर्त पेमेंट सक्रियता">Step 2 of 2 &middot; Conditional Payment Activation</span>
             <span id="payment-step-status-pill" class="status-pill status-locked" data-en="🔒 Locked Until Registered" data-mr="🔒 नोंदणी होईपर्यंत लॉक">🔒 Locked Until Registered</span>
@@ -424,10 +456,10 @@
           <p style="color:#64748B; font-size:0.83rem; margin-bottom:1.1rem;" data-en="Payment options remain hidden until your registration form is validated and saved. Only the payment option mapped to your registered course is displayed." data-mr="तुमचा नोंदणी फॉर्म तपासला व जतन होईपर्यंत पेमेंट पर्याय लपवलेले राहतात. फक्त तुमच्या नोंदणीकृत कोर्सशी संबंधित पेमेंट पर्याय दाखवला जातो.">Payment options remain hidden until your registration form is validated and saved. Only the payment option mapped to your registered course is displayed.</p>
 
           <!-- STATE A: LOCKED PLACEHOLDER (Visible before registration form submission) -->
-          <div id="payment-locked-box" class="payment-locked-placeholder">
-            <div class="payment-locked-icon">🔒</div>
-            <h4 style="font-size:1.08rem; font-weight:800; color:#1E3A5F; margin-bottom:0.4rem;" data-en="Payment Options Are Currently Locked" data-mr="पेमेंट पर्याय सध्या लॉक आहेत">Payment Options Are Currently Locked</h4>
-            <p style="font-size:0.86rem; color:#475569; line-height:1.55; max-width:420px; margin:0 auto 1rem;" data-en="Please complete and submit <strong>Step 1: Learner Registration</strong> on the left to generate your unique <strong>Skillansh Registration ID</strong> and unlock the applicable payment option for your selected course." data-mr="तुमचा युनिक <strong>Skillansh Registration ID</strong> तयार करण्यासाठी व निवडलेल्या कोर्सचा पेमेंट पर्याय सक्रिय करण्यासाठी डावीकडील <strong>टप्पा १: विद्यार्थी नोंदणी</strong> पूर्ण करून सबमिट करा.">Please complete and submit <strong>Step 1: Learner Registration</strong> on the left to generate your unique <strong>Skillansh Registration ID</strong> and unlock the applicable payment option for your selected course.</p>
+          <div id="payment-locked-box" class="payment-locked-placeholder" style="padding:1.45rem 1.25rem;">
+            <div class="payment-locked-icon" style="width:46px; height:46px; font-size:1.25rem; margin-bottom:0.75rem;">🔒</div>
+            <h4 style="font-size:1.04rem; font-weight:800; color:#1E3A5F; margin-bottom:0.35rem;" data-en="Payment Options Will Unlock Here" data-mr="पेमेंट पर्याय येथे खुले होतील">Payment Options Will Unlock Here</h4>
+            <p style="font-size:0.85rem; color:#475569; line-height:1.5; max-width:520px; margin:0 auto 0.85rem;" data-en="Complete and submit <strong>Step 1: Learner Registration</strong> above to generate your unique <strong>Skillansh Registration ID</strong> and reveal your payment options right here." data-mr="तुमचा युनिक <strong>Skillansh Registration ID</strong> तयार करण्यासाठी व पेमेंट पर्याय येथेच उघडण्यासाठी वरील <strong>टप्पा १: विद्यार्थी नोंदणी</strong> पूर्ण करून सबमिट करा.">Complete and submit <strong>Step 1: Learner Registration</strong> above to generate your unique <strong>Skillansh Registration ID</strong> and reveal your payment options right here.</p>
             <div style="font-size:0.78rem; color:#64748B; background:#FFFFFF; border:1px solid #CBD5E1; border-radius:10px; padding:0.75rem 1rem; text-align:left;">
               <strong data-en="Security &amp; Conditional Checkout Policy:" data-mr="सुरक्षा आणि सशर्त पेमेंट धोरण:">Security &amp; Conditional Checkout Policy:</strong>
               <ul style="margin:0.35rem 0 0 1.1rem; padding:0;">
@@ -674,6 +706,10 @@
     function lockPaymentStepForCourseChange() {
       activeRegistration = null;
       selectedPaymentPlanId = null;
+      const formEl = document.getElementById('skillansh-reg-form');
+      const barEl = document.getElementById('step1-collapsed-bar');
+      if (formEl) formEl.style.display = 'block';
+      if (barEl) barEl.style.display = 'none';
       document.getElementById('payment-locked-box').style.display = 'block';
       document.getElementById('payment-activated-box').style.display = 'none';
       document.getElementById('reg-confirmation-box').style.display = 'none';
@@ -682,6 +718,14 @@
       pill.textContent = isMarathi() ? '🔒 नवीन निवडीसाठी नोंदणी सबमिट करा' : '🔒 Submit Registration for New Selection';
       const regBtnTxt = document.getElementById('reg-submit-text');
       regBtnTxt.textContent = isMarathi() ? 'नोंदणी पूर्ण करा व पेमेंट पर्याय सक्रिय करा →' : 'Complete Registration & Unlock Payment Option →';
+    }
+
+    const step1EditBtn = document.getElementById('step1-edit-btn');
+    if (step1EditBtn) {
+      step1EditBtn.addEventListener('click', () => {
+        document.getElementById('skillansh-reg-form').style.display = 'block';
+        document.getElementById('step1-collapsed-bar').style.display = 'none';
+      });
     }
 
     // STEP 1 SUBMIT: Validate Mandatory Info, Generate Unique Registration ID, Save Registration Before Payment, and Activate Conditional Payment Options
@@ -837,8 +881,22 @@
       document.getElementById('reg-confirmation-box').style.display = 'none';
       document.getElementById('checkout-dismissed-box').style.display = 'none';
 
+      const formEl = document.getElementById('skillansh-reg-form');
+      const barEl = document.getElementById('step1-collapsed-bar');
+      const sumEl = document.getElementById('step1-summary-text');
+      if (formEl) formEl.style.display = 'none';
+      if (barEl && sumEl) {
+        sumEl.textContent = (isMarathi() ? 'नोंदणी जतन ✓ · ' : 'Registration Saved ✓ · ') + reg.learnerName + ' (' + reg.registrationId + ') · ' + reg.courseTitle;
+        barEl.style.display = 'flex';
+      }
+
       const panel = document.getElementById('payment-activated-box');
       panel.style.display = 'block';
+
+      const step2Card = document.getElementById('step2-payment-card');
+      if (step2Card) {
+        setTimeout(() => step2Card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+      }
 
       const pill = document.getElementById('payment-step-status-pill');
       pill.className = 'status-pill status-active';
