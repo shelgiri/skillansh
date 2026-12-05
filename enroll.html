@@ -24,24 +24,24 @@
     }
     .portal-shell {
       background: #F8FAFC;
-      padding: 1.5rem 0 2.75rem;
+      padding: 1rem 0 2rem;
       min-height: calc(100vh - 140px);
     }
     .portal-tabs {
       display: flex;
       justify-content: center;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
+      gap: 0.65rem;
+      margin-bottom: 0.9rem;
       flex-wrap: wrap;
     }
     .portal-tab-btn {
-      padding: 0.65rem 1.35rem;
+      padding: 0.52rem 1.15rem;
       border-radius: 999px;
       border: 1.5px solid #CBD5E1;
       background: #FFFFFF;
       color: #1E3A5F;
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -54,23 +54,29 @@
     .reg-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1rem;
-      max-width: 880px;
+      gap: 0.95rem;
+      max-width: 900px;
       margin: 0 auto;
       align-items: start;
     }
     .cat-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.65rem;
+      gap: 0.55rem;
+    }
+    .enrol-form-row-3 {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 0.85fr;
+      gap: 0.75rem;
     }
     .consent-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.75rem;
+      gap: 0.65rem;
     }
     @media (max-width: 780px) {
       .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .enrol-form-row-3,
       .consent-row { grid-template-columns: 1fr; }
     }
     @media (max-width: 520px) {
@@ -110,7 +116,7 @@
       background: #FFFFFF;
       border: 1.5px solid #E2E8F0;
       border-radius: 16px;
-      padding: 1.35rem 1.5rem;
+      padding: 1.1rem 1.35rem;
       box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
     }
     .cat-option {
@@ -311,10 +317,10 @@
 
   <main class="portal-shell protected-copy-zone">
     <div class="container">
-      <div style="text-align:center; max-width:800px; margin:0 auto 1.5rem;">
-        <span class="eyebrow" style="color:#0F766E; font-weight:800;" data-en="Skillansh – Learn. Apply. Implement. Grow." data-mr="Skillansh – शिका. वापरा. अंमलात आणा. पुढे जा.">Skillansh – Learn. Apply. Implement. Grow.</span>
-        <h1 style="font-size:clamp(1.75rem, 3vw, 2.3rem); color:#1E3A5F; font-weight:800; margin:0.3rem 0 0.5rem;" data-en="Course-Specific Registration &amp; Conditional Payment Activation" data-mr="कोर्स-निहाय नोंदणी आणि सशर्त पेमेंट सक्रियता">Course-Specific Registration &amp; Conditional Payment Activation</h1>
-        <p style="color:#475569; font-size:0.95rem;" data-en="Complete your course registration first to generate your unique Skillansh Registration ID. Applicable payment options are dynamically retrieved and activated only after valid registration." data-mr="तुमचा युनिक Skillansh नोंदणी क्रमांक (Registration ID) तयार करण्यासाठी आधी कोर्स नोंदणी पूर्ण करा. वैध नोंदणीनंतरच संबंधित पेमेंट पर्याय सक्रिय केले जातात.">Complete your course registration first to generate your unique Skillansh Registration ID. Applicable payment options are dynamically retrieved and activated only after valid registration.</p>
+      <div style="text-align:center; max-width:860px; margin:0 auto 0.85rem;">
+        <span class="eyebrow" style="color:#0F766E; font-weight:800; font-size:0.75rem;" data-en="Skillansh – Learn. Apply. Implement. Grow." data-mr="Skillansh – शिका. वापरा. अंमलात आणा. पुढे जा.">Skillansh – Learn. Apply. Implement. Grow.</span>
+        <h1 style="font-size:clamp(1.45rem, 2.5vw, 1.9rem); color:#1E3A5F; font-weight:800; margin:0.15rem 0 0.25rem;" data-en="Course Registration &amp; Conditional Checkout" data-mr="कोर्स नोंदणी आणि सशर्त पेमेंट सक्रियता">Course Registration &amp; Conditional Checkout</h1>
+        <p style="color:#475569; font-size:0.86rem; margin:0;" data-en="Submit your details to generate your Registration ID and reveal applicable payment options right below." data-mr="तुमचा Registration ID तयार करण्यासाठी व संबंधित पेमेंट पर्याय सक्रिय करण्यासाठी माहिती सबमिट करा.">Submit your details to generate your Registration ID and reveal applicable payment options right below.</p>
       </div>
 
       <!-- Mode Switcher Tabs -->
@@ -328,12 +334,13 @@
 
         <!-- LEFT COLUMN: STEP 1 – COURSE-SPECIFIC REGISTRATION FORM (NO PRICES DISPLAYED BEFORE REGISTRATION) -->
         <div class="reg-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
-            <span style="background:#1E3A5F; color:#FDE68A; font-size:0.72rem; font-weight:800; padding:0.22rem 0.7rem; border-radius:999px; text-transform:uppercase;" data-en="Step 1 of 2 &middot; Mandatory Registration" data-mr="टप्पा १ / २ &middot; अनिवार्य नोंदणी">Step 1 of 2 &middot; Mandatory Registration</span>
-            <span id="preselected-course-badge" style="font-size:0.75rem; font-weight:800; color:#0F766E; background:#ECFDF5; border:1px solid #34D399; padding:0.2rem 0.65rem; border-radius:999px;" data-en="Course Selected" data-mr="कोर्स निवडला आहे">Course Selected</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.65rem; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+              <span style="background:#1E3A5F; color:#FDE68A; font-size:0.7rem; font-weight:800; padding:0.2rem 0.65rem; border-radius:999px; text-transform:uppercase;" data-en="Step 1 of 2" data-mr="टप्पा १ / २">Step 1 of 2</span>
+              <h3 style="color:#1E3A5F; font-size:1.08rem; font-weight:800; margin:0;" data-en="Course Selection &amp; Learner Registration" data-mr="कोर्स निवड आणि विद्यार्थी नोंदणी">Course Selection &amp; Learner Registration</h3>
+            </div>
+            <span id="preselected-course-badge" style="font-size:0.74rem; font-weight:800; color:#0F766E; background:#ECFDF5; border:1px solid #34D399; padding:0.18rem 0.6rem; border-radius:999px;" data-en="Course Selected" data-mr="कोर्स निवडला आहे">Course Selected</span>
           </div>
-          <h3 style="color:#1E3A5F; font-size:1.18rem; font-weight:800; margin-bottom:0.3rem;" data-en="Course Selection &amp; Learner Registration" data-mr="कोर्स निवड आणि विद्यार्थी नोंदणी">Course Selection &amp; Learner Registration</h3>
-          <p style="color:#64748B; font-size:0.83rem; margin-bottom:1rem;" data-en="Select your learning journey or the Complete 5-Journey Programme and submit your details. Your registration is saved securely before payment and generates a unique Registration ID." data-mr="तुमचा लर्निंग टप्पा किंवा संपूर्ण ५-टप्प्यांचा प्रोग्राम निवडा आणि तुमची माहिती सबमिट करा. पेमेंटपूर्वी तुमची नोंदणी सुरक्षितपणे जतन होऊन युनिक Registration ID तयार केला जातो.">Select your learning journey or the Complete 5-Journey Programme and submit your details. Your registration is saved securely before payment and generates a unique Registration ID.</p>
 
           <div id="step1-collapsed-bar" class="step1-collapsed-bar">
             <div id="step1-summary-text" style="font-size:0.84rem; color:#065F46; font-weight:700; line-height:1.45;"></div>
@@ -427,26 +434,25 @@
               </div>
             </div>
 
-            <div class="enrol-form-row">
-              <div class="enrol-form-group">
+            <div class="enrol-form-row-3">
+              <div class="enrol-form-group" style="margin-bottom:0.65rem;">
                 <label for="reg-email" data-en="4. Email Address *" data-mr="४. ईमेल पत्ता *">4. Email Address *</label>
                 <input type="email" id="reg-email" required placeholder="learner@example.com" data-placeholder-en="learner@example.com" data-placeholder-mr="learner@example.com" autocomplete="email">
                 <span class="enrol-field-error" id="reg-err-em" data-en="Please enter a valid Email Address." data-mr="कृपया वैध ईमेल पत्ता प्रविष्ट करा.">Please enter a valid Email Address.</span>
               </div>
-              <div class="enrol-form-group">
-                <label for="reg-whatsapp" data-en="5. WhatsApp Number (10-Digit) *" data-mr="५. WhatsApp क्रमांक (१० अंकी) *">5. WhatsApp Number (10-Digit) *</label>
+              <div class="enrol-form-group" style="margin-bottom:0.65rem;">
+                <label for="reg-whatsapp" data-en="5. WhatsApp (10-Digit) *" data-mr="५. WhatsApp (१० अंकी) *">5. WhatsApp (10-Digit) *</label>
                 <input type="tel" id="reg-whatsapp" required placeholder="9876543210" data-placeholder-en="9876543210" data-placeholder-mr="९८७६५४३२१०" maxlength="14" autocomplete="tel">
                 <span class="enrol-field-error" id="reg-err-ph" data-en="Please enter a valid 10-digit Indian WhatsApp number." data-mr="कृपया वैध १० अंकी भारतीय WhatsApp क्रमांक प्रविष्ट करा.">Please enter a valid 10-digit Indian WhatsApp number.</span>
               </div>
-            </div>
-
-            <div class="enrol-form-group" style="margin-bottom:0.75rem;">
-              <label for="reg-promo" data-en="6. Promo Code (Optional)" data-mr="६. प्रोमो कोड (ऐच्छिक)">6. Promo Code (Optional)</label>
-              <input type="text" id="reg-promo" placeholder="Optional promo code" data-placeholder-en="Optional promo code" data-placeholder-mr="ऐच्छिक प्रोमो कोड" autocomplete="off">
+              <div class="enrol-form-group" style="margin-bottom:0.65rem;">
+                <label for="reg-promo" data-en="6. Promo Code" data-mr="६. प्रोमो कोड">6. Promo Code</label>
+                <input type="text" id="reg-promo" placeholder="Optional" data-placeholder-en="Optional" data-placeholder-mr="ऐच्छिक" autocomplete="off">
+              </div>
             </div>
 
             <!-- Compact Separate Email & WhatsApp Communication Consent -->
-            <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:0.7rem 0.9rem; margin-bottom:0.95rem; font-size:0.77rem; color:#334155;">
+            <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:0.55rem 0.85rem; margin-bottom:0.75rem; font-size:0.75rem; color:#334155;">
               <div class="consent-row">
                 <label style="display:flex; align-items:flex-start; gap:0.45rem; cursor:pointer;">
                   <input type="checkbox" id="reg-consent-email" checked style="margin-top:0.18rem; accent-color:#0F766E;">
