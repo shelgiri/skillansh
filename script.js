@@ -1371,23 +1371,240 @@ function initContentCopyProtection() {
    ========================================================================== */
 
 function initPanchsutraExplorer() {
-  const tabs = document.querySelectorAll('.sk-stage-tab');
-  const panels = document.querySelectorAll('.sk-stage-panel');
-  if (!tabs.length || !panels.length) return;
+  const cards = document.querySelectorAll('.sk-panch-card');
+  const detailEl = document.getElementById('panch-stage-detail');
+  const delivPanels = document.querySelectorAll('[data-deliv-panel]');
+  const btnAll = document.getElementById('panch-show-all');
+  const btnSkipKriya = document.getElementById('panch-skip-kriya');
+  if (!cards.length || !detailEl) return;
 
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      const targetId = tab.getAttribute('data-stage');
-      tabs.forEach(t => {
-        const active = t.getAttribute('data-stage') === targetId;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', active ? 'true' : 'false');
-      });
-      panels.forEach(panel => {
-        panel.classList.toggle('is-active', panel.getAttribute('data-stage-panel') === targetId);
+  const MODULES = {
+    adhaar: {
+      code: '01',
+      sanskrit: 'आधार',
+      gloss: 'नींव',
+      titleEn: 'ADHAAR – Foundation (Excel Foundation)',
+      titleMr: 'आधार (ADHAAR) – Excel फाउंडेशन',
+      subtitleEn: 'The Foundation of Digital Skills',
+      subtitleMr: 'डिजिटल कौशल्यांचा भक्कम पाया',
+      philHi: 'एक्सेल कौशल सीखकर आत्मविश्वास के साथ तकनीकी दुनिया में पहला कदम बढ़ाना।',
+      philEn: 'Build practical Excel skills and take a confident first step into the digital world.',
+      learning: [
+        'Excel interface and ribbon', 'Workbooks and worksheets', 'Rows, columns and cells',
+        'Data entry and navigation', 'Data formatting and data types', 'Sorting, filtering and validation',
+        'Basic and advanced formulas', 'Logical, text, date & XLOOKUP functions',
+        'Pivot Tables, charts & summaries', 'Practical Excel assignments'
+      ],
+      sutras: [
+        { name: 'Beginning', hi: 'प्रारंभ', trans: 'Begin Your Excel Learning Journey', topics: 'Excel interface and ribbon · Workbooks and worksheets · Rows, columns and cells', practice: 'Open a workbook, navigate sheets confidently, and identify everyday commands.' },
+        { name: 'Structure', hi: 'संरचना', trans: 'Organise and Structure Your Data', topics: 'Data entry and navigation · Formatting & data types · Sorting, filtering & validation', practice: 'Prepare a clean, structured table that filters and sorts without errors.' },
+        { name: 'Calculation', hi: 'गणना', trans: 'Perform Calculations with Excel', topics: 'Basic and advanced formulas · Logical, text, date & lookup functions (XLOOKUP, SUMIFS)', practice: 'Write formulas that answer business questions cleanly and verify results.' },
+        { name: 'Analysis', hi: 'विश्लेषण', trans: 'Convert Information into Insights', topics: 'Pivot Tables · Charts · Summary tables', practice: 'Summarise raw registers in seconds and pair them with clear charts.' },
+        { name: 'Practice', hi: 'प्रयोग', trans: 'Put Your Excel Skills into Practice', topics: 'Practical workplace Excel assignments', practice: 'Combine clean layout, formulas, and Pivot analysis on a real register.' }
+      ],
+      href: 'courses.html#course-adhaar'
+    },
+    drishti: {
+      code: '02',
+      sanskrit: 'दृष्टि',
+      gloss: 'नज़रिया',
+      titleEn: 'DRISHTI – Analysis (MIS & Dashboards)',
+      titleMr: 'दृष्टि (DRISHTI) – MIS आणि डॅशबोर्ड्स',
+      subtitleEn: 'Vision · From Data to Better Decisions',
+      subtitleMr: 'डेटापासून अचूक व्यावसायिक निर्णयांपर्यंत',
+      philHi: 'डेटा को समझकर, उसका विश्लेषण करके और महत्वपूर्ण जानकारियों के माध्यम से बेहतर निर्णय लेने की क्षमता विकसित करना।',
+      philEn: 'Develop the ability to understand, analyse, and interpret data to make informed management decisions.',
+      learning: [
+        'Introduction to MIS reporting', 'Business reporting requirements', 'Monthly & departmental MIS',
+        'Multi-sheet consolidation', 'KPI identification & calculation', 'Budget vs actual reporting',
+        'Variance & trend analysis', 'Management reporting formats',
+        'Interactive Excel dashboards', 'Business interpretation & presentation'
+      ],
+      sutras: [
+        { name: 'Goal', hi: 'लक्ष्य', trans: 'Define Business Objectives and Reporting Goals', topics: 'Introduction to MIS reporting · Business reporting requirements', practice: 'Clarify what management needs to monitor or decide before designing a sheet.' },
+        { name: 'Collection', hi: 'संकलन', trans: 'Gather and Consolidate Sources', topics: 'Monthly and departmental MIS · Consolidation controls', practice: 'Bring departmental inputs together with clean audit trails.' },
+        { name: 'Measurement', hi: 'मापन', trans: 'Measure Performance through KPIs', topics: 'KPI identification · Budget vs actual reporting', practice: 'Define clear KPI metrics with unit, period, and comparison targets.' },
+        { name: 'Evaluation', hi: 'मूल्यांकन', trans: 'Evaluate Trends and Variances', topics: 'Variance analysis · Trend analysis · Maker-Checker checks', practice: 'Compare books vs actuals and spotlight exceptions automatically.' },
+        { name: 'Presentation', hi: 'प्रस्तुति', trans: 'Present Executive MIS Dashboards', topics: 'Management formats · 1-page interactive Excel KPI dashboards', practice: 'Build a print-ready management view for weekly review meetings.' }
+      ],
+      href: 'courses.html#course-drishti'
+    },
+    kriya: {
+      code: '03',
+      sanskrit: 'क्रिया',
+      gloss: 'कार्य',
+      titleEn: 'KRIYA – VBA & Automation (Separate Course)',
+      titleMr: 'क्रिया (KRIYA) – VBA आणि ऑटोमेशन (स्वतंत्र कोर्स)',
+      subtitleEn: 'Automation in Action',
+      subtitleMr: 'कृतीतून दैनंदिन कामे स्वयंचलित करा',
+      philHi: 'दोहराए जाने वाले कार्यों को पहचानकर, तार्किक सोच से VBA के माध्यम से नियमित लेखांकन और रिपोर्टिंग कार्यों को स्वयंचलित करना।',
+      philEn: 'Identify repetitive work, think logically, and automate routine accounting and reporting tasks with Excel VBA.',
+      learning: [
+        'Introduction to automation', 'Recording macros cleanly', 'VBA Editor walkthrough',
+        'Variables and data types', 'Conditions and loops', 'Procedures and functions',
+        'Worksheets & workbooks objects', 'Debugging & error handling',
+        '1-Click batch PDF exports', 'Practical accounting automation projects'
+      ],
+      sutras: [
+        { name: 'Identification', hi: 'पहचान', trans: 'Identify Repetitive Tasks', topics: 'Introduction to automation · Recording clean macros', practice: 'Spot daily copy-paste tasks that are safe and high-impact to automate.' },
+        { name: 'Logic', hi: 'तर्क', trans: 'Develop Logical Thinking', topics: 'VBA editor · Variables · If/Else conditions & loops', practice: 'Translate manual office steps into clear repeatable macro logic.' },
+        { name: 'Creation', hi: 'निर्माण', trans: 'Build Macros & VBA Solutions', topics: 'Subroutines, functions & multi-sheet workbook automation', practice: 'Build a 1-click button that splits branches or formats reports automatically.' },
+        { name: 'Testing', hi: 'परीक्षण', trans: 'Test and Validate Solutions', topics: 'Step-through debugging · Error handling & UserForms', practice: 'Safeguard macros against blank rows, wrong inputs, and missing sheets.' },
+        { name: 'Simplification', hi: 'सरलीकरण', trans: 'Simplify Work & Save Hours', topics: 'Batch PDF generation · Accounting & MIS automation projects', practice: 'Run a reliable 2-second macro workflow anyone on your team can click.' }
+      ],
+      href: 'courses.html#course-kriya'
+    },
+    pravah: {
+      code: '04',
+      sanskrit: 'प्रवाह',
+      gloss: 'निरंतर बहाव',
+      titleEn: 'PRAVAH – Power Query & Power BI',
+      titleMr: 'प्रवाह (PRAVAH) – Power Query आणि Power BI',
+      subtitleEn: 'The Flow of Data',
+      subtitleMr: 'डेटाचा अखंड आणि स्वयंचलित प्रवाह',
+      philHi: 'विभिन्न स्रोतों के डेटा को साफ़, रूपांतरित और जोड़कर विश्लेषण के लिए तैयार करना।',
+      philEn: 'Clean, transform, and combine multi-source data automatically so live dashboards refresh in one click.',
+      learning: [
+        'Connect Excel, CSV & folders', 'Clean and validate raw data', 'Power Query ETL transformations',
+        'Append & merge multiple datasets', 'Structured data models & joins', 'DAX measures & KPIs',
+        'Interactive Power BI visuals', '1-Click data refresh workflows'
+      ],
+      sutras: [
+        { name: 'Source', hi: 'स्रोत', trans: 'Connect to Data Sources', topics: 'Connect to Excel, CSV, entire monthly folders & exports', practice: 'Ingest multiple monthly files without opening each workbook.' },
+        { name: 'Purification', hi: 'शुद्धि', trans: 'Clean Raw Data Automatically', topics: 'Power Query data cleaning, trimming & quality checks', practice: 'Fix broken dates, blank rows, and text numbers once cleanly.' },
+        { name: 'Transformation', hi: 'रूपांतरण', trans: 'Reshape & Prepare Data', topics: 'Unpivot cross-tabs, split columns & ETL steps', practice: 'Convert messy human reports into clean tabular analysis tables.' },
+        { name: 'Integration', hi: 'एकीकरण', trans: 'Append, Merge & Model Data', topics: 'Folder Combine, Merge lookups & star relationships', practice: 'Link Sales, Customer Master, and Targets in one clean model.' },
+        { name: 'Continuity', hi: 'निरंतरता', trans: 'Automate, Refresh & Visualise', topics: 'Power BI DAX measures, slicers & 1-click Refresh', practice: 'Build the live Q1 Sales Power BI dashboard shown right below.' }
+      ],
+      href: 'courses.html#course-pravah',
+      showLiveDashboardBtn: true
+    },
+    bodh: {
+      code: '05',
+      sanskrit: 'बोध',
+      gloss: 'ज्ञान एवं समझ',
+      titleEn: 'BODH – AI Smart Automation & Capstone',
+      titleMr: 'बोध (BODH) – AI स्मार्ट ऑटोमेशन आणि कॅपस्टोन',
+      subtitleEn: 'The Power of Intelligent Thinking',
+      subtitleMr: 'बुद्धिमान कामाची आणि निर्णयांची ताकद',
+      philHi: 'कृत्रिम बुद्धिमत्ता और स्मार्ट ऑटोमेशन के माध्यम से ज्ञान को बुद्धिमत्ता, नवाचार और व्यावहारिक समाधानों में बदलना।',
+      philEn: 'Transform knowledge into intelligent, responsible workplace automation and a complete end-to-end capstone.',
+      learning: [
+        'Artificial Intelligence fundamentals', 'AI productivity workflows', 'Effective prompt engineering',
+        'Zero-leakage data masking', 'AI output validation checks', 'AI-assisted Excel & DAX drafting',
+        'Document & summary generation', 'Integrated End-to-End Capstone Project'
+      ],
+      sutras: [
+        { name: 'Curiosity', hi: 'जिज्ञासा', trans: 'Spot Real AI Opportunities', topics: 'AI fundamentals · Identifying high-leverage office bottlenecks', practice: 'Map slow reporting or formula debugging tasks where AI saves hours.' },
+        { name: 'Knowledge', hi: 'ज्ञान', trans: 'Frame Effective Prompts', topics: 'Structured prompt engineering with masked table schemas', practice: 'Request clean XLOOKUP, M, VBA, or DAX without exposing client figures.' },
+        { name: 'Wisdom', hi: 'विवेक', trans: 'Validate Every AI Output', topics: 'Cross-checking AI formulas & macros against control totals', practice: 'Audit generated outputs before relying on them in management reports.' },
+        { name: 'Insight', hi: 'प्रज्ञा', trans: 'Build Integrated Smart Workflows', topics: 'Combining Excel, Power Query, Power BI & AI reporting briefs', practice: 'Automate clean executive summaries alongside live BI numbers.' },
+        { name: 'Achievement', hi: 'उपलब्धि', trans: 'Complete Your Final Capstone', topics: 'End-to-End Multi-Stage Capstone Project', practice: 'Deliver a portfolio-ready automated reporting system from raw CSV to BI.' }
+      ],
+      href: 'courses.html#course-bodh'
+    }
+  };
+
+  let activeStage = 'adhaar';
+  let activeSutraIdx = 0;
+  let kriyaSkipped = false;
+
+  function renderDetail() {
+    const m = MODULES[activeStage];
+    const isMr = (typeof currentLang !== 'undefined' && currentLang === 'mr') || document.documentElement.lang === 'mr';
+    const s = m.sutras[activeSutraIdx] || m.sutras[0];
+
+    const sutraButtons = m.sutras.map((su, idx) => `
+      <button type="button" class="sk-sutra-pill ${idx === activeSutraIdx ? 'is-active' : ''}" data-sutra-idx="${idx}">
+        <small>0${idx + 1} · ${su.hi}</small>
+        <strong>${su.name}</strong>
+      </button>`).join('');
+
+    const learnItems = m.learning.map(item => `<li>${item}</li>`).join('');
+
+    const secondaryCta = m.showLiveDashboardBtn
+      ? `<a href="#powerbi-showcase" class="sk-btn-gold">${isMr ? 'खालील लाईव्ह डॅशबोर्ड पहा ↓' : 'Try Live Dashboard Below ↓'}</a>`
+      : `<button type="button" class="sk-btn-gold" data-open-free-session="true">${isMr ? 'मोफत सत्रात पहा' : 'Preview in Free Session'}</button>`;
+
+    detailEl.innerHTML = `
+      <div class="sk-stage-info">
+        <span class="sk-stage-kicker">${isMr ? 'टप्पा ' + m.code : 'Module ' + m.code + ' of 05'} · ${m.sanskrit} (${m.gloss})</span>
+        <h3>${isMr ? m.titleMr : m.titleEn}</h3>
+        <div class="sk-stage-meaning">${isMr ? m.subtitleMr : m.subtitleEn}</div>
+        <div class="sk-panch-philosophy">
+          <p>${m.philHi}</p>
+          <span>${m.philEn}</span>
+        </div>
+        <div style="font-size:0.74rem; font-weight:800; color:#409CC6; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:0.4rem;">
+          ${isMr ? 'पंचसूत्र (५ टप्पे क्लिक करून पहा):' : 'Interactive Five Sutras (Click Any Principle):'}
+        </div>
+        <div class="sk-sutras-bar">${sutraButtons}</div>
+        <div class="sk-sutra-detail-box">
+          <h4>0${activeSutraIdx + 1}. ${s.hi} (${s.name}) — ${s.trans}</h4>
+          <p><strong>${isMr ? 'विषय:' : 'Topics:'}</strong> ${s.topics}</p>
+          <div class="sk-sutra-practice"><strong>${isMr ? 'प्रत्यक्ष उपयोग:' : 'Practical Application:'}</strong> ${s.practice}</div>
+        </div>
+        <div style="font-size:0.76rem; font-weight:800; color:#0B1730; text-transform:uppercase; letter-spacing:0.04em;">
+          ${isMr ? 'या टप्प्यात तुम्ही काय शिकाल:' : 'What You Will Learn:'}
+        </div>
+        <ul class="sk-panch-learn-grid">${learnItems}</ul>
+        <div class="sk-stage-actions">
+          <a href="${m.href}" class="sk-btn-navy">${isMr ? 'सविस्तर अभ्यासक्रम पहा →' : 'View Detailed Syllabus →'}</a>
+          ${secondaryCta}
+        </div>
+      </div>`;
+
+    detailEl.querySelectorAll('[data-sutra-idx]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeSutraIdx = Number(btn.getAttribute('data-sutra-idx')) || 0;
+        renderDetail();
       });
     });
+
+    cards.forEach(card => {
+      const id = card.getAttribute('data-stage');
+      const isAct = id === activeStage;
+      card.classList.toggle('is-active', isAct);
+      card.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      if (id === 'kriya') {
+        card.classList.toggle('is-hidden-kriya', kriyaSkipped);
+      }
+    });
+
+    delivPanels.forEach(panel => {
+      panel.style.display = panel.getAttribute('data-deliv-panel') === activeStage ? 'block' : 'none';
+    });
+  }
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      activeStage = card.getAttribute('data-stage');
+      activeSutraIdx = 0;
+      renderDetail();
+    });
   });
+
+  if (btnAll && btnSkipKriya) {
+    btnAll.addEventListener('click', () => {
+      kriyaSkipped = false;
+      btnAll.classList.add('is-active');
+      btnSkipKriya.classList.remove('is-active');
+      renderDetail();
+    });
+    btnSkipKriya.addEventListener('click', () => {
+      kriyaSkipped = true;
+      btnSkipKriya.classList.add('is-active');
+      btnAll.classList.remove('is-active');
+      if (activeStage === 'kriya') {
+        activeStage = 'pravah';
+        activeSutraIdx = 0;
+      }
+      renderDetail();
+    });
+  }
+
+  document.addEventListener('skillansh:langchange', renderDetail);
+  renderDetail();
 }
 
 function initPowerBiLiveWidget() {
@@ -1920,11 +2137,12 @@ function initFreeSessionModal() {
     document.body.style.overflow = '';
   }
 
-  document.querySelectorAll('[data-open-free-session="true"]').forEach(trigger => {
-    trigger.addEventListener('click', (e) => {
+  document.addEventListener('click', (e) => {
+    const trigger = e.target && e.target.closest ? e.target.closest('[data-open-free-session="true"]') : null;
+    if (trigger) {
       e.preventDefault();
       openModal();
-    });
+    }
   });
 
   if (closeBtn) closeBtn.addEventListener('click', closeModal);

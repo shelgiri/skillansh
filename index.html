@@ -24,7 +24,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/skillansh-favicon-v4.png">
   <link rel="icon" type="image/x-icon" href="/skillansh-favicon-v4.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/skillansh-apple-icon-v4.png">
-  <link rel="stylesheet" href="style.css?v=20261205c">
+  <link rel="stylesheet" href="style.css?v=20261205d">
   <link rel="stylesheet" href="chatbot.css?v=20261205a">
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <meta name="copyright" content="© 2026 Skillansh (Girish Shelar). All Rights Reserved.">
@@ -366,85 +366,75 @@
     <section class="sk-sec-white" id="programmes">
       <div id="learning-journey" style="position:relative; top:-80px;"></div>
       <div class="container">
-        <div class="section-head" style="text-align:center; max-width:860px; margin:0 auto 2.25rem;">
+        <div class="section-head" style="text-align:center; max-width:860px; margin:0 auto 1.5rem;">
           <span class="eyebrow" style="color:#0F766E; font-weight:800;"
-            data-en="5-Stage Connected Pathway" data-mr="५-टप्प्यांचा जोडलेला अभ्यासक्रम">5-Stage Connected Pathway</span>
-          <h2 style="font-size:clamp(1.75rem, 3.2vw, 2.3rem); font-weight:800; color:#142B4A; margin:0.35rem 0 0.5rem;"
-            data-en="One Structured Journey. Five Practical Stages."
-            data-mr="एक रचनाबद्ध प्रवास. पाच प्रॅक्टिकल टप्पे.">One Structured Journey. Five Practical Stages.</h2>
-          <p style="color:#475569; font-size:0.98rem; line-height:1.6;"
-            data-en="Select any stage below to inspect exact workplace outcomes and the live file you build inside that programme. Enrol stage-wise or in the full pathway."
-            data-mr="प्रत्येक टप्प्यावर काय शिकता येईल आणि कोणती प्रत्यक्ष फाईल तयार होईल हे पाहण्यासाठी खालील टप्पे निवडा.">
-            Select any stage below to inspect exact workplace outcomes and the live file you build inside that programme. Enrol stage-wise or in the full pathway.</p>
+            data-en="FIVE MODULES &middot; ONE JOURNEY" data-mr="पाच टप्पे &middot; एक रचनाबद्ध प्रवास">FIVE MODULES &middot; ONE JOURNEY</span>
+          <h2 style="font-size:clamp(1.75rem, 3.2vw, 2.3rem); font-weight:800; color:#0B1730; margin:0.35rem 0 0.5rem;"
+            data-en="Your 30-Day Digital Skills Panchsutra Journey"
+            data-mr="तुमचा ३०-दिवसांचा डिजिटल कौशल्य पंचसूत्र प्रवास">Your 30-Day Digital Skills Panchsutra Journey</h2>
+          <p style="color:#475569; font-size:0.98rem; line-height:1.6; margin-bottom:1rem;"
+            data-en="Build practical workplace skills across five connected pathways. Select any module below to explore its Core Philosophy, Five Sutras, syllabus topics, and live lab file."
+            data-mr="पाच जोडलेल्या टप्प्यांतून प्रत्यक्ष कामाची कौशल्ये आत्मसात करा. खालील कोणत्याही टप्प्यावर क्लिक करून त्याचे मूळ तत्त्व, पंचसूत्रे आणि अभ्यासक्रम पहा.">
+            Build practical workplace skills across five connected pathways. Select any module below to explore its Core Philosophy, Five Sutras, syllabus topics, and live lab file.</p>
+          <div class="sk-panch-track-switch">
+            <button type="button" class="sk-panch-track-btn is-active" id="panch-show-all" data-en="All 5 Modules (Full Pathway)" data-mr="सर्व ५ टप्पे (संपूर्ण प्रवास)">All 5 Modules (Full Pathway)</button>
+            <button type="button" class="sk-panch-track-btn" id="panch-skip-kriya" data-en="Core 4-Course Track (Skip KRIYA)" data-mr="मुख्य ४-कोर्स मार्ग (क्रिया वगळा)">Core 4-Course Track (Skip KRIYA)</button>
+          </div>
         </div>
 
-        <div class="sk-stage-tabs" role="tablist" aria-label="Skillansh 5-Stage Curriculum">
-          <button type="button" class="sk-stage-tab is-active" role="tab" data-stage="adhaar" aria-selected="true">
-            <span class="sk-stage-code" data-en="Stage 01" data-mr="टप्पा ०१">Stage 01</span>
-            <span class="sk-stage-name" data-en="ADHAAR" data-mr="आधार">ADHAAR</span>
-            <span class="sk-stage-sub" data-en="Excel Foundation" data-mr="Excel फाउंडेशन">Excel Foundation</span>
-          </button>
+        <!-- Connected 5-Pathway Map (Inspired by Panchsutra Journey Deck) -->
+        <div class="sk-panch-map-shell">
+          <div class="sk-panch-map" role="tablist" aria-label="Skillansh Five Module Panchsutra Journey">
+            <button type="button" class="sk-panch-card is-active" role="tab" data-stage="adhaar" aria-selected="true">
+              <span class="sk-panch-dot">01</span>
+              <span class="sk-panch-dev">आधार <small>(नींव)</small></span>
+              <strong data-en="Excel Foundation" data-mr="Excel फाउंडेशन">Excel Foundation</strong>
+              <span class="sk-panch-sub" data-en="The Foundation of Digital Skills" data-mr="डिजिटल कौशल्यांचा पाया">The Foundation of Digital Skills</span>
+            </button>
 
-          <button type="button" class="sk-stage-tab" role="tab" data-stage="drishti" aria-selected="false">
-            <span class="sk-stage-code" data-en="Stage 02" data-mr="टप्पा ०२">Stage 02</span>
-            <span class="sk-stage-name" data-en="DRISHTI" data-mr="दृष्टी">DRISHTI</span>
-            <span class="sk-stage-sub" data-en="MIS &amp; Dashboards" data-mr="MIS व डॅशबोर्ड्स">MIS &amp; Dashboards</span>
-          </button>
+            <button type="button" class="sk-panch-card" role="tab" data-stage="drishti" aria-selected="false">
+              <span class="sk-panch-dot">02</span>
+              <span class="sk-panch-dev">दृष्टि <small>(नज़रिया)</small></span>
+              <strong data-en="MIS &amp; Dashboards" data-mr="MIS व डॅशबोर्ड्स">MIS &amp; Dashboards</strong>
+              <span class="sk-panch-sub" data-en="Vision · From Data to Better Decisions" data-mr="डेटापासून अचूक निर्णयांपर्यंत">Vision · From Data to Better Decisions</span>
+            </button>
 
-          <button type="button" class="sk-stage-tab" role="tab" data-stage="kriya" aria-selected="false">
-            <span class="sk-stage-code" data-en="Stage 03" data-mr="टप्पा ०३">Stage 03</span>
-            <span class="sk-stage-name" data-en="KRIYA" data-mr="क्रिया">KRIYA</span>
-            <span class="sk-stage-sub" data-en="VBA Automation" data-mr="VBA ऑटोमेशन">VBA Automation</span>
-          </button>
+            <button type="button" class="sk-panch-card sk-panch-kriya" role="tab" data-stage="kriya" aria-selected="false">
+              <span class="sk-panch-dot">03</span>
+              <span class="sk-panch-dev">क्रिया <small>(कार्य)</small></span>
+              <strong data-en="KRIYA · VBA &amp; Automation" data-mr="क्रिया · VBA आणि ऑटोमेशन">KRIYA · VBA &amp; Automation</strong>
+              <span class="sk-panch-sub" data-en="Automation in Action" data-mr="कृतीतून स्वयंचलित कामे">Automation in Action</span>
+              <em class="sk-panch-separate" data-en="SEPARATE COURSE" data-mr="स्वतंत्र कोर्स">SEPARATE COURSE</em>
+            </button>
 
-          <button type="button" class="sk-stage-tab" role="tab" data-stage="pravah" aria-selected="false">
-            <span class="sk-stage-code" data-en="Stage 04" data-mr="टप्पा ०४">Stage 04</span>
-            <span class="sk-stage-name" data-en="PRAVAH" data-mr="प्रवाह">PRAVAH</span>
-            <span class="sk-stage-sub" data-en="Power Query &amp; BI" data-mr="Power Query व BI">Power Query &amp; BI</span>
-          </button>
+            <button type="button" class="sk-panch-card" role="tab" data-stage="pravah" aria-selected="false">
+              <span class="sk-panch-dot">04</span>
+              <span class="sk-panch-dev">प्रवाह <small>(निरंतर बहाव)</small></span>
+              <strong data-en="Power Query &amp; Power BI" data-mr="Power Query व Power BI">Power Query &amp; Power BI</strong>
+              <span class="sk-panch-sub" data-en="The Flow of Data" data-mr="डेटाचा अखंड प्रवाह">The Flow of Data</span>
+            </button>
 
-          <button type="button" class="sk-stage-tab" role="tab" data-stage="bodh" aria-selected="false">
-            <span class="sk-stage-code" data-en="Stage 05" data-mr="टप्पा ०५">Stage 05</span>
-            <span class="sk-stage-name" data-en="BODH" data-mr="बोध">BODH</span>
-            <span class="sk-stage-sub" data-en="AI &amp; Capstone" data-mr="AI व कॅपस्टोन">AI &amp; Capstone</span>
-          </button>
+            <button type="button" class="sk-panch-card" role="tab" data-stage="bodh" aria-selected="false">
+              <span class="sk-panch-dot">05</span>
+              <span class="sk-panch-dev">बोध <small>(ज्ञान एवं समझ)</small></span>
+              <strong data-en="AI Smart Automation &amp; Capstone" data-mr="AI स्मार्ट ऑटोमेशन व कॅपस्टोन">AI Smart Automation &amp; Capstone</strong>
+              <span class="sk-panch-sub" data-en="The Power of Intelligent Thinking" data-mr="बुद्धिमान कामाची ताकद">The Power of Intelligent Thinking</span>
+            </button>
+          </div>
+          <p class="sk-panch-motto">
+            <span data-en="Learn" data-mr="शिका">Learn</span> <i>&middot;</i>
+            <span data-en="Apply" data-mr="वापरा">Apply</span> <i>&middot;</i>
+            <span data-en="Automate" data-mr="स्वयंचलित करा">Automate</span> <i>&middot;</i>
+            <span data-en="Grow" data-mr="प्रगती करा">Grow</span>
+          </p>
         </div>
 
-        <div class="sk-stage-inspector protected-copy-zone">
+        <div class="sk-panch-inspector protected-copy-zone" id="panch-inspector">
+          <div id="panch-stage-detail" class="sk-panch-detail-col"></div>
 
-          <!-- STAGE 01: ADHAAR -->
-          <div class="sk-stage-panel is-active" data-stage-panel="adhaar">
-            <div class="sk-stage-info">
-              <span class="sk-stage-kicker" data-en="Stage 01 · Excel Foundation" data-mr="टप्पा ०१ · Excel फाउंडेशन">Stage 01 · Excel Foundation</span>
-              <h3 data-en="ADHAAR – Foundation" data-mr="आधार (ADHAAR) – फाउंडेशन">ADHAAR – Foundation</h3>
-              <div class="sk-stage-meaning" data-en="The Foundation of Digital Skills — Speed, Structure &amp; Formula Logic" data-mr="डिजिटल कौशल्यांचा भक्कम पाया — अचूक डेटा आणि आधुनिक सूत्रे">The Foundation of Digital Skills — Speed, Structure &amp; Formula Logic</div>
-              <p class="sk-stage-desc" data-en="Start cleanly without fear of formulas. Learn clean data structure, essential office shortcuts, modern lookups, and interactive Pivot summaries for everyday reporting."
-                data-mr="कुठल्याही भीतीशिवाय Excel चा भक्कम पाया तयार करा. स्वच्छ डेटा मांडणी, अत्यावश्यक शॉर्टकट्स, आधुनिक लूकअप सूत्रे आणि पिव्हॉट टेबल्स शिका.">
-                Start cleanly without fear of formulas. Learn clean data structure, essential office shortcuts, modern lookups, and interactive Pivot summaries for everyday reporting.</p>
-              <div class="sk-stage-outcomes">
-                <strong data-en="Key Workplace Outcomes:" data-mr="कामावर मिळणारे फायदे:">Key Workplace Outcomes:</strong>
-                <ul>
-                  <li>
-                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span data-en="Clean spreadsheet structure &amp; error-proof Data Validation rules" data-mr="अचूक स्प्रेडशीट मांडणी आणि डेटा व्हॅलिडेशन नियम">Clean spreadsheet structure &amp; error-proof Data Validation rules</span>
-                  </li>
-                  <li>
-                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span data-en="Essential functions: XLOOKUP, INDEX/MATCH, SUMIFS &amp; Dynamic Arrays" data-mr="प्रमुख सूत्रे: XLOOKUP, INDEX/MATCH, SUMIFS आणि डायनॅमिक ॲरेज">Essential functions: XLOOKUP, INDEX/MATCH, SUMIFS &amp; Dynamic Arrays</span>
-                  </li>
-                  <li>
-                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span data-en="Interactive Pivot Tables, grouping &amp; instant slicer summaries" data-mr="संवादात्मक Pivot Tables, ग्रुपिंग आणि स्लाइसर रिपोर्ट्स">Interactive Pivot Tables, grouping &amp; instant slicer summaries</span>
-                  </li>
-                </ul>
-              </div>
-              <div class="sk-stage-actions">
-                <a href="courses.html#course-adhaar" class="sk-btn-navy" data-en="View Detailed Syllabus &rarr;" data-mr="सविस्तर अभ्यासक्रम पहा &rarr;">View Detailed Syllabus &rarr;</a>
-                <button type="button" class="sk-btn-gold" data-open-free-session="true" data-en="Preview in Free Session" data-mr="मोफत सत्रात पहा">Preview in Free Session</button>
-              </div>
-            </div>
-
-            <div class="sk-deliverable-card">
+          <div class="sk-panch-lab-col">
+            <!-- LAB 01: ADHAAR -->
+            <div class="sk-deliverable-card is-active" data-deliv-panel="adhaar">
               <div class="sk-deliv-bar">
                 <span data-en="Stage 01 Lab File · Dynamic Sales Lookup" data-mr="टप्पा ०१ लॅब फाईल · डायनॅमिक सेल्स लूकअप">Stage 01 Lab File · Dynamic Sales Lookup</span>
                 <span class="sk-deliv-tag" data-en="ADHAAR" data-mr="आधार">ADHAAR</span>
@@ -468,41 +458,9 @@
                 </table>
               </div>
             </div>
-          </div>
 
-          <!-- STAGE 02: DRISHTI -->
-          <div class="sk-stage-panel" data-stage-panel="drishti">
-            <div class="sk-stage-info">
-              <span class="sk-stage-kicker" data-en="Stage 02 · MIS &amp; Dashboards" data-mr="टप्पा ०२ · MIS व डॅशबोर्ड्स">Stage 02 · MIS &amp; Dashboards</span>
-              <h3 data-en="DRISHTI – Analysis" data-mr="दृष्टी (DRISHTI) – ॲनालिसिस">DRISHTI – Analysis</h3>
-              <div class="sk-stage-meaning" data-en="The Power to Understand Data — Executive MIS &amp; Reconciliation Control" data-mr="डेटा समजून घेण्याची दृष्टी — व्यावसायिक MIS आणि रिकन्सिलिएशन">The Power to Understand Data — Executive MIS &amp; Reconciliation Control</div>
-              <p class="sk-stage-desc" data-en="Turn raw transactional dumps into clear management MIS reports, automated Maker-Checker reconciliation alerts, and clean 1-page Excel KPI dashboards."
-                data-mr="कच्च्या डेटाचे रूपांतर व्यवस्थापकीय MIS रिपोर्ट्समध्ये करा. मेकर-चेकर रिकन्सिलिएशन आणि १-पानांचे व्हिज्युअल Excel डॅशबोर्ड्स बनवा.">
-                Turn raw transactional dumps into clear management MIS reports, automated Maker-Checker reconciliation alerts, and clean 1-page Excel KPI dashboards.</p>
-              <div class="sk-stage-outcomes">
-                <strong data-en="Key Workplace Outcomes:" data-mr="कामावर मिळणारे फायदे:">Key Workplace Outcomes:</strong>
-                <ul>
-                  <li>
-                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span data-en="Monthly MIS variance tracking (Actual vs Target across branches)" data-mr="शाखांनुसार मासिक MIS व्हेरियन्स विश्लेषण (प्रत्यक्ष वि. उद्दिष्ट)">Monthly MIS variance tracking (Actual vs Target across branches)</span>
-                  </li>
-                  <li>
-                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span data-en="Maker-Checker GST / ledger mismatch detection with zero manual checking" data-mr="मॅन्युअल तपासणीशिवाय GST व लेजरमधील तफावत त्वरित पकडणे">Maker-Checker GST / ledger mismatch detection with zero manual checking</span>
-                  </li>
-                  <li>
-                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span data-en="Print-ready management KPI sheets for weekly review meetings" data-mr="साप्ताहिक मीटिंगसाठी प्रिंट-रेडी मॅनेजमेंट KPI डॅशबोर्ड">Print-ready management KPI sheets for weekly review meetings</span>
-                  </li>
-                </ul>
-              </div>
-              <div class="sk-stage-actions">
-                <a href="courses.html#course-drishti" class="sk-btn-navy" data-en="View Detailed Syllabus &rarr;" data-mr="सविस्तर अभ्यासक्रम पहा &rarr;">View Detailed Syllabus &rarr;</a>
-                <button type="button" class="sk-btn-gold" data-open-free-session="true" data-en="Preview in Free Session" data-mr="मोफत सत्रात पहा">Preview in Free Session</button>
-              </div>
-            </div>
-
-            <div class="sk-deliverable-card">
+            <!-- LAB 02: DRISHTI -->
+            <div class="sk-deliverable-card" data-deliv-panel="drishti" style="display:none;">
               <div class="sk-deliv-bar">
                 <span data-en="Stage 02 Lab File · Maker-Checker MIS Control" data-mr="टप्पा ०२ लॅब फाईल · मेकर-चेकर MIS कंट्रोल">Stage 02 Lab File · Maker-Checker MIS Control</span>
                 <span class="sk-deliv-tag" data-en="DRISHTI" data-mr="दृष्टी">DRISHTI</span>
@@ -526,41 +484,9 @@
                 </table>
               </div>
             </div>
-          </div>
 
-          <!-- STAGE 03: KRIYA -->
-          <div class="sk-stage-panel" data-stage-panel="kriya">
-            <div class="sk-stage-info">
-              <span class="sk-stage-kicker" data-en="Stage 03 · VBA &amp; Automation" data-mr="टप्पा ०३ · VBA व ऑटोमेशन">Stage 03 · VBA &amp; Automation</span>
-              <h3 data-en="KRIYA – Automation" data-mr="क्रिया (KRIYA) – ऑटोमेशन">KRIYA – Automation</h3>
-              <div class="sk-stage-meaning" data-en="The Power to Take Action — 1-Click VBA Macros &amp; Batch Exports" data-mr="कृतीची ताकद — १-क्लिक VBA मॅक्रो आणि स्वयंचलित रिपोर्ट्स">The Power to Take Action — 1-Click VBA Macros &amp; Batch Exports</div>
-              <p class="sk-stage-desc" data-en="Eliminate repetitive formatting, manual sheet splitting, and Friday evening PDF exporting. Build clean reusable Excel VBA buttons anyone in your office can click."
-                data-mr="रोजचे कंटाळवाणे फॉरमॅटिंग, शीट्स वेगळ्या करणे आणि PDF तयार करण्याचे काम १-क्लिक VBA मॅक्रो बटणाद्वारे स्वयंचलित करा.">
-                Eliminate repetitive formatting, manual sheet splitting, and Friday evening PDF exporting. Build clean reusable Excel VBA buttons anyone in your office can click.</p>
-              <div class="sk-stage-outcomes">
-                <strong data-en="Key Workplace Outcomes:" data-mr="कामावर मिळणारे फायदे:">Key Workplace Outcomes:</strong>
-                <ul>
-                  <li>
-                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span data-en="Write &amp; debug clean VBA loops without IT background" data-mr="कोणत्याही कोडिंग अनुभवाशिवाय VBA लूप्स लिहिणे व तपासणे">Write &amp; debug clean VBA loops without IT background</span>
-                  </li>
-                  <li>
-                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span data-en="1-Click button to split a master ledger into branch tabs &amp; PDFs" data-mr="एका क्लिकवर मास्टर लेजरमधून शाखावार शीट्स व PDF फायली तयार करणे">1-Click button to split a master ledger into branch tabs &amp; PDFs</span>
-                  </li>
-                  <li>
-                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span data-en="Guided Excel UserForms to block dirty staff data entry" data-mr="चुकीच्या डेटा एन्ट्रीला आळा घालणारे Excel UserForms">Guided Excel UserForms to block dirty staff data entry</span>
-                  </li>
-                </ul>
-              </div>
-              <div class="sk-stage-actions">
-                <a href="courses.html#course-kriya" class="sk-btn-navy" data-en="View Detailed Syllabus &rarr;" data-mr="सविस्तर अभ्यासक्रम पहा &rarr;">View Detailed Syllabus &rarr;</a>
-                <button type="button" class="sk-btn-gold" data-open-free-session="true" data-en="Preview in Free Session" data-mr="मोफत सत्रात पहा">Preview in Free Session</button>
-              </div>
-            </div>
-
-            <div class="sk-deliverable-card">
+            <!-- LAB 03: KRIYA -->
+            <div class="sk-deliverable-card" data-deliv-panel="kriya" style="display:none;">
               <div class="sk-deliv-bar">
                 <span data-en="Stage 03 Lab File · Batch Branch PDF Exporter" data-mr="टप्पा ०३ लॅब फाईल · बॅच ब्रँच PDF एक्सपोर्ट">Stage 03 Lab File · Batch Branch PDF Exporter</span>
                 <span class="sk-deliv-tag" data-en="KRIYA" data-mr="क्रिया">KRIYA</span>
@@ -583,41 +509,9 @@
                 </table>
               </div>
             </div>
-          </div>
 
-          <!-- STAGE 04: PRAVAH -->
-          <div class="sk-stage-panel" data-stage-panel="pravah">
-            <div class="sk-stage-info">
-              <span class="sk-stage-kicker" data-en="Stage 04 · Power Query &amp; Power BI" data-mr="टप्पा ०४ · Power Query व Power BI">Stage 04 · Power Query &amp; Power BI</span>
-              <h3 data-en="PRAVAH – Power Query &amp; Power BI" data-mr="प्रवाह (PRAVAH) – Power Query आणि Power BI">PRAVAH – Power Query &amp; Power BI</h3>
-              <div class="sk-stage-meaning" data-en="The Flow of Data — Clean, Combine &amp; Build Live Power BI Reports" data-mr="डेटाचा प्रगत प्रवाह — फायली एकत्र करणे आणि लाईव्ह Power BI डॅशबोर्ड्स">The Flow of Data — Clean, Combine &amp; Build Live Power BI Reports</div>
-              <p class="sk-stage-desc" data-en="Stop manually combining monthly CSV or Excel files. Record Power Query transformations once, click Refresh All next month, and publish executive Power BI dashboards."
-                data-mr="दर महिन्याच्या Excel/CSV फायली मॅन्युअली जोडणे थांबवा. Power Query एकदा सेट करा आणि Power BI मध्ये थेट रिफ्रेश होणारे बिझनेस डॅशबोर्ड्स तयार करा.">
-                Stop manually combining monthly CSV or Excel files. Record Power Query transformations once, click Refresh All next month, and publish executive Power BI dashboards.</p>
-              <div class="sk-stage-outcomes">
-                <strong data-en="Key Workplace Outcomes:" data-mr="कामावर मिळणारे फायदे:">Key Workplace Outcomes:</strong>
-                <ul>
-                  <li>
-                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span data-en="Combine entire folders (Jan, Feb, Mar...) cleanly in 1 Refresh click" data-mr="संपूर्ण फोल्डरमधील मासिक फायली १ क्लिकमध्ये एकत्र करणे">Combine entire folders (Jan, Feb, Mar...) cleanly in 1 Refresh click</span>
-                  </li>
-                  <li>
-                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span data-en="Fix messy dates, split columns &amp; unpivot cross-tabs automatically" data-mr="अव्यवस्थित तारखा, कॉलम्स आणि रिपोर्ट्स स्वयंचलित स्वच्छ करणे">Fix messy dates, split columns &amp; unpivot cross-tabs automatically</span>
-                  </li>
-                  <li>
-                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span data-en="Build the live Q1 Sales Power BI dashboard demonstrated right below" data-mr="खाली दिलेला लाईव्ह Power BI सेल्स डॅशबोर्ड स्वतः तयार करणे शिका">Build the live Q1 Sales Power BI dashboard demonstrated right below</span>
-                  </li>
-                </ul>
-              </div>
-              <div class="sk-stage-actions">
-                <a href="courses.html#course-pravah" class="sk-btn-navy" data-en="View Detailed Syllabus &rarr;" data-mr="सविस्तर अभ्यासक्रम पहा &rarr;">View Detailed Syllabus &rarr;</a>
-                <a href="#powerbi-showcase" class="sk-btn-gold" data-en="Try Live Dashboard Below &darr;" data-mr="खालील लाईव्ह डॅशबोर्ड पहा &darr;">Try Live Dashboard Below &darr;</a>
-              </div>
-            </div>
-
-            <div class="sk-deliverable-card">
+            <!-- LAB 04: PRAVAH -->
+            <div class="sk-deliverable-card" data-deliv-panel="pravah" style="display:none;">
               <div class="sk-deliv-bar">
                 <span data-en="Stage 04 Pipeline · Folder Combine &rarr; Power BI" data-mr="टप्पा ०४ पाइपलाईन · फोल्डर कम्बाईन &rarr; Power BI">Stage 04 Pipeline · Folder Combine &rarr; Power BI</span>
                 <span class="sk-deliv-tag" data-en="PRAVAH" data-mr="प्रवाह">PRAVAH</span>
@@ -640,41 +534,9 @@
                 </table>
               </div>
             </div>
-          </div>
 
-          <!-- STAGE 05: BODH -->
-          <div class="sk-stage-panel" data-stage-panel="bodh">
-            <div class="sk-stage-info">
-              <span class="sk-stage-kicker" data-en="Stage 05 · AI Smart Automation &amp; Capstone" data-mr="टप्पा ०५ · AI स्मार्ट ऑटोमेशन व कॅपस्टोन">Stage 05 · AI Smart Automation &amp; Capstone</span>
-              <h3 data-en="BODH – AI Smart Automation &amp; Capstone" data-mr="बोध (BODH) – AI स्मार्ट ऑटोमेशन आणि कॅपस्टोन">BODH – AI Smart Automation &amp; Capstone</h3>
-              <div class="sk-stage-meaning" data-en="The Power of Intelligent Thinking — Structured AI Prompts + End-to-End Capstone" data-mr="बुद्धिमान कामाची पद्धत — अचूक AI प्रॉम्प्ट्स आणि अंतिम प्रकल्प">The Power of Intelligent Thinking — Structured AI Prompts + End-to-End Capstone</div>
-              <p class="sk-stage-desc" data-en="Use practical AI safely for formula debugging, DAX measure drafting, VBA documentation, and management summaries — without sharing confidential company client numbers."
-                data-mr="गोपनीय कंपनी डेटा लीक न करता सूत्रे दुरुस्त करणे, DAX मेझर्स आणि मॅनेजमेंट रिपोर्ट समरी तयार करण्यासाठी AI चा प्रभावी वापर शिका.">
-                Use practical AI safely for formula debugging, DAX measure drafting, VBA documentation, and management summaries — without sharing confidential company client numbers.</p>
-              <div class="sk-stage-outcomes">
-                <strong data-en="Key Workplace Outcomes:" data-mr="कामावर मिळणारे फायदे:">Key Workplace Outcomes:</strong>
-                <ul>
-                  <li>
-                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span data-en="Zero-leakage masking method for AI-assisted Excel &amp; DAX prompts" data-mr="कंपनीची गोपनीयता जपून AI कडून अचूक Excel/DAX उत्तर मिळवणे">Zero-leakage masking method for AI-assisted Excel &amp; DAX prompts</span>
-                  </li>
-                  <li>
-                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span data-en="Verify AI-generated formulas &amp; macro scripts before office rollout" data-mr="ऑफिसमध्ये वापरण्यापूर्वी AI ने दिलेल्या सूत्रांची पडताळणी करणे">Verify AI-generated formulas &amp; macro scripts before office rollout</span>
-                  </li>
-                  <li>
-                    <svg class="sk-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span data-en="Complete capstone linking Excel, Power Query, Power BI &amp; AI" data-mr="Excel, Power Query, Power BI आणि AI जोडणारा अंतिम कॅपस्टोन प्रकल्प">Complete capstone linking Excel, Power Query, Power BI &amp; AI</span>
-                  </li>
-                </ul>
-              </div>
-              <div class="sk-stage-actions">
-                <a href="courses.html#course-bodh" class="sk-btn-navy" data-en="View Detailed Syllabus &rarr;" data-mr="सविस्तर अभ्यासक्रम पहा &rarr;">View Detailed Syllabus &rarr;</a>
-                <button type="button" class="sk-btn-gold" data-open-free-session="true" data-en="Preview in Free Session" data-mr="मोफत सत्रात पहा">Preview in Free Session</button>
-              </div>
-            </div>
-
-            <div class="sk-deliverable-card">
+            <!-- LAB 05: BODH -->
+            <div class="sk-deliverable-card" data-deliv-panel="bodh" style="display:none;">
               <div class="sk-deliv-bar">
                 <span data-en="Stage 05 Blueprint · Safe AI Verification Checklist" data-mr="टप्पा ०५ ब्लूप्रिंट · सुरक्षित AI पडताळणी">Stage 05 Blueprint · Safe AI Verification Checklist</span>
                 <span class="sk-deliv-tag" data-en="BODH" data-mr="बोध">BODH</span>
@@ -698,7 +560,6 @@
               </div>
             </div>
           </div>
-
         </div>
 
         <div class="sk-package-banner">
@@ -1635,7 +1496,7 @@
   </div>
 
   <script src="config.js?v=20261205a"></script>
-  <script src="script.js?v=20261205c"></script>
+  <script src="script.js?v=20261205d"></script>
   <script src="chatbot.js?v=20261129a" defer></script>
 
   <script>

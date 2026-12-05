@@ -9121,3 +9121,399 @@ body.sk-home-editorial #faq {
     text-overflow: clip;
   }
 }
+
+
+/* ==========================================================================
+   FIVE MODULE PANCHSUTRA JOURNEY EXPLORER (#programmes)
+   Inspired by Skillansh Panchsutra Deck — #f3f7fb paper, #0b1730 navy, #63add3 sky, #e2b84b gold
+   ========================================================================== */
+.sk-panch-track-switch {
+  display: inline-flex;
+  gap: 0.45rem;
+  background: #F1F5F9;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid #CBD5E1;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.sk-panch-track-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  min-height: 34px;
+  min-width: auto;
+  transition: all 0.18s ease;
+}
+
+.sk-panch-track-btn.is-active {
+  background: #0B1730;
+  color: #FFFFFF;
+}
+
+.sk-panch-map-shell {
+  background: #F3F7FB;
+  border: 1.5px solid #D8E3EC;
+  border-radius: 20px;
+  padding: 1.65rem 1.5rem 1.25rem;
+  max-width: 1180px;
+  margin: 0 auto 1.35rem;
+  position: relative;
+}
+
+.sk-panch-map {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.85rem;
+}
+
+.sk-panch-map::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 17px;
+  height: 2px;
+  background: linear-gradient(90deg, #63ADD3, #E2B84B);
+  opacity: 0.75;
+}
+
+.sk-panch-card {
+  appearance: none;
+  position: relative;
+  z-index: 1;
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-bottom: 3.5px solid #63ADD3;
+  border-radius: 12px;
+  padding: 2rem 0.95rem 0.95rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.25rem;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 8px 22px rgba(11, 23, 48, 0.06);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.sk-panch-card:nth-child(-n+3) {
+  grid-column: span 2;
+}
+
+.sk-panch-card:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.sk-panch-card:nth-child(5) {
+  grid-column: 4 / span 2;
+}
+
+.sk-panch-card.is-hidden-kriya {
+  display: none;
+}
+
+.sk-panch-card:hover {
+  transform: translateY(-2px);
+  border-color: #63ADD3;
+}
+
+.sk-panch-card.is-active {
+  background: #0B1730;
+  border-color: #0B1730;
+  border-bottom-color: #E2B84B;
+  box-shadow: 0 14px 30px rgba(11, 23, 48, 0.22);
+}
+
+.sk-panch-dot {
+  position: absolute;
+  top: 6px;
+  left: 12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #0B1730;
+  color: #FFFFFF;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  border: 2px solid #F3F7FB;
+}
+
+.sk-panch-card.is-active .sk-panch-dot {
+  background: #E2B84B;
+  color: #0B1730;
+  border-color: #0B1730;
+}
+
+.sk-panch-dev {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0B1730;
+  line-height: 1.15;
+}
+
+.sk-panch-dev small {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #409CC6;
+  margin-left: 0.25rem;
+}
+
+.sk-panch-card.is-active .sk-panch-dev {
+  color: #FFFFFF;
+}
+
+.sk-panch-card.is-active .sk-panch-dev small {
+  color: #A9D7F2;
+}
+
+.sk-panch-card strong {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #16253B;
+}
+
+.sk-panch-card.is-active strong {
+  color: #FDE68A;
+}
+
+.sk-panch-sub {
+  font-size: 0.76rem;
+  color: #62748A;
+  line-height: 1.35;
+}
+
+.sk-panch-card.is-active .sk-panch-sub {
+  color: #CBD5E1;
+}
+
+.sk-panch-separate {
+  margin-top: 0.25rem;
+  font-style: normal;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  background: #FEF3C7;
+  color: #92400E;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+}
+
+.sk-panch-motto {
+  margin: 1rem 0 0;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0B1730;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sk-panch-motto i {
+  font-style: normal;
+  color: #D0A32E;
+  margin: 0 0.35rem;
+}
+
+/* Panchsutra Inspector */
+.sk-panch-inspector {
+  max-width: 1180px;
+  margin: 0 auto;
+  background: #FFFFFF;
+  border: 1.5px solid #D8E3EC;
+  border-radius: 20px;
+  padding: 1.75rem;
+  box-shadow: 0 14px 36px rgba(11, 23, 48, 0.08);
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.sk-panch-philosophy {
+  background: #F3F7FB;
+  border-left: 3.5px solid #409CC6;
+  border-radius: 0 10px 10px 0;
+  padding: 0.8rem 1rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.sk-panch-philosophy p {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #0B1730;
+  line-height: 1.45;
+}
+
+.sk-panch-philosophy span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.sk-sutras-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.sk-sutra-pill {
+  appearance: none;
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 0.5rem 0.55rem;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-height: 52px;
+  min-width: auto;
+  transition: all 0.15s ease;
+}
+
+.sk-sutra-pill:hover {
+  border-color: #63ADD3;
+}
+
+.sk-sutra-pill.is-active {
+  background: #0B1730;
+  border-color: #0B1730;
+  color: #FFFFFF;
+}
+
+.sk-sutra-pill small {
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #64748B;
+}
+
+.sk-sutra-pill.is-active small {
+  color: #E2B84B;
+}
+
+.sk-sutra-pill strong {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #0B1730;
+  line-height: 1.2;
+}
+
+.sk-sutra-pill.is-active strong {
+  color: #FFFFFF;
+}
+
+.sk-sutra-detail-box {
+  background: #FAF7F0;
+  border: 1.5px solid #FDE68A;
+  border-radius: 12px;
+  padding: 0.9rem 1.05rem;
+  margin-bottom: 1rem;
+}
+
+.sk-sutra-detail-box h4 {
+  margin: 0 0 0.25rem;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #0B1730;
+}
+
+.sk-sutra-detail-box p {
+  margin: 0 0 0.35rem;
+  font-size: 0.82rem;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.sk-sutra-practice {
+  font-size: 0.79rem;
+  color: #0F766E;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.sk-panch-learn-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 1.15rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.38rem 0.9rem;
+}
+
+.sk-panch-learn-grid li {
+  font-size: 0.8rem;
+  color: #1E293B;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  line-height: 1.35;
+}
+
+.sk-panch-learn-grid li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0F766E;
+  margin-top: 0.42rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 960px) {
+  .sk-panch-inspector {
+    grid-template-columns: 1fr;
+  }
+  .sk-panch-map {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sk-panch-map::before {
+    display: none;
+  }
+  .sk-panch-card:nth-child(-n+3),
+  .sk-panch-card:nth-child(4),
+  .sk-panch-card:nth-child(5) {
+    grid-column: auto;
+  }
+  .sk-panch-card:last-child {
+    grid-column: span 2;
+  }
+  .sk-sutras-bar {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .sk-panch-map,
+  .sk-sutras-bar,
+  .sk-panch-learn-grid {
+    grid-template-columns: 1fr;
+  }
+  .sk-panch-card:last-child {
+    grid-column: auto;
+  }
+  .sk-panch-inspector {
+    padding: 1.15rem;
+  }
+}
